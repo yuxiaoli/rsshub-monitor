@@ -1,67 +1,186 @@
 [
   {
-    "provider_id": "douban",
-    "provider_name": "豆瓣",
-    "route_key": "/doulist/:id",
+    "provider_id": "bilibili",
+    "provider_name": "哔哩哔哩 bilibili",
+    "route_key": "/bangumi/media/:mediaid/:embed?",
     "route": {
-      "name": "豆瓣豆列",
-      "path": "/doulist/:id",
-      "example": "/douban/doulist/37716774",
+      "name": "番剧",
+      "path": "/bangumi/media/:mediaid/:embed?",
+      "example": "/bilibili/bangumi/media/9192",
       "parameters": {
-        "id": "豆列id"
+        "mediaid": "番剧媒体 id, 番剧主页 URL 中获取",
+        "embed": "默认为开启内嵌视频, 任意值为关闭"
       },
       "description": ""
     }
   },
   {
-    "provider_id": "jike",
-    "provider_name": "即刻",
-    "route_key": "/topic/:id/:showUid?",
+    "provider_id": "bilibili",
+    "provider_name": "哔哩哔哩 bilibili",
+    "route_key": "/user/like/:uid/:embed?",
     "route": {
-      "name": "圈子",
-      "path": "/topic/:id/:showUid?",
-      "example": "/jike/topic/556688fae4b00c57d9dd46ee",
+      "name": "UP 主点赞视频",
+      "path": "/user/like/:uid/:embed?",
+      "example": "/bilibili/user/like/208259",
       "parameters": {
-        "id": "圈子 id, 可在即刻 web 端圈子页或 APP 分享出来的圈子页 URL 中找到",
-        "showUid": {
-          "description": "是否在内容中显示用户信息，设置为 1 则开启",
-          "options": [
-            {
-              "value": "1",
-              "label": "显示"
-            }
-          ]
-        }
+        "uid": "用户 id, 可在 UP 主主页中找到",
+        "embed": "默认为开启内嵌视频, 任意值为关闭"
       },
       "description": ""
     }
   },
   {
-    "provider_id": "mastodon",
-    "provider_name": "Mastodon",
-    "route_key": "/remote/:site/:only_media?",
+    "provider_id": "bilibili",
+    "provider_name": "哔哩哔哩 bilibili",
+    "route_key": "/platform/:area?/:p_type?/:uid?",
     "route": {
-      "name": "Instance timeline (federated)",
-      "path": "/remote/:site/:only_media?",
-      "example": "/mastodon/remote/pawoo.net/true",
+      "name": "会员购票务",
+      "path": "/platform/:area?/:p_type?/:uid?",
+      "example": "/bilibili/platform/-1",
       "parameters": {
-        "site": "instance address, only domain, no `http://` or `https://` protocol header",
-        "only_media": {
-          "description": "whether only display media content, default to false, any value to true",
+        "area": "省市-国标码,默认为-1即全国",
+        "p_type": "类型：见下表，默认为全部类型",
+        "uid": "用户id，可以不填，不过不填不设置cookie，搜索结果与登入账号后搜索结果不一样。可以在url中找到，需要配置cookie值，只需要SESSDATA的值即可"
+      },
+      "description": "| 类型     |\n| -------- |\n| 演出     |\n| 展览     |\n| 本地生活 |"
+    }
+  },
+  {
+    "provider_id": "bilibili",
+    "provider_name": "哔哩哔哩 bilibili",
+    "route_key": "/popular/all/:embed?",
+    "route": {
+      "name": "综合热门",
+      "path": "/popular/all/:embed?",
+      "example": "/bilibili/popular/all",
+      "parameters": {
+        "embed": "默认为开启内嵌视频, 任意值为关闭"
+      },
+      "description": ""
+    }
+  },
+  {
+    "provider_id": "bilibili",
+    "provider_name": "哔哩哔哩 bilibili",
+    "route_key": "/readlist/:listid",
+    "route": {
+      "name": "专栏文集",
+      "path": "/readlist/:listid",
+      "example": "/bilibili/readlist/25611",
+      "parameters": {
+        "listid": "文集 id, 可在专栏文集 URL 中找到"
+      },
+      "description": ""
+    }
+  },
+  {
+    "provider_id": "curius",
+    "provider_name": "Curius",
+    "route_key": "/links/:name",
+    "route": {
+      "name": "User",
+      "path": "/links/:name",
+      "example": "/curius/links/yuu-yuu",
+      "parameters": {
+        "name": "Username, can be found in URL"
+      },
+      "description": ""
+    }
+  },
+  {
+    "provider_id": "lemmy",
+    "provider_name": "Lemmy",
+    "route_key": "/:community/:sort?",
+    "route": {
+      "name": "Community",
+      "path": "/:community/:sort?",
+      "example": "/lemmy/technology@lemmy.world/Hot",
+      "parameters": {
+        "community": "Lemmmy community, for example technology@lemmy.world",
+        "sort": {
+          "description": "Sort by",
           "options": [
             {
-              "value": "true",
-              "label": "true"
+              "value": "Active",
+              "label": "Active"
             },
             {
-              "value": "false",
-              "label": "false"
+              "value": "Hot",
+              "label": "Hot"
+            },
+            {
+              "value": "New",
+              "label": "New"
+            },
+            {
+              "value": "Old",
+              "label": "Old"
+            },
+            {
+              "value": "TopDay",
+              "label": "TopDay"
+            },
+            {
+              "value": "TopWeek",
+              "label": "TopWeek"
+            },
+            {
+              "value": "TopMonth",
+              "label": "TopMonth"
+            },
+            {
+              "value": "TopYear",
+              "label": "TopYear"
+            },
+            {
+              "value": "TopAll",
+              "label": "TopAll"
+            },
+            {
+              "value": "MostComments",
+              "label": "MostComments"
+            },
+            {
+              "value": "NewComments",
+              "label": "NewComments"
+            },
+            {
+              "value": "TopHour",
+              "label": "TopHour"
+            },
+            {
+              "value": "TopSixHour",
+              "label": "TopSixHour"
+            },
+            {
+              "value": "TopTwelveHour",
+              "label": "TopTwelveHour"
+            },
+            {
+              "value": "TopThreeMonths",
+              "label": "TopThreeMonths"
+            },
+            {
+              "value": "TopSixMonths",
+              "label": "TopSixMonths"
+            },
+            {
+              "value": "TopNineMonths",
+              "label": "TopNineMonths"
+            },
+            {
+              "value": "Controversial",
+              "label": "Controversial"
+            },
+            {
+              "value": "Scaled",
+              "label": "Scaled"
             }
           ],
-          "default": "false"
+          "default": "Active"
         }
       },
-      "description": "If the instance address is not `mastodon.social` or `pawoo.net`, then the route requires `ALLOW_USER_SUPPLY_UNSAFE_DOMAIN` to be `true`."
+      "description": ""
     }
   },
   {
@@ -77,29 +196,15 @@
     }
   },
   {
-    "provider_id": "plurk",
-    "provider_name": "Plurk",
-    "route_key": "/news/:lang?",
+    "provider_id": "qq",
+    "provider_name": "腾讯网",
+    "route_key": "/kg/:userId",
     "route": {
-      "name": "Plurk News",
-      "path": "/news/:lang?",
-      "example": "/plurk/news/:lang?",
+      "name": "用户作品列表",
+      "path": "/kg/:userId",
+      "example": "/qq/kg/639a9a86272c308e33",
       "parameters": {
-        "lang": "Language, see the table above, `en` by default"
-      },
-      "description": ""
-    }
-  },
-  {
-    "provider_id": "plurk",
-    "provider_name": "Plurk",
-    "route_key": "/topic/:topic",
-    "route": {
-      "name": "Topic",
-      "path": "/topic/:topic",
-      "example": "/plurk/topic/standwithukraine",
-      "parameters": {
-        "topic": "Topic ID, can be found in URL"
+        "userId": "用户 ID, 可在对应页面的 URL 中找到"
       },
       "description": ""
     }
@@ -107,11 +212,23 @@
   {
     "provider_id": "zhihu",
     "provider_name": "知乎",
-    "route_key": "/bookstore/newest",
+    "route_key": "/daily",
     "route": {
-      "name": "知乎书店 - 新书",
-      "path": "/bookstore/newest",
-      "example": "/zhihu/bookstore/newest",
+      "name": "知乎日报",
+      "path": "/daily",
+      "example": "/zhihu/daily",
+      "parameters": {},
+      "description": ""
+    }
+  },
+  {
+    "provider_id": "zhihu",
+    "provider_name": "知乎",
+    "route_key": "/pin/daily",
+    "route": {
+      "name": "知乎想法 - 24 小时新闻汇总",
+      "path": "/pin/daily",
+      "example": "/zhihu/pin/daily",
       "parameters": {},
       "description": ""
     }

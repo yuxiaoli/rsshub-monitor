@@ -1,89 +1,32 @@
 [
   {
-    "provider_id": "19lou",
-    "provider_name": "19 楼",
-    "route_key": "/:city?",
+    "provider_id": "huoxian",
+    "provider_name": "火线",
+    "route_key": "/zone",
     "route": {
-      "path": "/:city?",
-      "example": "/19lou/jiaxing",
-      "parameters": {
-        "city": "分类，见下表，默认为 www，即杭州"
-      },
-      "name": "头条",
-      "description": "| 杭州 | 台州    | 嘉兴    | 宁波   | 湖州   |\n| ---- | ------- | ------- | ------ | ------ |\n| www  | taizhou | jiaxing | ningbo | huzhou |\n\n| 绍兴     | 湖州   | 温州    | 金华   | 舟山     |\n| -------- | ------ | ------- | ------ | -------- |\n| shaoxing | huzhou | wenzhou | jinhua | zhoushan |\n\n| 衢州   | 丽水   | 义乌 | 萧山     | 余杭   |\n| ------ | ------ | ---- | -------- | ------ |\n| quzhou | lishui | yiwu | xiaoshan | yuhang |\n\n| 临安  | 富阳   | 桐庐   | 建德   | 淳安   |\n| ----- | ------ | ------ | ------ | ------ |\n| linan | fuyang | tonglu | jiande | chunan |",
-      "provider_id": "19lou",
-      "provider_name": "19 楼",
-      "route_key": "/:city?"
-    }
-  },
-  {
-    "provider_id": "1point3acres",
-    "provider_name": "一亩三分地",
-    "route_key": "/offer/:year?/:major?/:school?",
-    "route": {
-      "path": "/offer/:year?/:major?/:school?",
-      "example": "/1point3acres/offer/12/null/CMU",
-      "parameters": {
-        "year": "录取年份  id，空为null",
-        "major": "录取专业 id，空为null",
-        "school": "录取学校 id，空为null"
-      },
-      "name": "录取结果",
-      "url": "offer.1point3acres.com/",
-      "description": "::: tip 三个 id 获取方式\n  1.  打开 [https://offer.1point3acres.com](https://offer.1point3acres.com)\n  2.  打开控制台\n  3.  切换到 Network 面板\n  4.  点击 搜索 按钮\n  5.  点击 results?ps=15&pg=1 POST 请求\n  6.  找到 Request Payload 请求参数，例如 `filters: {planyr: \"13\", planmajor: \"1\", outname_w: \"ACADIAU\"}` ，则三个 id 分别为: 13,1,ACADIAU\n:::",
-      "provider_id": "1point3acres",
-      "provider_name": "一亩三分地",
-      "route_key": "/offer/:year?/:major?/:school?"
-    }
-  },
-  {
-    "provider_id": "douyu",
-    "provider_name": "斗鱼直播",
-    "route_key": "/group/:id/:sort?",
-    "route": {
-      "path": "/group/:id/:sort?",
-      "example": "/douyu/group/1011",
-      "parameters": {
-        "id": "鱼吧 id，可在鱼吧页 URL 中找到",
-        "sort": "排序方式，见下表，默认为发布时间排序"
-      },
-      "name": "鱼吧帖子",
-      "description": "| 回复时间排序 | 发布时间排序 |\n| ------------ | ------------ |\n| 1            | 2            |",
-      "provider_id": "douyu",
-      "provider_name": "斗鱼直播",
-      "route_key": "/group/:id/:sort?"
-    }
-  },
-  {
-    "provider_id": "pkmer",
-    "provider_name": "PKMer",
-    "route_key": "/recent",
-    "route": {
-      "path": "/recent",
-      "example": "/pkmer/recent",
+      "path": "/zone",
+      "example": "/huoxian/zone",
       "parameters": {},
-      "name": "最近更新",
-      "url": "pkmer.cn/page/*",
-      "provider_id": "pkmer",
-      "provider_name": "PKMer",
-      "route_key": "/recent"
+      "name": "Zone",
+      "provider_id": "huoxian",
+      "provider_name": "火线",
+      "route_key": "/zone"
     }
   },
   {
-    "provider_id": "txrjy",
-    "provider_name": "通信人家园",
-    "route_key": "/fornumtopic/:channel?",
+    "provider_id": "meteor",
+    "provider_name": "Meteor",
+    "route_key": "/:board?",
     "route": {
-      "path": "/fornumtopic/:channel?",
-      "example": "/txrjy/fornumtopic",
+      "path": "/:board?",
+      "example": "/meteor/all",
       "parameters": {
-        "channel": "频道的 id，见下表，默认为最新500个主题帖"
+        "board": "看板 ID 或簡稱，可在 URL 或下方路由找到，預設為 `all`"
       },
-      "name": "论坛 频道",
-      "description": "| 最新 500 个主题帖 | 最新 500 个回复帖 | 最新精华帖 | 最新精华帖 | 一周热帖 | 本月热帖 |\n| :---------------: | :---------------: | :--------: | :--------: | :------: | :------: |\n|         1         |         2         |      3     |      4     |     5    |     6    |",
-      "provider_id": "txrjy",
-      "provider_name": "通信人家园",
-      "route_key": "/fornumtopic/:channel?"
+      "name": "看板",
+      "provider_id": "meteor",
+      "provider_name": "Meteor",
+      "route_key": "/:board?"
     }
   }
 ]

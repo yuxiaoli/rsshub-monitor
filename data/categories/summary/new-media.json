@@ -1,69 +1,52 @@
 [
   {
-    "provider_id": "163",
-    "provider_name": "网易公开课",
-    "route_key": "/exclusive/:id?",
+    "provider_id": "bendibao",
+    "provider_name": "本地宝",
+    "route_key": "/news/:city",
+    "route": {
+      "name": "焦点资讯",
+      "path": "/news/:city",
+      "example": "/bendibao/news/bj",
+      "parameters": {
+        "city": "城市缩写，可在该城市页面的 URL 中找到"
+      },
+      "description": "| 城市名 | 缩写 |\n| ------ | ---- |\n| 北京   | bj   |\n| 上海   | sh   |\n| 广州   | gz   |\n| 深圳   | sz   |\n\n  更多城市请参见 [这里](http://www.bendibao.com/city.htm)\n\n  > **香港特别行政区** 和 **澳门特别行政区** 的本地宝城市页面不更新资讯。"
+    }
+  },
+  {
+    "provider_id": "chaping",
+    "provider_name": "差评",
+    "route_key": "/newsflash",
+    "route": {
+      "name": "快讯",
+      "path": "/newsflash",
+      "example": "/chaping/newsflash",
+      "parameters": {},
+      "description": ""
+    }
+  },
+  {
+    "provider_id": "chinaisa",
+    "provider_name": "中国钢铁工业协会",
+    "route_key": "/:id?",
     "route": {
       "name": "栏目",
-      "path": "/exclusive/:id?",
-      "example": "/163/exclusive/qsyk",
+      "path": "/:id?",
+      "example": "/chinaisa",
       "parameters": {
-        "id": "栏目, 默认为首页"
+        "id": "栏目，见下表，默认为钢协动态"
       },
-      "description": "| 分类     | 编号 |\n| -------- | ---- |\n| 首页     |      |\n| 轻松一刻 | qsyk |\n| 槽值     | cz   |\n| 人间     | rj   |\n| 大国小民 | dgxm |\n| 三三有梗 | ssyg |\n| 数读     | sd   |\n| 看客     | kk   |\n| 下划线   | xhx  |\n| 谈心社   | txs  |\n| 哒哒     | dd   |\n| 胖编怪聊 | pbgl |\n| 曲一刀   | qyd  |\n| 今日之声 | jrzs |\n| 浪潮     | lc   |\n| 沸点     | fd   |"
+      "description": "| 栏目     | id                                               |\n| -------- | --------------------------------------------------------------- |\n| 钢协动态 | 58af05dfb6b4300151760176d2aad0a04c275aaadbb1315039263f021f920dcd |\n| 钢协要闻 | 67ea4f106bd8f0843c0538d43833c463a0cd411fc35642cbd555a5f39fcf352b |\n| 会议报道 | e5070694f299a43b20d990e53b6a69dc02e755fef644ae667cf75deaff80407a |\n| 领导讲话 | a873c2e67b26b4a2d8313da769f6e106abc9a1ff04b7f1a50674dfa47cf91a7b |\n| 图片新闻 | 806254321b2459bddb3c2cb5590fef6332bd849079d3082daf6153d7f8d62e1e |\n\n<details>\n<summary>更多栏目</summary>\n\n#### 党建工作\n\n| 栏目                                                 | id                                                               |\n| ---------------------------------------------------- | ---------------------------------------------------------------- |\n| 党建工作                                             | 10e8911e0c852d91f08e173c768700da608abfb4e7b0540cb49fa5498f33522b |\n| 学习贯彻习近平新时代中国特色社会主义思想主题教育专栏 | b7a7ad4b5d8ffaca4b29f3538fd289da9d07f827f89e6ea57ef07257498aacf9 |\n| 党史学习教育专栏                                     | 4d8e7dec1b672704916331431156ea7628a598c191d751e4fc28408ccbd4e0c4 |\n| 不忘初心、牢记使命                                   | 427f7c28c90ec9db1aab78db8156a63ff2e23f6a0cea693e3847fe6d595753db |\n| 两学一做                                             | 5b0609fedc9052bb44f1cfe9acf5ec8c9fe960f22a07be69636f2cf1cacaa8f7 |\n| 钢协党代会                                           | beaaa0314f0f532d4b18244cd70df614a4af97465d974401b1f5b3349d78144b |\n| 创先争优                                             | e7ea82c886ba18691210aaf48b3582a92dca9c4f2aab912757cedafb066ff8a6 |\n| 青年工作                                             | 2706ee3a4a4c3c23e90e13c8fdc3002855d1dba394b61626562a97b33af3dbd0 |\n| 日常动态                                             | e21157a082fc0ab0d7062c8755e91472ee0d23de6ccc5c2a44b62e54062cf1e4 |\n\n#### 要闻\n\n| 栏目         | id                                                               |\n| ------------ | ---------------------------------------------------------------- |\n| 要闻         | c42511ce3f868a515b49668dd250290c80d4dc8930c7e455d0e6e14b8033eae2 |\n| 会员动态     | 268f86fdf61ac8614f09db38a2d0295253043b03e092c7ff48ab94290296125c |\n| 疫情应对专栏 | a83c48faeb34065fd9b33d3c84957a152675141458aedc0ec454b760c9fcad65 |\n\n#### 统计发布\n\n| 栏目     | id                                                               |\n| -------- | ---------------------------------------------------------------- |\n| 统计发布 | 2e3c87064bdfc0e43d542d87fce8bcbc8fe0463d5a3da04d7e11b4c7d692194b |\n| 生产经营 | 3238889ba0fa3aabcf28f40e537d440916a361c9170a4054f9fc43517cb58c1e |\n| 进出口   | 95ef75c752af3b6c8be479479d8b931de7418c00150720280d78c8f0da0a438c |\n| 环保统计 | 619ce7b53a4291d47c19d0ee0765098ca435e252576fbe921280a63fba4bc712 |\n\n#### 行业分析\n\n| 栏目     | id                                                               |\n| -------- | ---------------------------------------------------------------- |\n| 行业分析 | 1b4316d9238e09c735365896c8e4f677a3234e8363e5622ae6e79a5900a76f56 |\n| 市场分析 | a44207e193a5caa5e64102604b6933896a0025eb85c57c583b39626f33d4dafd |\n| 板带材   | 05d0e136828584d2cd6e45bdc3270372764781b98546cce122d9974489b1e2f2 |\n| 社会库存 | 197422a82d9a09b9cc86188444574816e93186f2fde87474f8b028fc61472d35 |\n\n#### 钢材价格指数\n\n| 栏目         | id                                                               |\n| ------------ | ---------------------------------------------------------------- |\n| 钢材价格指数 | 17b6a9a214c94ccc28e56d4d1a2dbb5acef3e73da431ddc0a849a4dcfc487d04 |\n| 综合价格指数 | 63913b906a7a663f7f71961952b1ddfa845714b5982655b773a62b85dd3b064e |\n| 地区价格     | fc816c75aed82b9bc25563edc9cf0a0488a2012da38cbef5258da614d6e51ba9 |\n\n#### 宏观经济信息\n\n| 栏目         | id                                                               |\n| ------------ | ---------------------------------------------------------------- |\n| 宏观经济信息 | 5d77b433182404193834120ceed16fe0625860fafd5fd9e71d0800c4df227060 |\n| 相关行业信息 | ae2a3c0fd4936acf75f4aab6fadd08bc6371aa65bdd50419e74b70d6f043c473 |\n| 国际动态     | 1bad7c56af746a666e4a4e56e54a9508d344d7bc1498360580613590c16b6c41 |\n\n#### 专题报道\n\n| 栏目                 | id                                                               |\n| -------------------- | ---------------------------------------------------------------- |\n| 专题报道             | 50e7242bfd78b4395f3338df7699a0ff8847b886c4c3a55bd7c102a2cfe32fe9 |\n| 钢协理事会           | 40c6404418699f0f8cb4e513013bb110ef250c782f0959852601e7c75e1afcd8 |\n| 钢协新闻发布会       | 11ea370f565c6c141b1a4dac60aa00c4331bd442382a5dd476a5e73e001b773c |\n| 劳模表彰             | 907e4ae217bf9c981a132051572103f9c87cccb7f00caf5a1770078829e6bcb3 |\n| 钢铁行业职业技能竞赛 | 563c15270a691e3c7cb9cd9ba457c5af392eb4630fa833fc1a55c8e2afbc28a9 |\n\n#### 成果奖励\n\n| 栏目                   | id                                                               |\n| ---------------------- | ---------------------------------------------------------------- |\n| 成果奖励               | a6c30053b66356b4d77fbf6668bda69f7e782b2ae08a21d5db171d50a504bd40 |\n| 冶金科学技术奖         | 50fe0c63f657ee48e49cb13fe7f7c5502046acdb05e2ee8a317f907af4191683 |\n| 企业管理现代化创新成果 | b5607d3b73c2c3a3b069a97b9dbfd59af64aea27bafd5eb87ba44d1b07a33b66 |\n| 清洁生产环境友好企业   | 4475c8e21374d063a22f95939a2909837e78fab1832dc97bf64f09fa01c0c5f7 |\n| 产品开发市场开拓奖     | 169e34d7b29e3deaf4d4496da594d3bbde2eb0a40f7244b54dbfb9cc89a37296 |\n| 质量金杯奖             | 68029784be6d9a7bf9cb8cace5b8a5ce5d2d871e9a0cbcbf84eeae0ea2746311 |\n\n#### 节能减排\n\n| 栏目                                       | id                                                               |\n| ------------------------------------------ | ---------------------------------------------------------------- |\n| 节能减排                                   | 08895f1681c198fdf297ab38e33e1f428f6ccf2add382f3844a52e410f10e5a0 |\n| 先进节能环保技术                           | 6e639343a517fd08e5860fba581d41940da523753956ada973b6952fc05ef94f |\n| 钢铁企业超低排放改造和评估监测进展情况公示 | 50d99531d5dee68346653ca9548f308764ad38410a091e662834a5ed66770174 |\n\n#### 国际交流\n\n| 栏目     | id                                                               |\n| -------- | ---------------------------------------------------------------- |\n| 国际交流 | 4753eef81b4019369d4751413d852ab9027944b84c612b5a08614e046d169e81 |\n| 外事动态 | aa590ec6f835136a9ce8c9f3d0c3b194beb6b78037466ab40bb4aacc32adfcc9 |\n| 国际会展 | 05ac1f2971bc375d25c9112e399f9c3cbb237809684ebc5b0ca4a68a1fcb971c |\n\n#### 政策法规\n\n| 栏目     | id                                                               |\n| -------- | ---------------------------------------------------------------- |\n| 政策法规 | 63a69eb0087f1984c0b269a1541905f19a56e117d56b3f51dfae0e6c1d436533 |\n| 政策法规 | a214b2e71c3c79fa4a36ff382ee5f822b9603634626f7e320f91ed696b3666f2 |\n| 贸易规则 | 5988b2380d04d3efde8cc247377d19530c17904ec0b5decdd00f9b3e026e3715 |\n\n#### 分会园地\n\n| 栏目         | id                                                               |\n| ------------ | ---------------------------------------------------------------- |\n| 分会园地     | d059d6751dcaae94e31a795072267f7959c35d012eebb9858b3ede2990e82ea9 |\n| 法律分会     | 96000647f18ea78fa134a3932563e7d27c68d0482de498f179b44846234567a9 |\n| 设备分会     | c8e1e3f52406115c2c03928271bbe883c0875b7c9f2f67492395685a62a1a2d8 |\n| 国际产能合作 | 4fb8cc4b0d6f905a969ac3375f6d17b34df4dcae69d798d2a4616daa80af020c |\n| 绿化分会     | ad55a0fbc1a44e94fb60e21b98cf967aca17ecf1450bdfb3699468fe8235103b |\n\n#### 钢铁知识\n\n| 栏目         | id                                                               |\n| ------------ | ---------------------------------------------------------------- |\n| 钢铁知识     | 7f7509ff045023015e0d6c1ba22c32734b673be2ec14eae730a99c08e3badb3f |\n| 钢铁材料使用 | 7e319d71258ed6bb663cf59b4cf67fe97894e60aa5520f3d2cf966f82f9b89ac |\n| 钢铁标准     | fae0c4dd27f8fe4759941e78c9dc1dfe0088ce30d1b684d12be4c8172d2c08e1 |\n\n#### 钢协刊物\n\n| 栏目       | id                                                               |\n| ---------- | ---------------------------------------------------------------- |\n| 钢协刊物   | ed51af486f6d4b313b3aaf8fea0b32a4a2d4a89714c61992caf01942eb61831b |\n| 中国钢铁业 | 6440bdfccadf87908b13d8bbd9a66bb89bbd60cc5e175c018ca1c62c7d55e61f |\n| 钢铁信息   | 2b66af0b2cda9b420739e55e255a6f72f277557670ef861c9956da8fde25da05 |\n</details>"
     }
   },
   {
-    "provider_id": "china",
-    "provider_name": "China.com 中华网",
-    "route_key": "/news/:category?",
+    "provider_id": "egsea",
+    "provider_name": "e 公司",
+    "route_key": "/flash",
     "route": {
-      "name": "News and current affairs 时事新闻",
-      "path": "/news/:category?",
-      "example": "/china/news",
-      "parameters": {
-        "category": "Category of news. See the form below for details, default is china news."
-      },
-      "description": "Category of news\n\n| China News | International News | Social News | Breaking News |\n| ---------- | ------------------ | ----------- | ------------- |\n| domestic   | international      | social      | news100       |"
-    }
-  },
-  {
-    "provider_id": "chinaventure",
-    "provider_name": "投中网",
-    "route_key": "/news/:id?",
-    "route": {
-      "name": "分类",
-      "path": "/news/:id?",
-      "example": "/chinaventure/news/78",
-      "parameters": {
-        "id": "分类，见下表，默认为推荐"
-      },
-      "description": "| 推荐 | 商业深度 | 资本市场 | 5G | 健康 | 教育 | 地产 | 金融 | 硬科技 | 新消费 |\n| ---- | -------- | -------- | -- | ---- | ---- | ---- | ---- | ------ | ------ |\n|      | 78       | 80       | 83 | 111  | 110  | 112  | 113  | 114    | 116    |"
-    }
-  },
-  {
-    "provider_id": "dedao",
-    "provider_name": "得到",
-    "route_key": "/user/:id/:type?",
-    "route": {
-      "name": "用户主页",
-      "path": "/user/:id/:type?",
-      "example": "/dedao/user/VkA5OqLX4RyGxmZRNBMlwBrDaJQ9og",
-      "parameters": {
-        "id": "用户 id，可在对应用户主页 URL 中找到",
-        "type": "类型，见下表，默认为`0`，即动态"
-      },
-      "description": "| 动态 | 书评 | 视频 |\n| ---- | ---- | ---- |\n| 0    | 7    | 12   |"
-    }
-  },
-  {
-    "provider_id": "grist",
-    "provider_name": "Grist",
-    "route_key": "/",
-    "route": {
-      "name": "Latest Articles",
-      "path": "/",
-      "example": "/grist",
+      "name": "快讯",
+      "path": "/flash",
+      "example": "/egsea/flash",
       "parameters": {},
       "description": ""
     }
@@ -81,137 +64,166 @@
     }
   },
   {
-    "provider_id": "hellobtc",
-    "provider_name": "白话区块链",
-    "route_key": "/information/:channel?",
+    "provider_id": "guancha",
+    "provider_name": "观察者网",
+    "route_key": "/personalpage/:uid",
     "route": {
-      "name": "首页",
-      "path": "/information/:channel?",
-      "example": "/hellobtc/information/latest",
+      "name": "个人主页文章",
+      "path": "/personalpage/:uid",
+      "example": "/guancha/personalpage/243983",
       "parameters": {
-        "channel": "类型，可填 `latest` 和 `application` 及最新和应用，默认为最新"
+        "uid": "用户id， 可在URL中找到"
       },
       "description": ""
     }
   },
   {
-    "provider_id": "huxiu",
-    "provider_name": "虎嗅",
-    "route_key": "/moment",
+    "provider_id": "guokr",
+    "provider_name": "果壳网",
+    "route_key": "/scientific",
     "route": {
-      "name": "24 小时",
-      "path": "/moment",
-      "example": "/huxiu/moment",
+      "name": "科学人",
+      "path": "/scientific",
+      "example": "/guokr/scientific",
       "parameters": {},
       "description": ""
     }
   },
   {
-    "provider_id": "ithome",
-    "provider_name": "iThome 台灣",
-    "route_key": "/:caty",
+    "provider_id": "hellobtc",
+    "provider_name": "白话区块链",
+    "route_key": "/news",
     "route": {
-      "name": "分类资讯",
-      "path": "/:caty",
-      "example": "/ithome/it",
-      "parameters": {
-        "caty": "类别"
-      },
-      "description": "| it      | soft     | win10      | win11      | iphone      | ipad      | android      | digi     | next     |\n| ------- | -------- | ---------- | ---------- | ----------- | --------- | ------------ | -------- | -------- |\n| IT 资讯 | 软件之家 | win10 之家 | win11 之家 | iphone 之家 | ipad 之家 | android 之家 | 数码之家 | 智能时代 |"
+      "name": "快讯",
+      "path": "/news",
+      "example": "/hellobtc/news",
+      "parameters": {},
+      "description": ""
     }
   },
   {
     "provider_id": "kbs",
     "provider_name": "KBS",
-    "route_key": "/today/:language?",
+    "route_key": "/news/:category?/:language?",
     "route": {
-      "name": "Today",
-      "path": "/today/:language?",
-      "example": "/kbs/today",
+      "name": "News",
+      "path": "/news/:category?/:language?",
+      "example": "/kbs/news",
       "parameters": {
+        "category": "Category, can be found in Url as `id`, all by default",
         "language": "Language, see below, e as English by default"
       },
       "description": "| 한국어 | عربي | 中国语 | English | Français | Deutsch | Bahasa Indonesia | 日本語 | Русский | Español | Tiếng Việt |\n| ------ | ---- | ------ | ------- | -------- | ------- | ---------------- | ------ | ------- | ------- | ---------- |\n| k      | a    | c      | e       | f        | g       | i                | j      | r       | s       | v          |"
     }
   },
   {
-    "provider_id": "newseed",
-    "provider_name": "新芽",
-    "route_key": "/latest",
+    "provider_id": "medsci",
+    "provider_name": "梅斯医学 MedSci",
+    "route_key": "/:sid?/:tid?",
     "route": {
-      "name": "最新新闻",
-      "path": "/latest",
-      "example": "/newseed/latest",
+      "name": "资讯",
+      "path": "/:sid?/:tid?",
+      "example": "/medsci",
+      "parameters": {
+        "sid": "科室，见下表，默认为推荐",
+        "tid": "亚专业，可在对应科室页 URL 中找到，默认为该科室的全部"
+      },
+      "description": "::: tip\n  下表为科室对应的 sid，若想获得 tid，可以到对应科室页面 URL 中寻找 `t_id` 字段的值，下面是一个例子：\n\n  如 [肿瘤 - NSCLC](https://www.medsci.cn/department/details?s_id=5&t_id=277) 的 URL 为 `https://www.medsci.cn/department/details?s_id=5&t_id=277`，可以看到此时 `s_id` 对应 `sid` 的值为 5， `t_id` 对应 `tid` 的值为 277，所以可以得到路由 [`/medsci/5/277`](https://rsshub.app/medsci/5/277)\n:::\n\n| 心血管 | 内分泌 | 消化 | 呼吸 | 神经科 |\n| ------ | ------ | ---- | ---- | ------ |\n| 2      | 6      | 4    | 12   | 17     |\n\n| 传染科 | 精神心理 | 肾内科 | 风湿免疫 | 血液科 |\n| ------ | -------- | ------ | -------- | ------ |\n| 9      | 13       | 14     | 15       | 21     |\n\n| 老年医学 | 胃肠外科 | 血管外科 | 肝胆胰外 | 骨科 |\n| -------- | -------- | -------- | -------- | ---- |\n| 19       | 76       | 92       | 91       | 10   |\n\n| 普通外科 | 胸心外科 | 神经外科 | 泌尿外科 | 烧伤科 |\n| -------- | -------- | -------- | -------- | ------ |\n| 23       | 24       | 25       | 26       | 27     |\n\n| 整形科 | 麻醉疼痛 | 罕见病 | 康复医学 | 药械 |\n| ------ | -------- | ------ | -------- | ---- |\n| 28     | 29       | 304    | 95       | 11   |\n\n| 儿科 | 耳鼻咽喉 | 口腔科 | 眼科 | 政策人文 |\n| ---- | -------- | ------ | ---- | -------- |\n| 18   | 30       | 31     | 32   | 33       |\n\n| 营养全科 | 预防公卫 | 妇产科 | 中医科 | 急重症 |\n| -------- | -------- | ------ | ------ | ------ |\n| 34       | 35       | 36     | 37     | 38     |\n\n| 皮肤性病 | 影像放射 | 转化医学 | 检验病理 | 护理 |\n| -------- | -------- | -------- | -------- | ---- |\n| 39       | 40       | 42       | 69       | 79   |\n\n| 糖尿病 | 冠心病 | 肝病 | 乳腺癌 |\n| ------ | ------ | ---- | ------ |\n| 8      | 43     | 22   | 89     |"
+    }
+  },
+  {
+    "provider_id": "mygopen",
+    "provider_name": "MyGoPen",
+    "route_key": "/:label?",
+    "route": {
+      "name": "分類",
+      "path": "/:label?",
+      "example": "/mygopen",
+      "parameters": {
+        "label": "分類，见下表，默认为首页"
+      },
+      "description": "| 謠言 | 詐騙 | 真實資訊 | 教學 |\n| ---- | ---- | -------- | ---- |"
+    }
+  },
+  {
+    "provider_id": "nogizaka46",
+    "provider_name": "Sakamichi Series 坂道系列官网资讯",
+    "route_key": "/news",
+    "route": {
+      "name": "Nogizaka46 News 乃木坂 46 新闻",
+      "path": "/news",
+      "example": "/nogizaka46/news",
       "parameters": {},
       "description": ""
     }
   },
   {
-    "provider_id": "sciencenet",
-    "provider_name": "科学网",
-    "route_key": "/blog/:type?/:time?/:sort?",
+    "provider_id": "pingwest",
+    "provider_name": "品玩",
+    "route_key": "/status",
     "route": {
-      "name": "精选博客",
-      "path": "/blog/:type?/:time?/:sort?",
-      "example": "/sciencenet/blog",
+      "name": "实时要闻",
+      "path": "/status",
+      "example": "/pingwest/status",
+      "parameters": {},
+      "description": ""
+    }
+  },
+  {
+    "provider_id": "qbitai",
+    "provider_name": "量子位",
+    "route_key": "/tag/:tag",
+    "route": {
+      "name": "标签",
+      "path": "/tag/:tag",
+      "example": "/qbitai/tag/大语言模型",
       "parameters": {
-        "type": "类型，见下表，默认为推荐",
-        "time": "时间，见下表，默认为所有时间",
-        "sort": "排序，见下表，默认为按发表时间排序"
+        "tag": "标签名"
       },
-      "description": "类型\n\n| 精选      | 最新 | 热门 |\n| --------- | ---- | ---- |\n| recommend | new  | hot  |\n\n  时间\n\n| 36 小时内精选博文 | 一周内精选博文 | 一月内精选博文 | 半年内精选博文 | 所有时间精选博文 |\n| ----------------- | -------------- | -------------- | -------------- | ---------------- |\n| 1                 | 2              | 3              | 4              | 5                |\n\n  排序\n\n| 按发表时间排序 | 按评论数排序 | 按点击数排序 |\n| -------------- | ------------ | ------------ |\n| 1              | 2            | 3            |"
+      "description": ""
+    }
+  },
+  {
+    "provider_id": "sakurazaka46",
+    "provider_name": "Sakamichi Series 坂道系列官网资讯",
+    "route_key": "/blog/:id?/:page?",
+    "route": {
+      "name": "Sakurazaka46 Blog 櫻坂 46 博客",
+      "path": "/blog/:id?/:page?",
+      "example": "/sakurazaka46/blog",
+      "parameters": {
+        "id": "Member ID, see below, `all` by default",
+        "page": "Page, `0` by default"
+      },
+      "description": "Member ID\n\n| Member ID | Name         |\n| --------- | ------------ |\n| 2000      | 三期生リレー |\n| 69        | 山下 瞳月    |\n| 68        | 村山 美羽    |\n| 67        | 村井 優      |\n| 66        | 向井 純葉    |\n| 65        | 的野 美青    |\n| 64        | 中嶋 優月    |\n| 63        | 谷口 愛季    |\n| 62        | 小島 凪紗    |\n| 61        | 小田倉 麗奈  |\n| 60        | 遠藤 理子    |\n| 59        | 石森 璃花    |\n| 58        | 守屋 麗奈    |\n| 57        | 増本 綺良    |\n| 56        | 幸阪 茉里乃  |\n| 55        | 大沼 晶保    |\n| 54        | 大園 玲      |\n| 53        | 遠藤 光莉    |\n| 51        | 山﨑 天      |\n| 50        | 森田 ひかる  |\n| 48        | 松田 里奈    |\n| 47        | 藤吉 夏鈴    |\n| 46        | 田村 保乃    |\n| 45        | 武元 唯衣    |\n| 44        | 関 有美子    |\n| 43        | 井上 梨名    |\n| 15        | 原田 葵      |\n| 14        | 土生 瑞穂    |\n| 11        | 菅井 友香    |\n| 08        | 齋藤 冬優花  |\n| 07        | 小林 由依    |\n| 06        | 小池 美波    |\n| 04        | 尾関 梨香    |\n| 03        | 上村 莉菜    |"
     }
   },
   {
     "provider_id": "sspai",
     "provider_name": "少数派 sspai",
-    "route_key": "/author/:id",
+    "route_key": "/column/:id",
     "route": {
-      "name": "作者",
-      "path": "/author/:id",
-      "example": "/sspai/author/796518",
+      "name": "专栏",
+      "path": "/column/:id",
+      "example": "/sspai/column/262",
       "parameters": {
-        "id": "作者 slug 或 id，slug 可在作者主页URL中找到，id 不易查找，仅作兼容"
+        "id": "专栏 id"
       },
       "description": ""
     }
   },
   {
-    "provider_id": "sspai",
-    "provider_name": "少数派 sspai",
-    "route_key": "/index",
+    "provider_id": "timednews",
+    "provider_name": "时刻新闻",
+    "route_key": "/news/:type?",
     "route": {
-      "name": "首页",
-      "path": "/index",
-      "example": "/sspai/index",
-      "parameters": {},
-      "description": ""
-    }
-  },
-  {
-    "provider_id": "twreporter",
-    "provider_name": "報導者",
-    "route_key": "/newest",
-    "route": {
-      "name": "最新",
-      "path": "/newest",
-      "example": "/twreporter/newest",
-      "parameters": {},
-      "description": ""
-    }
-  },
-  {
-    "provider_id": "wyzxwk",
-    "provider_name": "乌有之乡",
-    "route_key": "/article/:id?",
-    "route": {
-      "name": "栏目",
-      "path": "/article/:id?",
-      "example": "/wyzxwk/article/shushe",
+      "name": "新闻",
+      "path": "/news/:type?",
+      "example": "/timednews/news",
       "parameters": {
-        "id": "栏目 id，可在栏目页 URL 中找到，默认为时代观察"
+        "type": "子分类，见下表，默认为全部"
       },
-      "description": "时政\n\n| 时代观察 | 舆论战争 |\n| -------- | -------- |\n| shidai   | yulun    |\n\n  经济\n\n| 经济视点 | 社会民生 | 三农关注 | 产业研究 |\n| -------- | -------- | -------- | -------- |\n| jingji   | shehui   | sannong  | chanye   |\n\n  国际\n\n| 国际纵横 | 国防外交 |\n| -------- | -------- |\n| guoji    | guofang  |\n\n  思潮\n\n| 理想之旅 | 思潮碰撞 | 文艺新生 | 读书交流 |\n| -------- | -------- | -------- | -------- |\n| lixiang  | sichao   | wenyi    | shushe   |\n\n  历史\n\n| 历史视野 | 中华文化 | 中华医药 | 共产党人 |\n| -------- | -------- | -------- | -------- |\n| lishi    | zhonghua | zhongyi  | cpers    |\n\n  争鸣\n\n| 风华正茂 | 工农之声 | 网友杂谈 | 网友时评 |\n| -------- | -------- | -------- | -------- |\n| qingnian | gongnong | zatan    | shiping  |\n\n  活动\n\n| 乌有公告 | 红色旅游 | 乌有讲堂  | 书画欣赏 |\n| -------- | -------- | --------- | -------- |\n| gonggao  | lvyou    | jiangtang | shuhua   |"
+      "description": "子分类\n\n| 全部 | 时政           | 财经    | 科技       | 社会   | 体娱   | 国际          | 美国 | 中国 | 欧洲   | 评论     |\n| ---- | -------------- | ------- | ---------- | ------ | ------ | ------------- | ---- | ---- | ------ | -------- |\n| all  | currentAffairs | finance | technology | social | sports | international | usa  | cn   | europe | comments |"
     }
   }
 ]

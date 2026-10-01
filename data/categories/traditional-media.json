@@ -1,36 +1,87 @@
 [
   {
-    "provider_id": "sctv",
-    "provider_name": "四川广播电视台",
-    "route_key": "/programme/:id?/:limit?/:isFull?",
+    "provider_id": "cctv",
+    "provider_name": "央视新闻",
+    "route_key": "/:category",
     "route": {
-      "path": "/programme/:id?/:limit?/:isFull?",
-      "example": "/sctv/programme/1",
+      "path": "/:category",
+      "example": "/cctv/world",
       "parameters": {
-        "id": "节目 id，可在对应节目页中找到，默认为 `1`，即四川新闻联播",
-        "limit": "期数，默认为 15，即单次获取最新 15 期",
-        "isFull": "是否仅获取完整视频，填写 true/yes 表示是、false/no 表示否，默认是"
+        "category": "分类名"
       },
-      "name": "电视回放",
-      "description": "::: tip\n  参数 **是否仅获取完整视频** 设置为 `true` `yes` `t` `y` 等值后，路由仅返回当期节目的完整视频，而不会返回节目所提供的节选视频。\n\n  查看更多电视节目请前往 [电视回放](https://www.sctv.com/column/list)\n:::\n\n| 节目                   | id      |\n| ---------------------- | ------- |\n| 四川新闻联播           | 1       |\n| 早安四川               | 2       |\n| 今日视点               | 3       |\n| 龙门阵摆四川           | 10523   |\n| 非常话题               | 1014756 |\n| 新闻现场               | 8385    |\n| 黄金三十分             | 8386    |\n| 全媒直播间             | 8434    |\n| 晚报十点半             | 8435    |\n| 现场快报               | 8436    |\n| 四川乡村新闻           | 3673    |\n| 四川文旅报道           | 8174    |\n| 乡村会客厅             | 3674    |\n| 金字招牌               | 3675    |\n| 问您所 “？”            | 3677    |\n| 蜀你最能               | 3679    |\n| 美丽乡村印象           | 3678    |\n| 美丽乡村               | 3676    |\n| 乡村大篷车             | 3680    |\n| 华西论健               | 3681    |\n| 乡村聚乐部             | 3682    |\n| 医保近距离             | 6403    |\n| 音你而来               | 7263    |\n| 吃八方                 | 7343    |\n| 世界那么大             | 7344    |\n| 风云川商               | 7345    |\n| 麻辣烫                 | 7346    |\n| 财经快报               | 7473    |\n| 医生来了               | 7873    |\n| 安逸的旅途             | 8383    |\n| 运动 +                 | 8433    |\n| 好戏连台               | 9733    |\n| 防癌大讲堂             | 1018673 |\n| 消费新观察             | 1017153 |\n| 天天耍大牌             | 1014753 |\n| 廉洁四川               | 1014754 |\n| 看世界                 | 1014755 |\n| 金熊猫说教育（资讯版） | 1014757 |\n| 她说                   | 1014759 |\n| 嗨宝贝                 | 1014762 |\n| 萌眼看世界             | 1014764 |\n| 乡村大讲堂             | 1014765 |\n| 四川党建               | 1014766 |\n| 健康四川               | 1014767 |\n| 技能四川               | 12023   |",
-      "provider_id": "sctv",
-      "provider_name": "四川广播电视台",
-      "route_key": "/programme/:id?/:limit?/:isFull?"
+      "name": "专题",
+      "description": "| 新闻 | 国内  | 国际  | 社会    | 法治 | 文娱 | 科技 | 生活 | 教育 | 每周质量报告 | 新闻 1+1  |\n| ---- | ----- | ----- | ------- | ---- | ---- | ---- | ---- | ---- | ------------ | --------- |\n| news | china | world | society | law  | ent  | tech | life | edu  | mzzlbg       | xinwen1j1 |",
+      "provider_id": "cctv",
+      "provider_name": "央视新闻",
+      "route_key": "/:category"
+    }
+  },
+  {
+    "provider_id": "huanqiu",
+    "provider_name": "环球网",
+    "route_key": "/news/:category?",
+    "route": {
+      "path": "/news/:category?",
+      "example": "/huanqiu/news/china",
+      "parameters": {
+        "category": "类别，可以使用二级域名作为参数，默认为：china"
+      },
+      "name": "分类",
+      "url": "huanqiu.com/",
+      "description": "| 国内新闻 | 国际新闻 | 军事 | 台海   | 评论    |\n| -------- | -------- | ---- | ------ | ------- |\n| china    | world    | mil  | taiwai | opinion |",
+      "provider_id": "huanqiu",
+      "provider_name": "环球网",
+      "route_key": "/news/:category?"
+    }
+  },
+  {
+    "provider_id": "ntdtv",
+    "provider_name": "新唐人电视台",
+    "route_key": "/:language/:id",
+    "route": {
+      "path": "/:language/:id",
+      "example": "/ntdtv/b5/prog1201",
+      "parameters": {
+        "language": "语言，简体为`gb`，繁体为`b5`",
+        "id": "子频道名称"
+      },
+      "name": "频道",
+      "description": "参数均可在官网获取，如：\n\n  `https://www.ntdtv.com/b5/prog1201` 对应 `/ntdtv/b5/prog1201`",
+      "provider_id": "ntdtv",
+      "provider_name": "新唐人电视台",
+      "route_key": "/:language/:id"
+    }
+  },
+  {
+    "provider_id": "udn",
+    "provider_name": "聯合新聞網",
+    "route_key": "/news/breakingnews/:id",
+    "route": {
+      "path": "/news/breakingnews/:id",
+      "example": "/udn/news/breakingnews/99",
+      "parameters": {
+        "id": "类别"
+      },
+      "name": "即時新聞",
+      "description": "| 0    | 1    | 2    | 3    | 4    | 5    | 6    | 7    | 8    | 9    | 11   | 12   | 13   | 99     |\n| ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ------ |\n| 精選 | 要聞 | 社會 | 地方 | 兩岸 | 國際 | 財經 | 運動 | 娛樂 | 生活 | 股市 | 文教 | 數位 | 不分類 |",
+      "provider_id": "udn",
+      "provider_name": "聯合新聞網",
+      "route_key": "/news/breakingnews/:id"
     }
   },
   {
     "provider_id": "yicai",
     "provider_name": "第一财经",
-    "route_key": "/headline",
+    "route_key": "/brief",
     "route": {
-      "path": "/headline",
-      "example": "/yicai/headline",
+      "path": "/brief",
+      "example": "/yicai/brief",
       "parameters": {},
-      "name": "头条",
-      "url": "yicai.com/",
+      "name": "正在",
+      "url": "yicai.com/brief",
       "provider_id": "yicai",
       "provider_name": "第一财经",
-      "route_key": "/headline"
+      "route_key": "/brief"
     }
   }
 ]
