@@ -1,69 +1,28 @@
 [
   {
-    "provider_id": "cib",
-    "provider_name": "中国兴业银行",
-    "route_key": "/whpj/:format?",
+    "provider_id": "cfachina",
+    "provider_name": "中国期货业协会",
+    "route_key": "/servicesupport/analygarden/:program?",
     "route": {
-      "name": "外汇牌价",
-      "path": "/whpj/:format?",
-      "example": "/cib/whpj/xh?filter_title=USD",
+      "name": "分析师园地",
+      "path": "/servicesupport/analygarden/:program?",
+      "example": "/cfachina/servicesupport/analygarden",
       "parameters": {
-        "format": "输出的标题格式，默认为标题 + 所有价格。短格式仅包含货币名称。"
+        "program": "分类，见下表，留空为全部"
       },
-      "description": "| 短格式 | 现汇买卖 | 现钞买卖 | 现汇买入 | 现汇卖出 | 现钞买入 | 现钞卖出 |\n| ------ | -------- | -------- | -------- | -------- | -------- | -------- |\n| short  | xh       | xc       | xhmr     | xhmc     | xcmr     | xcmc     |"
+      "description": "| 有色金属类 | 黑色金属类 | 能源化工类 | 贵金属类 | 农产品类 | 金融类 | 指数类 |\n| ---------- | ---------- | ---------- | -------- | -------- | ------ | ------ |\n| ysjsl      | hsjsl      | nyhgl      | gjsl     | ncpl     | jrl    | zsl    |"
     }
   },
   {
-    "provider_id": "piyao",
-    "provider_name": "中国互联网联合辟谣平台",
-    "route_key": "/jrpy",
+    "provider_id": "urbandictionary",
+    "provider_name": "Urban Dictionary",
+    "route_key": "/random",
     "route": {
-      "name": "今日辟谣",
-      "path": "/jrpy",
-      "example": "/piyao/jrpy",
+      "name": "Random words",
+      "path": "/random",
+      "example": "/urbandictionary/random",
       "parameters": {},
       "description": ""
-    }
-  },
-  {
-    "provider_id": "scmp",
-    "provider_name": "Corona Virus Disease 2019",
-    "route_key": "/coronavirus",
-    "route": {
-      "name": "South China Morning Post - China coronavirus outbreak",
-      "path": "/coronavirus",
-      "example": "/scmp/coronavirus",
-      "parameters": {},
-      "description": ""
-    }
-  },
-  {
-    "provider_id": "trending",
-    "provider_name": "热搜聚合",
-    "route_key": "/:keywords/:numberOfDays?",
-    "route": {
-      "name": "关键词聚合追踪",
-      "path": "/:keywords/:numberOfDays?",
-      "example": "/trending/唐山,打人/3",
-      "parameters": {
-        "keywords": "通过逗号区隔的关键词列表",
-        "numberOfDays": "向前追溯的天数，默认为3天"
-      },
-      "description": "追踪各大热搜榜上包含特定关键词的条目。\n\n当前收录榜单：*微博热搜*、*今日头条热搜*、*知乎热搜*、*知乎热门视频*、*知乎热门话题*。\n\n数据源: [trending-in-one](https://github.com/huqi-pr/trending-in-one)"
-    }
-  },
-  {
-    "provider_id": "usepanda",
-    "provider_name": "Panda",
-    "route_key": "/feeds/:id",
-    "route": {
-      "name": "Feeds",
-      "path": "/feeds/:id",
-      "example": "/usepanda/feeds/5718e53e7a84fb1901e059cc",
-      "parameters": {
-        "id": "Feed ID"
-      },
-      "description": "| Channel | feedId                   |\n| ------- | ------------------------ |\n| Github  | 5718e53e7a84fb1901e059cc |"
     }
   }
 ]

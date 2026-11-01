@@ -1,42 +1,247 @@
 [
   {
-    "provider_id": "bilibili",
-    "provider_name": "哔哩哔哩 bilibili",
-    "route_key": "/bangumi/media/:mediaid/:embed?",
+    "provider_id": "36kr",
+    "provider_name": "36kr",
+    "route_key": "/hot-list/:category?",
     "route": {
-      "name": "番剧",
-      "path": "/bangumi/media/:mediaid/:embed?",
-      "example": "/bilibili/bangumi/media/9192",
+      "name": "资讯热榜",
+      "path": "/hot-list/:category?",
+      "example": "/36kr/hot-list",
       "parameters": {
-        "mediaid": "番剧媒体 id, 番剧主页 URL 中获取",
-        "embed": "默认为开启内嵌视频, 任意值为关闭"
+        "category": "分类，默认为24小时热榜"
+      },
+      "description": "| 24 小时热榜 | 资讯人气榜 | 资讯综合榜 | 资讯收藏榜 |\n| ----------- | ---------- | ---------- | ---------- |\n| 24          | renqi      | zonghe     | shoucang   |"
+    }
+  },
+  {
+    "provider_id": "binance",
+    "provider_name": "Binance",
+    "route_key": "/announcement/:type",
+    "route": {
+      "name": "Announcement",
+      "path": "/announcement/:type",
+      "example": "/binance/announcement/new-cryptocurrency-listing",
+      "parameters": {
+        "type": {
+          "description": "Binance Announcement type",
+          "default": "new-cryptocurrency-listing",
+          "options": [
+            {
+              "value": "new-cryptocurrency-listing",
+              "label": "New Cryptocurrency Listing"
+            },
+            {
+              "value": "latest-binance-news",
+              "label": "Latest Binance News"
+            },
+            {
+              "value": "latest-activities",
+              "label": "Latest Activities"
+            },
+            {
+              "value": "new-fiat-listings",
+              "label": "New Fiat Listings"
+            },
+            {
+              "value": "api-updates",
+              "label": "API Updates"
+            },
+            {
+              "value": "crypto-airdrop",
+              "label": "Crypto Airdrop"
+            },
+            {
+              "value": "wallet-maintenance-updates",
+              "label": "Wallet Maintenance Updates"
+            },
+            {
+              "value": "delisting",
+              "label": "Delisting"
+            }
+          ]
+        }
+      },
+      "description": "\nType category\n\n - new-cryptocurrency-listing => New Cryptocurrency Listing\n - latest-binance-news        => Latest Binance News\n - latest-activities          => Latest Activities\n - new-fiat-listings          => New Fiat Listings\n - api-updates                => API Updates\n - crypto-airdrop             => Crypto Airdrop\n - wallet-maintenance-updates => Wallet Maintenance Updates\n - delisting                  => Delisting\n"
+    }
+  },
+  {
+    "provider_id": "changba",
+    "provider_name": "唱吧",
+    "route_key": "/:userid",
+    "route": {
+      "name": "用户",
+      "path": "/:userid",
+      "example": "/changba/skp6hhF59n48R-UpqO3izw",
+      "parameters": {
+        "userid": "用户ID, 可在对应分享页面的 URL 中找到"
       },
       "description": ""
     }
   },
   {
-    "provider_id": "bilibili",
-    "provider_name": "哔哩哔哩 bilibili",
-    "route_key": "/readlist/:listid",
+    "provider_id": "dcfever",
+    "provider_name": "DCFever",
+    "route_key": "/reviews/:type?",
     "route": {
-      "name": "专栏文集",
-      "path": "/readlist/:listid",
-      "example": "/bilibili/readlist/25611",
+      "name": "測試報告",
+      "path": "/reviews/:type?",
+      "example": "/dcfever/reviews/cameras",
       "parameters": {
-        "listid": "文集 id, 可在专栏文集 URL 中找到"
+        "type": "分類，預設為 `cameras`"
       },
-      "description": ""
+      "description": "| 相機及鏡頭 | 手機平板 | 試車報告 |\n| ---------- | -------- | -------- |\n| cameras    | phones   | cars     |"
     }
   },
   {
-    "provider_id": "chaping",
-    "provider_name": "差评",
-    "route_key": "/newsflash",
+    "provider_id": "digitalcameraworld",
+    "provider_name": "Digital Camera World",
+    "route_key": "/news",
     "route": {
-      "name": "快讯",
-      "path": "/newsflash",
-      "example": "/chaping/newsflash",
+      "name": "News",
+      "path": "/news",
+      "example": "/digitalcameraworld/news",
       "parameters": {},
+      "description": ""
+    }
+  },
+  {
+    "provider_id": "dongqiudi",
+    "provider_name": "懂球帝",
+    "route_key": "/top_news/:id?",
+    "route": {
+      "name": "新闻",
+      "path": "/top_news/:id?",
+      "example": "/dongqiudi/top_news/1",
+      "parameters": {
+        "id": "类别 id，不填默认头条新闻"
+      },
+      "description": "| 头条 | 深度 | 闲情 | D 站 | 中超 | 国际 | 英超 | 西甲 | 意甲 | 德甲 |\n| ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- |\n| 1    | 55   | 37   | 219  | 56   | 120  | 3    | 5    | 4    | 6    |"
+    }
+  },
+  {
+    "provider_id": "eastmoney",
+    "provider_name": "东方财富",
+    "route_key": "/report/:category",
+    "route": {
+      "name": "研究报告",
+      "path": "/report/:category",
+      "example": "/eastmoney/report/strategyreport",
+      "parameters": {
+        "category": {
+          "description": "研报类型",
+          "options": [
+            {
+              "value": "strategyreport",
+              "label": "策略报告"
+            },
+            {
+              "value": "macresearch",
+              "label": "宏观研究"
+            },
+            {
+              "value": "brokerreport",
+              "label": "券商晨报"
+            },
+            {
+              "value": "industry",
+              "label": "行业研报"
+            },
+            {
+              "value": "stock",
+              "label": "个股研报"
+            }
+          ]
+        }
+      },
+      "description": "| 策略报告       | 宏观研究    | 券商晨报     | 行业研究 | 个股研报 |\n| -------------- | ----------- | ------------ | -------- | -------- |\n| strategyreport | macresearch | brokerreport | industry | stock    |"
+    }
+  },
+  {
+    "provider_id": "eventernote",
+    "provider_name": "Eventernote",
+    "route_key": "/actors/:name/:id",
+    "route": {
+      "name": "声优活动及演唱会",
+      "path": "/actors/:name/:id",
+      "example": "/eventernote/actors/三森すずこ/2634",
+      "parameters": {
+        "name": "声优姓名",
+        "id": "声优 ID"
+      },
+      "description": ""
+    }
+  },
+  {
+    "provider_id": "fantia",
+    "provider_name": "Fantia",
+    "route_key": "/user/:id",
+    "route": {
+      "name": "User Posts",
+      "path": "/user/:id",
+      "example": "/fantia/user/3498",
+      "parameters": {
+        "id": "User id, can be found in user profile URL"
+      },
+      "description": ""
+    }
+  },
+  {
+    "provider_id": "fediverse",
+    "provider_name": "Fediverse",
+    "route_key": "/timeline/:account",
+    "route": {
+      "name": "Timeline",
+      "path": "/timeline/:account",
+      "example": "/fediverse/timeline/Mastodon@mastodon.social",
+      "parameters": {
+        "account": "username@domain"
+      },
+      "description": ""
+    }
+  },
+  {
+    "provider_id": "gelonghui",
+    "provider_name": "格隆汇",
+    "route_key": "/live",
+    "route": {
+      "name": "实时快讯",
+      "path": "/live",
+      "example": "/gelonghui/live",
+      "parameters": {},
+      "description": ""
+    }
+  },
+  {
+    "provider_id": "github",
+    "provider_name": "GitHub",
+    "route_key": "/issue/:user/:repo/:state?/:labels?",
+    "route": {
+      "name": "Repo Issues",
+      "path": "/issue/:user/:repo/:state?/:labels?",
+      "example": "/github/issue/DIYgod/RSSHub/open",
+      "parameters": {
+        "user": "GitHub username",
+        "repo": "GitHub repo name",
+        "state": {
+          "description": "the state of the issues.",
+          "default": "open",
+          "options": [
+            {
+              "label": "Open",
+              "value": "open"
+            },
+            {
+              "label": "Closed",
+              "value": "closed"
+            },
+            {
+              "label": "All",
+              "value": "all"
+            }
+          ]
+        },
+        "labels": "a list of comma separated label names"
+      },
       "description": ""
     }
   },
@@ -55,17 +260,17 @@
     }
   },
   {
-    "provider_id": "google",
-    "provider_name": "Google",
-    "route_key": "/scholar/:query",
+    "provider_id": "guokr",
+    "provider_name": "果壳网",
+    "route_key": "/column/:channel",
     "route": {
-      "name": "Scholar Keywords Monitoring",
-      "path": "/scholar/:query",
-      "example": "/google/scholar/data+visualization",
+      "name": "果壳网专栏",
+      "path": "/column/:channel",
+      "example": "/guokr/column/calendar",
       "parameters": {
-        "query": "query statement which supports「Basic」and「Advanced」modes"
+        "channel": "专栏类别"
       },
-      "description": "::: warning\n  Google Scholar has strict anti-crawling mechanism implemented, the demo below doesn't guarantee availability. Please deploy your own instance as it might increase the stability.\n:::\n\n  1.  Basic mode, sample query is the keywords desired, eg.「data visualization」, [https://rsshub.app/google/scholar/data+visualization](https://rsshub.app/google/scholar/data+visualization).\n\n  2.  Advanced mode, visit [Google Scholar](https://scholar.google.com/schhp?hl=en&as_sdt=0,5), click the top left corner and select「Advanced Search」, fill in your conditions and submit the search. The URL should look like this: [https://scholar.google.com/scholar?as_q=data+visualization&as_epq=&as_oq=&as_eq=&as_occt=any&as_sauthors=&as_publication=&as_ylo=2018&as_yhi=&hl=en&as_sdt=0%2C5](https://scholar.google.com/scholar?as_q=data+visualization&as_epq=&as_oq=&as_eq=&as_occt=any&as_sauthors=&as_publication=&as_ylo=2018&as_yhi=&hl=en&as_sdt=0%2C5), copy everything after `https://scholar.google.com/scholar?` from the URL and use it as the query for this route. The complete URL for the above example should look like this: [https://rsshub.app/google/scholar/as_q=data+visualization&as_epq=&as_oq=&as_eq=&as_occt=any&as_sauthors=&as_publication=&as_ylo=2018&as_yhi=&hl=en&as_sdt=0%2C5](https://rsshub.app/google/scholar/as_q=data+visualization&as_epq=&as_oq=&as_eq=&as_occt=any&as_sauthors=&as_publication=&as_ylo=2018&as_yhi=&hl=en&as_sdt=0%2C5)."
+      "description": "| 物种日历 | 吃货研究所 | 美丽也是技术活 |\n| -------- | ---------- | -------------- |\n| calendar | institute  | beauty         |"
     }
   },
   {
@@ -81,26 +286,15 @@
     }
   },
   {
-    "provider_id": "hellobtc",
-    "provider_name": "白话区块链",
-    "route_key": "/news",
-    "route": {
-      "name": "快讯",
-      "path": "/news",
-      "example": "/hellobtc/news",
-      "parameters": {},
-      "description": ""
-    }
-  },
-  {
     "provider_id": "hpoi",
     "provider_name": "Hpoi 手办维基",
-    "route_key": "/items/all/:order?",
+    "route_key": "/items/character/:id/:order?",
     "route": {
-      "name": "所有周边",
-      "path": "/items/all/:order?",
-      "example": "/hpoi/items/all",
+      "name": "角色周边",
+      "path": "/items/character/:id/:order?",
+      "example": "/hpoi/items/character/1035374",
       "parameters": {
+        "id": "角色 ID",
         "order": {
           "description": "排序",
           "options": [
@@ -136,139 +330,129 @@
     }
   },
   {
-    "provider_id": "lemmy",
-    "provider_name": "Lemmy",
-    "route_key": "/:community/:sort?",
+    "provider_id": "nautil",
+    "provider_name": "Nautilus",
+    "route_key": "/topic/:tid",
     "route": {
-      "name": "Community",
-      "path": "/:community/:sort?",
-      "example": "/lemmy/technology@lemmy.world/Hot",
+      "name": "Topics",
+      "path": "/topic/:tid",
+      "example": "/nautil/topic/arts",
       "parameters": {
-        "community": "Lemmmy community, for example technology@lemmy.world",
-        "sort": {
-          "description": "Sort by",
+        "tid": "topic"
+      },
+      "description": "This route provides a flexible plan with full text content to subscribe specific topic(s) on the Nautilus. Please visit [nautil.us](https://nautil.us) and click `Topics` to acquire whole topic list."
+    }
+  },
+  {
+    "provider_id": "nhk",
+    "provider_name": "NHK",
+    "route_key": "/news/:lang?",
+    "route": {
+      "name": "WORLD-JAPAN - Top Stories",
+      "path": "/news/:lang?",
+      "example": "/nhk/news/en",
+      "parameters": {
+        "lang": {
+          "description": "Language, see below",
           "options": [
             {
-              "value": "Active",
-              "label": "Active"
+              "value": "ar",
+              "label": "العربية"
             },
             {
-              "value": "Hot",
-              "label": "Hot"
+              "value": "bn",
+              "label": "বাংলা"
             },
             {
-              "value": "New",
-              "label": "New"
+              "value": "my",
+              "label": "မြန်မာဘာသာစကား"
             },
             {
-              "value": "Old",
-              "label": "Old"
+              "value": "zh",
+              "label": "中文（简体）"
             },
             {
-              "value": "TopDay",
-              "label": "TopDay"
+              "value": "zt",
+              "label": "中文（繁體）"
             },
             {
-              "value": "TopWeek",
-              "label": "TopWeek"
+              "value": "en",
+              "label": "English"
             },
             {
-              "value": "TopMonth",
-              "label": "TopMonth"
+              "value": "fr",
+              "label": "Français"
             },
             {
-              "value": "TopYear",
-              "label": "TopYear"
+              "value": "hi",
+              "label": "हिन्दी"
             },
             {
-              "value": "TopAll",
-              "label": "TopAll"
+              "value": "id",
+              "label": "Bahasa Indonesia"
             },
             {
-              "value": "MostComments",
-              "label": "MostComments"
+              "value": "ko",
+              "label": "코리언"
             },
             {
-              "value": "NewComments",
-              "label": "NewComments"
+              "value": "fa",
+              "label": "فارسی"
             },
             {
-              "value": "TopHour",
-              "label": "TopHour"
+              "value": "pt",
+              "label": "Português"
             },
             {
-              "value": "TopSixHour",
-              "label": "TopSixHour"
+              "value": "ru",
+              "label": "Русский"
             },
             {
-              "value": "TopTwelveHour",
-              "label": "TopTwelveHour"
+              "value": "es",
+              "label": "Español"
             },
             {
-              "value": "TopThreeMonths",
-              "label": "TopThreeMonths"
+              "value": "sw",
+              "label": "Kiswahili"
             },
             {
-              "value": "TopSixMonths",
-              "label": "TopSixMonths"
+              "value": "th",
+              "label": "ภาษาไทย"
             },
             {
-              "value": "TopNineMonths",
-              "label": "TopNineMonths"
+              "value": "tr",
+              "label": "Türkçe"
             },
             {
-              "value": "Controversial",
-              "label": "Controversial"
+              "value": "uk",
+              "label": "Українська"
             },
             {
-              "value": "Scaled",
-              "label": "Scaled"
+              "value": "ur",
+              "label": "اردو"
+            },
+            {
+              "value": "vi",
+              "label": "Tiếng Việt"
             }
           ],
-          "default": "Active"
+          "default": "en"
         }
       },
       "description": ""
     }
   },
   {
-    "provider_id": "medsci",
-    "provider_name": "梅斯医学 MedSci",
-    "route_key": "/:sid?/:tid?",
+    "provider_id": "odaily",
+    "provider_name": "Odaily 星球日报",
+    "route_key": "/search/news/:keyword",
     "route": {
-      "name": "资讯",
-      "path": "/:sid?/:tid?",
-      "example": "/medsci",
+      "name": "搜索快讯",
+      "path": "/search/news/:keyword",
+      "example": "/odaily/search/news/RSS3",
       "parameters": {
-        "sid": "科室，见下表，默认为推荐",
-        "tid": "亚专业，可在对应科室页 URL 中找到，默认为该科室的全部"
+        "keyword": "搜索关键字"
       },
-      "description": "::: tip\n  下表为科室对应的 sid，若想获得 tid，可以到对应科室页面 URL 中寻找 `t_id` 字段的值，下面是一个例子：\n\n  如 [肿瘤 - NSCLC](https://www.medsci.cn/department/details?s_id=5&t_id=277) 的 URL 为 `https://www.medsci.cn/department/details?s_id=5&t_id=277`，可以看到此时 `s_id` 对应 `sid` 的值为 5， `t_id` 对应 `tid` 的值为 277，所以可以得到路由 [`/medsci/5/277`](https://rsshub.app/medsci/5/277)\n:::\n\n| 心血管 | 内分泌 | 消化 | 呼吸 | 神经科 |\n| ------ | ------ | ---- | ---- | ------ |\n| 2      | 6      | 4    | 12   | 17     |\n\n| 传染科 | 精神心理 | 肾内科 | 风湿免疫 | 血液科 |\n| ------ | -------- | ------ | -------- | ------ |\n| 9      | 13       | 14     | 15       | 21     |\n\n| 老年医学 | 胃肠外科 | 血管外科 | 肝胆胰外 | 骨科 |\n| -------- | -------- | -------- | -------- | ---- |\n| 19       | 76       | 92       | 91       | 10   |\n\n| 普通外科 | 胸心外科 | 神经外科 | 泌尿外科 | 烧伤科 |\n| -------- | -------- | -------- | -------- | ------ |\n| 23       | 24       | 25       | 26       | 27     |\n\n| 整形科 | 麻醉疼痛 | 罕见病 | 康复医学 | 药械 |\n| ------ | -------- | ------ | -------- | ---- |\n| 28     | 29       | 304    | 95       | 11   |\n\n| 儿科 | 耳鼻咽喉 | 口腔科 | 眼科 | 政策人文 |\n| ---- | -------- | ------ | ---- | -------- |\n| 18   | 30       | 31     | 32   | 33       |\n\n| 营养全科 | 预防公卫 | 妇产科 | 中医科 | 急重症 |\n| -------- | -------- | ------ | ------ | ------ |\n| 34       | 35       | 36     | 37     | 38     |\n\n| 皮肤性病 | 影像放射 | 转化医学 | 检验病理 | 护理 |\n| -------- | -------- | -------- | -------- | ---- |\n| 39       | 40       | 42       | 69       | 79   |\n\n| 糖尿病 | 冠心病 | 肝病 | 乳腺癌 |\n| ------ | ------ | ---- | ------ |\n| 8      | 43     | 22   | 89     |"
-    }
-  },
-  {
-    "provider_id": "mygopen",
-    "provider_name": "MyGoPen",
-    "route_key": "/:label?",
-    "route": {
-      "name": "分類",
-      "path": "/:label?",
-      "example": "/mygopen",
-      "parameters": {
-        "label": "分類，见下表，默认为首页"
-      },
-      "description": "| 謠言 | 詐騙 | 真實資訊 | 教學 |\n| ---- | ---- | -------- | ---- |"
-    }
-  },
-  {
-    "provider_id": "pingwest",
-    "provider_name": "品玩",
-    "route_key": "/status",
-    "route": {
-      "name": "实时要闻",
-      "path": "/status",
-      "example": "/pingwest/status",
-      "parameters": {},
       "description": ""
     }
   },
@@ -285,60 +469,133 @@
     }
   },
   {
-    "provider_id": "qbitai",
-    "provider_name": "量子位",
-    "route_key": "/tag/:tag",
+    "provider_id": "ps",
+    "provider_name": "PlayStation Store",
+    "route_key": "/monthly-games",
     "route": {
-      "name": "标签",
-      "path": "/tag/:tag",
-      "example": "/qbitai/tag/大语言模型",
-      "parameters": {
-        "tag": "标签名"
-      },
+      "name": "PlayStation Monthly Games",
+      "path": "/monthly-games",
+      "example": "/ps/monthly-games",
+      "parameters": {},
       "description": ""
     }
   },
   {
-    "provider_id": "sspai",
-    "provider_name": "少数派 sspai",
-    "route_key": "/column/:id",
+    "provider_id": "theblockbeats",
+    "provider_name": "律动 BlockBeats",
+    "route_key": "/:channel?/:original?",
     "route": {
-      "name": "专栏",
-      "path": "/column/:id",
-      "example": "/sspai/column/262",
+      "name": "新闻快讯",
+      "path": "/:channel?/:original?",
+      "example": "/theblockbeats/newsflash",
       "parameters": {
-        "id": "专栏 id"
+        "channel": {
+          "description": "类型",
+          "options": [
+            {
+              "value": "newsflash",
+              "label": "快讯"
+            },
+            {
+              "value": "article",
+              "label": "文章"
+            }
+          ],
+          "default": "newsflash"
+        },
+        "original": {
+          "description": "文章类型，仅 `channel` 为 `article` 时有效",
+          "options": [
+            {
+              "value": "0",
+              "label": "全部"
+            },
+            {
+              "value": "1",
+              "label": "深度"
+            },
+            {
+              "value": "2",
+              "label": "精选"
+            },
+            {
+              "value": "3",
+              "label": "热点追踪"
+            }
+          ],
+          "default": "0"
+        }
       },
+      "description": "|    快讯   |   文章  |\n| :-------: | :-----: |\n| newsflash | article |\n\n| 全部 | 深度 | 精选 | 热点追踪 |\n| :--: | :--: | :--: | :---: |\n|     | -2  | 1    |  2     |"
+    }
+  },
+  {
+    "provider_id": "theinitium",
+    "provider_name": "端传媒",
+    "route_key": "/app/:category?",
+    "route": {
+      "name": "App",
+      "path": "/app/:category?",
+      "example": "/theinitium/app",
+      "parameters": {
+        "category": "Category, see below, latest_sc by default"
+      },
+      "description": "抓取[The Initium App](https://app.theinitium.com/)的文章列表\n\n::: warning\n此路由暂不支持登陆认证\n:::\n\nCategory 栏目：\n\n| ----- | 简体中文     | 繁體中文      |\n| ----- | ----------------- | ---------------- |\n| 最新   | latest_sc | latest_tc |\n| 日报   | daily_brief_sc | daily_brief_tc |\n| 速递   | whats_new_sc | whats_new_tc |\n| 专题   | report_sc | report_tc |\n| 评论   | opinion_sc | opinion_tc |\n| 国际   | international_sc | international_tc |\n| 大陆   | mainland_sc | mainland_tc |\n| 香港   | hongkong_sc | hongkong_tc |\n| 台湾   | taiwan_sc | taiwan_tc |\n| 播客   | article_audio_sc | article_audio_tc |"
+    }
+  },
+  {
+    "provider_id": "theinitium",
+    "provider_name": "端传媒",
+    "route_key": "/channel/:type?/:language?",
+    "route": {
+      "name": "专题・栏目",
+      "path": "/channel/:type?/:language?",
+      "example": "/theinitium/channel/latest/zh-hans",
+      "parameters": {
+        "type": "栏目，缺省为最新",
+        "language": "语言，简体`zh-hans`，繁体`zh-hant`，缺省为简体"
+      },
+      "description": "Type 栏目：\n\n| 最新   | 深度    | What’s New | 广场              | 科技       | 风物    | 特约     | ... |\n| ------ | ------- | ---------- | ----------------- | ---------- | ------- | -------- | --- |\n| latest | feature | news-brief | notes-and-letters | technology | culture | pick_up | ... |"
+    }
+  },
+  {
+    "provider_id": "thepetcity",
+    "provider_name": "PetCity 毛孩日常",
+    "route_key": "/:term?",
+    "route": {
+      "name": "分類",
+      "path": "/:term?",
+      "example": "/thepetcity",
+      "parameters": {
+        "term": "見下表，留空為全部文章"
+      },
+      "description": "| Column Name       | TermID |\n| -------------------- | ------ |\n| Knowledge飼養大全     | 3      |\n| Funny News毛孩趣聞    | 2      |\n| Raise Pets 養寵物新手  | 5      |\n| Hot Spot 毛孩打卡點    | 4      |\n| Pet Staff 毛孩好物    | 1      |"
+    }
+  },
+  {
+    "provider_id": "twreporter",
+    "provider_name": "報導者",
+    "route_key": "/newest",
+    "route": {
+      "name": "最新",
+      "path": "/newest",
+      "example": "/twreporter/newest",
+      "parameters": {},
       "description": ""
     }
   },
   {
-    "provider_id": "timednews",
-    "provider_name": "时刻新闻",
-    "route_key": "/news/:type?",
+    "provider_id": "yahoo",
+    "provider_name": "Yahoo",
+    "route_key": "/news/providers/:region/list",
     "route": {
-      "name": "新闻",
-      "path": "/news/:type?",
-      "example": "/timednews/news",
+      "name": "新聞來源列表",
+      "path": "/news/providers/:region/list",
+      "example": "/yahoo/news/providers/tw/list",
       "parameters": {
-        "type": "子分类，见下表，默认为全部"
+        "region": "地区, 同路由\"新闻来源\"中的支持地区, 即 hk 或 tw"
       },
-      "description": "子分类\n\n| 全部 | 时政           | 财经    | 科技       | 社会   | 体娱   | 国际          | 美国 | 中国 | 欧洲   | 评论     |\n| ---- | -------------- | ------- | ---------- | ------ | ------ | ------------- | ---- | ---- | ------ | -------- |\n| all  | currentAffairs | finance | technology | social | sports | international | usa  | cn   | europe | comments |"
-    }
-  },
-  {
-    "provider_id": "zhitongcaijing",
-    "provider_name": "智通财经网",
-    "route_key": "/:id?/:category?",
-    "route": {
-      "name": "推荐",
-      "path": "/:id?/:category?",
-      "example": "/zhitongcaijing",
-      "parameters": {
-        "id": "栏目 id，可在对应栏目页 URL 中找到，默认为 recommend，即推荐",
-        "category": "分类 id，可在对应栏目子分类页 URL 中找到，默认为全部"
-      },
-      "description": "| id           | 栏目 |\n| ------------ | ---- |\n| recommend    | 推荐 |\n| hkstock      | 港股 |\n| meigu        | 美股 |\n| agu          | 沪深 |\n| ct           | 创投 |\n| esg          | ESG  |\n| aqs          | 券商 |\n| ajj          | 基金 |\n| focus        | 要闻 |\n| announcement | 公告 |\n| research     | 研究 |\n| shares       | 新股 |\n| bazaar       | 市场 |\n| company      | 公司 |"
+      "description": ""
     }
   }
 ]

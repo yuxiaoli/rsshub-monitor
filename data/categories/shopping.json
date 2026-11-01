@@ -1,34 +1,50 @@
 [
   {
-    "provider_id": "mi",
-    "provider_name": "小米",
-    "route_key": "/crowdfunding",
+    "provider_id": "guangdiu",
+    "provider_name": "逛丢",
+    "route_key": "/:query?",
     "route": {
-      "path": "/crowdfunding",
-      "example": "/mi/crowdfunding",
-      "name": "小米众筹",
-      "view": 5,
-      "provider_id": "mi",
-      "provider_name": "小米",
-      "route_key": "/crowdfunding"
+      "path": "/:query?",
+      "example": "/guangdiu/k=daily",
+      "parameters": {
+        "query": "链接参数，对应网址问号后的内容"
+      },
+      "name": "国内折扣 / 海外折扣",
+      "description": "::: tip\n  海外折扣: [`/guangdiu/k=daily&c=us`](https://rsshub.app/guangdiu/k=daily&c=us)\n:::",
+      "provider_id": "guangdiu",
+      "provider_name": "逛丢",
+      "route_key": "/:query?"
     }
   },
   {
-    "provider_id": "showstart",
-    "provider_name": "秀动网",
-    "route_key": "/event/:cityCode/:showStyle?",
+    "provider_id": "guangdiu",
+    "provider_name": "逛丢",
+    "route_key": "/search/:query?",
     "route": {
-      "path": "/event/:cityCode/:showStyle?",
-      "example": "/showstart/event/571/3",
+      "path": "/search/:query?",
+      "example": "/guangdiu/search/q=百度网盘",
       "parameters": {
-        "cityCode": "演出城市 (编号)",
-        "showStyle": "演出风格 (编号)"
+        "query": "链接参数，对应网址问号后的内容"
       },
-      "name": "按城市 - 演出更新",
-      "description": "::: tip\n-   演出城市 `cityCode` 查询: `/showstart/search/city/:keyword`, 如: [https://rsshub.app/showstart/search/city/杭州](https://rsshub.app/showstart/search/city/杭州)\n\n-   演出风格 `showStyle` 查询: `/showstart/search/style/:keyword`，如: [https://rsshub.app/showstart/search/style/摇滚](https://rsshub.app/showstart/search/style/摇滚)\n:::",
-      "provider_id": "showstart",
-      "provider_name": "秀动网",
-      "route_key": "/event/:cityCode/:showStyle?"
+      "name": "关键字搜索",
+      "provider_id": "guangdiu",
+      "provider_name": "逛丢",
+      "route_key": "/search/:query?"
+    }
+  },
+  {
+    "provider_id": "shoac",
+    "provider_name": "上海东方艺术中心",
+    "route_key": "/recent-show",
+    "route": {
+      "path": "/recent-show",
+      "example": "/shoac/recent-show",
+      "parameters": {},
+      "name": "演出月历",
+      "url": "shoac.com.cn/",
+      "provider_id": "shoac",
+      "provider_name": "上海东方艺术中心",
+      "route_key": "/recent-show"
     }
   }
 ]

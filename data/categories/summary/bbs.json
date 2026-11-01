@@ -1,28 +1,18 @@
 [
   {
-    "provider_id": "huoxian",
-    "provider_name": "火线",
-    "route_key": "/zone",
+    "provider_id": "1point3acres",
+    "provider_name": "一亩三分地",
+    "route_key": "/offer/:year?/:major?/:school?",
     "route": {
-      "name": "Zone",
-      "path": "/zone",
-      "example": "/huoxian/zone",
-      "parameters": {},
-      "description": ""
-    }
-  },
-  {
-    "provider_id": "meteor",
-    "provider_name": "Meteor",
-    "route_key": "/:board?",
-    "route": {
-      "name": "看板",
-      "path": "/:board?",
-      "example": "/meteor/all",
+      "name": "录取结果",
+      "path": "/offer/:year?/:major?/:school?",
+      "example": "/1point3acres/offer/12/null/CMU",
       "parameters": {
-        "board": "看板 ID 或簡稱，可在 URL 或下方路由找到，預設為 `all`"
+        "year": "录取年份  id，空为null",
+        "major": "录取专业 id，空为null",
+        "school": "录取学校 id，空为null"
       },
-      "description": ""
+      "description": "::: tip 三个 id 获取方式\n  1.  打开 [https://offer.1point3acres.com](https://offer.1point3acres.com)\n  2.  打开控制台\n  3.  切换到 Network 面板\n  4.  点击 搜索 按钮\n  5.  点击 results?ps=15&pg=1 POST 请求\n  6.  找到 Request Payload 请求参数，例如 `filters: {planyr: \"13\", planmajor: \"1\", outname_w: \"ACADIAU\"}` ，则三个 id 分别为: 13,1,ACADIAU\n:::"
     }
   }
 ]

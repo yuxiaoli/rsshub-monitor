@@ -1,42 +1,73 @@
 [
   {
-    "provider_id": "cncf",
-    "provider_name": "CNCF",
-    "route_key": "/:cate?",
+    "provider_id": "alistapart",
+    "provider_name": "A List Apart",
+    "route_key": "/",
     "route": {
-      "name": "Category",
-      "path": "/:cate?",
-      "example": "/cncf",
-      "parameters": {
-        "cate": "blog by default"
-      },
-      "description": "| Blog | News | Announcements | Reports |\n| ---- | ---- | ------------- | ------- |\n| blog | news | announcements | reports |"
-    }
-  },
-  {
-    "provider_id": "codeforces",
-    "provider_name": "Codeforces",
-    "route_key": "/contests",
-    "route": {
-      "name": "Latest contests",
-      "path": "/contests",
-      "example": "/codeforces/contests",
+      "name": "Home Feed",
+      "path": "/",
+      "example": "/alistapart",
       "parameters": {},
       "description": ""
     }
   },
   {
-    "provider_id": "github",
-    "provider_name": "GitHub",
-    "route_key": "/comments/:user/:repo/:number?",
+    "provider_id": "aliyun",
+    "provider_name": "阿里云",
+    "route_key": "/developer/group/:type",
     "route": {
-      "name": "Issue / Pull Request comments",
-      "path": "/comments/:user/:repo/:number?",
-      "example": "/github/comments/DIYgod/RSSHub/8116",
+      "name": "开发者社区 - 主题",
+      "path": "/developer/group/:type",
+      "example": "/aliyun/developer/group/alitech",
       "parameters": {
-        "user": "User / Org name",
-        "repo": "Repo name",
-        "number": "Issue or pull number (if omitted: all)"
+        "type": "对应技术领域分类"
+      },
+      "description": ""
+    }
+  },
+  {
+    "provider_id": "cybersecurityventures",
+    "provider_name": "Cybercrime Magazine",
+    "route_key": "/news/:category?",
+    "route": {
+      "name": "News",
+      "path": "/news/:category?",
+      "example": "/cybersecurityventures/news",
+      "parameters": {
+        "category": {
+          "description": "news category",
+          "default": "today",
+          "options": [
+            {
+              "value": "today",
+              "label": "Today's News"
+            },
+            {
+              "value": "intrusion-daily-cyber-threat-alert",
+              "label": "Cyberattacks"
+            },
+            {
+              "value": "ransomware-minute",
+              "label": "Ransomware"
+            },
+            {
+              "value": "cryptocrime",
+              "label": "Cryptocrime"
+            },
+            {
+              "value": "hack-blotter",
+              "label": "Hack Blotter"
+            },
+            {
+              "value": "cybersecurity-venture-capital-vc-deals",
+              "label": "VC Deal Flow"
+            },
+            {
+              "value": "mergers-and-acquisitions-report",
+              "label": "M&A Tracker"
+            }
+          ]
+        }
       },
       "description": ""
     }
@@ -44,32 +75,78 @@
   {
     "provider_id": "github",
     "provider_name": "GitHub",
-    "route_key": "/contributors/:user/:repo/:order?/:anon?",
+    "route_key": "/user/followers/:user",
     "route": {
-      "name": "Repo Contributors",
-      "path": "/contributors/:user/:repo/:order?/:anon?",
-      "example": "/github/contributors/DIYgod/RSSHub",
+      "name": "User Followers",
+      "path": "/user/followers/:user",
+      "example": "/github/user/followers/HenryQW",
+      "parameters": {
+        "user": "GitHub username"
+      },
+      "description": ""
+    }
+  },
+  {
+    "provider_id": "github",
+    "provider_name": "GitHub",
+    "route_key": "/gist/:gistId",
+    "route": {
+      "name": "Gist Commits",
+      "path": "/gist/:gistId",
+      "example": "/github/gist/d2c152bb7179d07015f336b1a0582679",
+      "parameters": {
+        "gistId": "Gist ID"
+      },
+      "description": ""
+    }
+  },
+  {
+    "provider_id": "github",
+    "provider_name": "GitHub",
+    "route_key": "/issue/:user/:repo/:state?/:labels?",
+    "route": {
+      "name": "Repo Issues",
+      "path": "/issue/:user/:repo/:state?/:labels?",
+      "example": "/github/issue/DIYgod/RSSHub/open",
+      "parameters": {
+        "user": "GitHub username",
+        "repo": "GitHub repo name",
+        "state": {
+          "description": "the state of the issues.",
+          "default": "open",
+          "options": [
+            {
+              "label": "Open",
+              "value": "open"
+            },
+            {
+              "label": "Closed",
+              "value": "closed"
+            },
+            {
+              "label": "All",
+              "value": "all"
+            }
+          ]
+        },
+        "labels": "a list of comma separated label names"
+      },
+      "description": ""
+    }
+  },
+  {
+    "provider_id": "github",
+    "provider_name": "GitHub",
+    "route_key": "/pull/:user/:repo/:state?/:labels?",
+    "route": {
+      "name": "Repo Pull Requests",
+      "path": "/pull/:user/:repo/:state?/:labels?",
+      "example": "/github/pull/DIYgod/RSSHub",
       "parameters": {
         "user": "User name",
         "repo": "Repo name",
-        "order": "Sort order by commit numbers, desc and asc (descending by default)",
-        "anon": "Show anonymous users. Defaults to no, use any values for yes."
-      },
-      "description": ""
-    }
-  },
-  {
-    "provider_id": "github",
-    "provider_name": "GitHub",
-    "route_key": "/repos/:user/:type?/:sort?",
-    "route": {
-      "name": "User Repo",
-      "path": "/repos/:user/:type?/:sort?",
-      "example": "/github/repos/DIYgod",
-      "parameters": {
-        "user": "GitHub username",
-        "type": "Type of repository, can be `all`, `owner`, `member`, `public`, `private`, `forks`, `sources`",
-        "sort": "Sort by `created`, `updated`, `pushed`, `full_name`"
+        "state": "the state of pull requests. Can be either `open`, `closed`, or `all`. Default: `open`.",
+        "labels": "a list of comma separated label names"
       },
       "description": ""
     }
@@ -89,18 +166,15 @@
     }
   },
   {
-    "provider_id": "hellogithub",
-    "provider_name": "HelloGitHub",
-    "route_key": "/home/:sort?/:id?",
+    "provider_id": "huggingface",
+    "provider_name": "Huggingface",
+    "route_key": "/daily-papers",
     "route": {
-      "name": "开源项目",
-      "path": "/home/:sort?/:id?",
-      "example": "/hellogithub/home",
-      "parameters": {
-        "sort": "排序方式，见下表，默认为 `featured`，即精选",
-        "id": "标签 id，可在对应标签页 URL 中找到，默认为全部标签"
-      },
-      "description": "| 精选 | 全部 |\n| ---- | ---- |\n| featured  | all |"
+      "name": "Daily Papers",
+      "path": "/daily-papers",
+      "example": "/huggingface/daily-papers",
+      "parameters": {},
+      "description": ""
     }
   },
   {
@@ -118,45 +192,17 @@
     }
   },
   {
-    "provider_id": "juejin",
-    "provider_name": "掘金",
-    "route_key": "/pins/:type?",
+    "provider_id": "oschina",
+    "provider_name": "开源中国",
+    "route_key": "/topic/:topic",
     "route": {
-      "name": "沸点",
-      "path": "/pins/:type?",
-      "example": "/juejin/pins/6824710202487472141",
+      "name": "问答主题",
+      "path": "/topic/:topic",
+      "example": "/oschina/topic/weekly-news",
       "parameters": {
-        "type": "默认为 recommend，见下表"
-      },
-      "description": "| 推荐      | 热门 | 上班摸鱼            | 内推招聘            | 一图胜千言          | 今天学到了          | 每天一道算法题      | 开发工具推荐        | 树洞一下            |\n| --------- | ---- | ------------------- | ------------------- | ------------------- | ------------------- | ------------------- | ------------------- | ------------------- |\n| recommend | hot  | 6824710203301167112 | 6819970850532360206 | 6824710202487472141 | 6824710202562969614 | 6824710202378436621 | 6824710202000932877 | 6824710203112423437 |"
-    }
-  },
-  {
-    "provider_id": "lanqiao",
-    "provider_name": "蓝桥云课",
-    "route_key": "/author/:uid",
-    "route": {
-      "name": "作者发布的课程",
-      "path": "/author/:uid",
-      "example": "/lanqiao/author/1701267",
-      "parameters": {
-        "uid": "作者 `uid` 可在作者主页 URL 中找到"
+        "topic": "主题名，可从 [全部主题](https://www.oschina.net/question/topics) 进入主题页，在 URL 中找到"
       },
       "description": ""
-    }
-  },
-  {
-    "provider_id": "zaozao",
-    "provider_name": "前端早早聊",
-    "route_key": "/article/:type?",
-    "route": {
-      "name": "文章",
-      "path": "/article/:type?",
-      "example": "/zaozao/article/quality",
-      "parameters": {
-        "type": "文章分类"
-      },
-      "description": "| 精品推荐  | 技术干货 | 职场成长 | 社区动态  | 组件物料 | 行业动态 |\n| --------- | -------- | -------- | --------- | -------- | -------- |\n| recommend | quality  | growth   | community | material | industry |"
     }
   }
 ]

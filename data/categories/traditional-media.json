@@ -1,87 +1,239 @@
 [
   {
-    "provider_id": "cctv",
-    "provider_name": "央视新闻",
-    "route_key": "/:category",
+    "provider_id": "caixinglobal",
+    "provider_name": "Caixin Global",
+    "route_key": "/latest",
     "route": {
-      "path": "/:category",
-      "example": "/cctv/world",
-      "parameters": {
-        "category": "分类名"
-      },
-      "name": "专题",
-      "description": "| 新闻 | 国内  | 国际  | 社会    | 法治 | 文娱 | 科技 | 生活 | 教育 | 每周质量报告 | 新闻 1+1  |\n| ---- | ----- | ----- | ------- | ---- | ---- | ---- | ---- | ---- | ------------ | --------- |\n| news | china | world | society | law  | ent  | tech | life | edu  | mzzlbg       | xinwen1j1 |",
-      "provider_id": "cctv",
-      "provider_name": "央视新闻",
-      "route_key": "/:category"
+      "path": "/latest",
+      "example": "/caixinglobal/latest",
+      "parameters": {},
+      "name": "Latest News",
+      "url": "caixinglobal.com/news",
+      "provider_id": "caixinglobal",
+      "provider_name": "Caixin Global",
+      "route_key": "/latest"
     }
   },
   {
-    "provider_id": "huanqiu",
-    "provider_name": "环球网",
-    "route_key": "/news/:category?",
+    "provider_id": "cgtn",
+    "provider_name": "中国环球电视网",
+    "route_key": "/podcast/:category/:id",
     "route": {
-      "path": "/news/:category?",
-      "example": "/huanqiu/news/china",
+      "path": "/podcast/:category/:id",
+      "example": "/cgtn/podcast/ezfm/4",
       "parameters": {
-        "category": "类别，可以使用二级域名作为参数，默认为：china"
+        "category": "类型名",
+        "id": "播客 id"
+      },
+      "name": "播客",
+      "description": "> 类型名与播客 id 可以在播客对应的 URL 中找到\n  > 如 URL `https://radio.cgtn.com/podcast/column/ezfm/More-to-Read/4` ，其 `category` 为 `ezfm` ，`id` 为 `4`，对应的订阅路由为 [`/podcast/ezfm/4`](https://rsshub.app/podcast/ezfm/4)",
+      "provider_id": "cgtn",
+      "provider_name": "中国环球电视网",
+      "route_key": "/podcast/:category/:id"
+    }
+  },
+  {
+    "provider_id": "cna",
+    "provider_name": "中央通讯社",
+    "route_key": "/:id?",
+    "route": {
+      "path": "/:id?",
+      "example": "/cna/aall",
+      "parameters": {
+        "id": "分类 id 或新闻专题 id。分类 id 见下表，新闻专题 id 為 https://www.cna.com.tw/list/newstopic.aspx 中，連結的數字部份。此參數默认为 aall"
       },
       "name": "分类",
-      "url": "huanqiu.com/",
-      "description": "| 国内新闻 | 国际新闻 | 军事 | 台海   | 评论    |\n| -------- | -------- | ---- | ------ | ------- |\n| china    | world    | mil  | taiwai | opinion |",
-      "provider_id": "huanqiu",
-      "provider_name": "环球网",
-      "route_key": "/news/:category?"
+      "description": "| 即時 | 政治 | 國際 | 兩岸 | 產經 | 證券 | 科技 | 生活 | 社會 | 地方 | 文化 | 運動 | 娛樂 |\n| ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- |\n| aall | aipl | aopl | acn  | aie  | asc  | ait  | ahel | asoc | aloc | acul | aspt | amov |",
+      "provider_id": "cna",
+      "provider_name": "中央通讯社",
+      "route_key": "/:id?"
     }
   },
   {
-    "provider_id": "ntdtv",
-    "provider_name": "新唐人电视台",
-    "route_key": "/:language/:id",
+    "provider_id": "cna",
+    "provider_name": "中央通讯社",
+    "route_key": "/web/:id?",
     "route": {
-      "path": "/:language/:id",
-      "example": "/ntdtv/b5/prog1201",
+      "path": "/web/:id?",
+      "example": "/cna/web/aall",
       "parameters": {
-        "language": "语言，简体为`gb`，繁体为`b5`",
-        "id": "子频道名称"
+        "id": "分类 id，见上表。此參數默认为 aall"
       },
-      "name": "频道",
-      "description": "参数均可在官网获取，如：\n\n  `https://www.ntdtv.com/b5/prog1201` 对应 `/ntdtv/b5/prog1201`",
-      "provider_id": "ntdtv",
-      "provider_name": "新唐人电视台",
-      "route_key": "/:language/:id"
+      "name": "分类 (网页爬虫方法)",
+      "provider_id": "cna",
+      "provider_name": "中央通讯社",
+      "route_key": "/web/:id?"
     }
   },
   {
-    "provider_id": "udn",
-    "provider_name": "聯合新聞網",
-    "route_key": "/news/breakingnews/:id",
+    "provider_id": "nhk",
+    "provider_name": "NHK",
+    "route_key": "/news/:lang?",
     "route": {
-      "path": "/news/breakingnews/:id",
-      "example": "/udn/news/breakingnews/99",
+      "path": "/news/:lang?",
+      "view": 0,
+      "example": "/nhk/news/en",
       "parameters": {
-        "id": "类别"
+        "lang": {
+          "description": "Language, see below",
+          "options": [
+            {
+              "value": "ar",
+              "label": "العربية"
+            },
+            {
+              "value": "bn",
+              "label": "বাংলা"
+            },
+            {
+              "value": "my",
+              "label": "မြန်မာဘာသာစကား"
+            },
+            {
+              "value": "zh",
+              "label": "中文（简体）"
+            },
+            {
+              "value": "zt",
+              "label": "中文（繁體）"
+            },
+            {
+              "value": "en",
+              "label": "English"
+            },
+            {
+              "value": "fr",
+              "label": "Français"
+            },
+            {
+              "value": "hi",
+              "label": "हिन्दी"
+            },
+            {
+              "value": "id",
+              "label": "Bahasa Indonesia"
+            },
+            {
+              "value": "ko",
+              "label": "코리언"
+            },
+            {
+              "value": "fa",
+              "label": "فارسی"
+            },
+            {
+              "value": "pt",
+              "label": "Português"
+            },
+            {
+              "value": "ru",
+              "label": "Русский"
+            },
+            {
+              "value": "es",
+              "label": "Español"
+            },
+            {
+              "value": "sw",
+              "label": "Kiswahili"
+            },
+            {
+              "value": "th",
+              "label": "ภาษาไทย"
+            },
+            {
+              "value": "tr",
+              "label": "Türkçe"
+            },
+            {
+              "value": "uk",
+              "label": "Українська"
+            },
+            {
+              "value": "ur",
+              "label": "اردو"
+            },
+            {
+              "value": "vi",
+              "label": "Tiếng Việt"
+            }
+          ],
+          "default": "en"
+        }
       },
-      "name": "即時新聞",
-      "description": "| 0    | 1    | 2    | 3    | 4    | 5    | 6    | 7    | 8    | 9    | 11   | 12   | 13   | 99     |\n| ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ------ |\n| 精選 | 要聞 | 社會 | 地方 | 兩岸 | 國際 | 財經 | 運動 | 娛樂 | 生活 | 股市 | 文教 | 數位 | 不分類 |",
-      "provider_id": "udn",
-      "provider_name": "聯合新聞網",
-      "route_key": "/news/breakingnews/:id"
+      "name": "WORLD-JAPAN - Top Stories",
+      "provider_id": "nhk",
+      "provider_name": "NHK",
+      "route_key": "/news/:lang?"
+    }
+  },
+  {
+    "provider_id": "npr",
+    "provider_name": "National Public Radio",
+    "route_key": "/:endpoint?",
+    "route": {
+      "path": "/:endpoint?",
+      "example": "/npr/1001",
+      "parameters": {
+        "endpoint": "Channel ID, can be found in Official RSS URL, `1001` by default"
+      },
+      "name": "News",
+      "description": "Provide full article RSS for CBC topics.",
+      "provider_id": "npr",
+      "provider_name": "National Public Radio",
+      "route_key": "/:endpoint?"
+    }
+  },
+  {
+    "provider_id": "publico",
+    "provider_name": "Público",
+    "route_key": "/sociedad/:subsection?",
+    "route": {
+      "path": "/sociedad/:subsection?",
+      "parameters": {
+        "subsection": {
+          "description": "Filter by subsection. Check the subsections available on the newspaper's website."
+        }
+      },
+      "example": "/publico/sociedad",
+      "name": "Sociedad",
+      "provider_id": "publico",
+      "provider_name": "Público",
+      "route_key": "/sociedad/:subsection?"
+    }
+  },
+  {
+    "provider_id": "sputniknews",
+    "provider_name": "Sputnik News 俄罗斯卫星通讯社",
+    "route_key": "/:category?/:language?",
+    "route": {
+      "path": "/:category?/:language?",
+      "example": "/sputniknews",
+      "parameters": {
+        "category": "Category, can be found in URL, `news` by default",
+        "language": "Language, see below, English by default"
+      },
+      "name": "Category",
+      "description": "Categories for International site:\n\n| WORLD | COVID-19 | BUSINESS | SPORT | TECH | OPINION |\n| ----- | -------- | -------- | ----- | ---- | ------- |\n| world | covid-19 | business | sport | tech | opinion |\n\n  Categories for Chinese site:\n\n| 新闻 | 中国  | 俄罗斯 | 国际            | 俄中关系                 | 评论    |\n| ---- | ----- | ------ | --------------- | ------------------------ | ------- |\n| news | china | russia | category_guoji | russia_china_relations | opinion |\n\n  Language\n\n| Language    | Id          |\n| ----------- | ----------- |\n| English     | english     |\n| Spanish     | spanish     |\n| German      | german      |\n| French      | french      |\n| Greek       | greek       |\n| Italian     | italian     |\n| Czech       | czech       |\n| Polish      | polish      |\n| Serbian     | serbian     |\n| Latvian     | latvian     |\n| Lithuanian  | lithuanian  |\n| Moldavian   | moldavian   |\n| Belarusian  | belarusian  |\n| Armenian    | armenian    |\n| Abkhaz      | abkhaz      |\n| Ssetian     | ssetian     |\n| Georgian    | georgian    |\n| Azerbaijani | azerbaijani |\n| Arabic      | arabic      |\n| Turkish     | turkish     |\n| Persian     | persian     |\n| Dari        | dari        |\n| Kazakh      | kazakh      |\n| Kyrgyz      | kyrgyz      |\n| Uzbek       | uzbek       |\n| Tajik       | tajik       |\n| Vietnamese  | vietnamese  |\n| Japanese    | japanese    |\n| Chinese     | chinese     |\n| Portuguese  | portuguese  |",
+      "provider_id": "sputniknews",
+      "provider_name": "Sputnik News 俄罗斯卫星通讯社",
+      "route_key": "/:category?/:language?"
     }
   },
   {
     "provider_id": "yicai",
     "provider_name": "第一财经",
-    "route_key": "/brief",
+    "route_key": "/author/:id?",
     "route": {
-      "path": "/brief",
-      "example": "/yicai/brief",
-      "parameters": {},
-      "name": "正在",
-      "url": "yicai.com/brief",
+      "path": "/author/:id?",
+      "example": "/yicai/author/100005663",
+      "parameters": {
+        "id": "作者 id，可在对应作者页中找到，默认为第一财经研究院"
+      },
+      "name": "一财号",
       "provider_id": "yicai",
       "provider_name": "第一财经",
-      "route_key": "/brief"
+      "route_key": "/author/:id?"
     }
   }
 ]

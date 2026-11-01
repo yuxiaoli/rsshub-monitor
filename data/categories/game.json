@@ -17,90 +17,55 @@
     }
   },
   {
-    "provider_id": "counter-strike",
-    "provider_name": "Counter Strike",
-    "route_key": "/news/:category?/:language?",
+    "provider_id": "ps",
+    "provider_name": "PlayStation Store",
+    "route_key": "/monthly-games",
     "route": {
-      "path": "/news/:category?/:language?",
-      "name": "News",
-      "url": "www.counter-strike.net",
-      "example": "/counter-strike/news",
-      "parameters": {
-        "category": "Category, `updates` or `all`, `all` by default",
-        "language": "Language, english by default, see below for more languages"
-      },
-      "description": "::: tip\n  If you subscribe to [Updates in English](https://www.counter-strike.net/news/updates?l=english)，where the URL is `https://www.counter-strike.net/news/updates?l=english`, extract the `l`, which is `english`, and use it as the parameter to fill in. Therefore, the route will be [`/counter-strike/news/updates/english`](https://rsshub.app/counter-strike/news/updates/english).\n:::\n\n<details>\n<summary>More languages</summary>\n\n| 语言代码                                          | 语言名称   |\n| ------------------------------------------------- | ---------- |\n| English                                           | english    |\n| Español - España (Spanish - Spain)                | spanish    |\n| Français (French)                                 | french     |\n| Italiano (Italian)                                | italian    |\n| Deutsch (German)                                  | german     |\n| Ελληνικά (Greek)                                  | greek      |\n| 한국어 (Korean)                                   | koreana    |\n| 简体中文 (Simplified Chinese)                     | schinese   |\n| 繁體中文 (Traditional Chinese)                    | tchinese   |\n| Русский (Russian)                                 | russian    |\n| ไทย (Thai)                                        | thai       |\n| 日本語 (Japanese)                                 | japanese   |\n| Português (Portuguese)                            | portuguese |\n| Português - Brasil (Portuguese - Brazil)          | brazilian  |\n| Polski (Polish)                                   | polish     |\n| Dansk (Danish)                                    | danish     |\n| Nederlands (Dutch)                                | dutch      |\n| Suomi (Finnish)                                   | finnish    |\n| Norsk (Norwegian)                                 | norwegian  |\n| Svenska (Swedish)                                 | swedish    |\n| Čeština (Czech)                                   | czech      |\n| Magyar (Hungarian)                                | hungarian  |\n| Română (Romanian)                                 | romanian   |\n| Български (Bulgarian)                             | bulgarian  |\n| Türkçe (Turkish)                                  | turkish    |\n| Українська (Ukrainian)                            | ukrainian  |\n| Tiếng Việt (Vietnamese)                           | vietnamese |\n| Español - Latinoamérica (Spanish - Latin America) | latam      |\n\n</details>\n    ",
-      "provider_id": "counter-strike",
-      "provider_name": "Counter Strike",
-      "route_key": "/news/:category?/:language?"
+      "path": "/monthly-games",
+      "view": 5,
+      "example": "/ps/monthly-games",
+      "parameters": {},
+      "name": "PlayStation Monthly Games",
+      "url": "www.playstation.com/en-sg/ps-plus/whats-new",
+      "provider_id": "ps",
+      "provider_name": "PlayStation Store",
+      "route_key": "/monthly-games"
     }
   },
   {
-    "provider_id": "gf-cn",
-    "provider_name": "少女前线",
-    "route_key": "/news/:category?",
+    "provider_id": "taptap",
+    "provider_name": "TapTap",
+    "route_key": "/changelog/:id/:lang?",
     "route": {
-      "path": "/news/:category?",
-      "example": "/gf-cn/news",
+      "path": "/changelog/:id/:lang?",
+      "example": "/taptap/changelog/60809/en_US",
       "parameters": {
-        "category": "分类，见下表，默认为新闻"
+        "id": "游戏 ID，游戏主页 URL 中获取",
+        "lang": "语言，默认使用 `zh_CN`，亦可使用 `en_US`"
       },
-      "name": "情报局",
-      "description": "| 新闻 | 公告 |\n| ---- | ---- |\n| 1    | 3    |",
-      "provider_id": "gf-cn",
-      "provider_name": "少女前线",
-      "route_key": "/news/:category?"
+      "name": "游戏更新",
+      "provider_id": "taptap",
+      "provider_name": "TapTap",
+      "route_key": "/changelog/:id/:lang?"
     }
   },
   {
-    "provider_id": "indienova",
-    "provider_name": "indienova 独立游戏",
-    "route_key": "/:type",
+    "provider_id": "taptap",
+    "provider_name": "TapTap",
+    "route_key": "/intl/review/:id/:order?/:lang?",
     "route": {
-      "path": "/:type",
-      "example": "/indienova/article",
+      "path": "/intl/review/:id/:order?/:lang?",
+      "example": "/taptap/intl/review/82354/recent",
       "parameters": {
-        "type": "类型: `article` 文章，`development` 开发"
+        "id": "Game's App ID, you may find it from the URL of the Game",
+        "order": "Sort Method, default is `helpful`, checkout the table below for possible values",
+        "lang": "Language, checkout the table below for possible values, default is `en_US`"
       },
-      "name": "文章",
-      "provider_id": "indienova",
-      "provider_name": "indienova 独立游戏",
-      "route_key": "/:type"
-    }
-  },
-  {
-    "provider_id": "qq",
-    "provider_name": "腾讯网",
-    "route_key": "/cfhd/news/:category?",
-    "route": {
-      "path": "/cfhd/news/:category?",
-      "name": "穿越火线 CFHD 专区资讯中心",
-      "url": "cfhd.cf.qq.com",
-      "example": "/qq/cfhd/news",
-      "parameters": {
-        "category": "分类，默认为 60847，即最新，可在对应分类页 URL 中找到"
-      },
-      "description": "::: tip\n  若订阅 [穿越火线 CFHD 专区资讯中心 - 最新](https://cfhd.cf.qq.com/webplat/info/news_version3/37427/59139/59140/60847/m22510/list_1.shtml)，网址为 `https://cfhd.cf.qq.com/webplat/info/news_version3/37427/59139/59140/60847/m22510/list_1.shtml`。截取 `https://cfhd.cf.qq.com/webplat/info/news_version3/37427/59139/59140/` 到末尾 `/m22510/list_1.shtml` 的部分 `60847` 作为参数填入，此时路由为 [`/qq/cfhd/news/60847`](https://rsshub.app/qq/cfhd/news/60847)。\n:::\n\n| 分类                                                                                                  | ID                                            |\n| ----------------------------------------------------------------------------------------------------- | --------------------------------------------- |\n| [最新](https://cfhd.cf.qq.com/webplat/info/news_version3/37427/59139/59140/60847/m22510/list_1.shtml) | [60847](https://rsshub.app/qq/cfhd/news/60847) |\n| [公告](https://cfhd.cf.qq.com/webplat/info/news_version3/37427/59139/59140/59625/m22510/list_1.shtml) | [59625](https://rsshub.app/qq/cfhd/news/59625) |\n| [版本](https://cfhd.cf.qq.com/webplat/info/news_version3/37427/59139/59140/60850/m22510/list_1.shtml) | [60850](https://rsshub.app/qq/cfhd/news/60850) |\n| [赛事](https://cfhd.cf.qq.com/webplat/info/news_version3/37427/59139/59140/59626/m22510/list_1.shtml) | [59626](https://rsshub.app/qq/cfhd/news/59626) |\n| [杂谈](https://cfhd.cf.qq.com/webplat/info/news_version3/37427/59139/59140/59624/m22510/list_1.shtml) | [59624](https://rsshub.app/qq/cfhd/news/59624) |\n  ",
-      "provider_id": "qq",
-      "provider_name": "腾讯网",
-      "route_key": "/cfhd/news/:category?"
-    }
-  },
-  {
-    "provider_id": "tgbus",
-    "provider_name": "电玩巴士 TGBUS",
-    "route_key": "/list/:category",
-    "route": {
-      "path": "/list/:category",
-      "parameters": {
-        "category": "列表分类，见下表"
-      },
-      "example": "/tgbus/list/news",
-      "name": "文章列表",
-      "description": "| 最新资讯 | 游戏评测 | 游戏视频 | 巴士首页特稿 | 硬件资讯 |\n| -------- | -------- | -------- | ------------ | -------- |\n| news     | review   | video    | special      | hardware |",
-      "provider_id": "tgbus",
-      "provider_name": "电玩巴士 TGBUS",
-      "route_key": "/list/:category"
+      "name": "Ratings & Reviews",
+      "description": "Sort Method\n\n| Most Helpful | Most Recent |\n| ------------ | ----------- |\n| helpful      | recent      |\n\nLanguage Code\n\n| English (US) | 繁體中文 | 한국어 | 日本語 |\n| ------------ | -------- | ------ | ------ |\n| en_US       | zh_TW   | ko_KR | ja_JP |",
+      "provider_id": "taptap",
+      "provider_name": "TapTap",
+      "route_key": "/intl/review/:id/:order?/:lang?"
     }
   }
 ]

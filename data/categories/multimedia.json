@@ -2,34 +2,148 @@
   {
     "provider_id": "163",
     "provider_name": "网易公开课",
-    "route_key": "/music/djradio/:id/:info?",
+    "route_key": "/music/artist/songs/:id",
     "route": {
-      "path": "/music/djradio/:id/:info?",
-      "example": "/163/music/djradio/347317067",
+      "path": "/music/artist/songs/:id",
+      "example": "/163/music/artist/songs/2116",
       "parameters": {
-        "id": "节目 id, 可在电台节目页 URL 中找到",
-        "info": "默认在正文尾部显示节目相关信息，任意值为不显示"
+        "id": "歌手 id, 可在歌手详情页 URL 中找到"
       },
-      "name": "电台节目",
+      "name": "歌手歌曲",
       "provider_id": "163",
       "provider_name": "网易公开课",
-      "route_key": "/music/djradio/:id/:info?"
+      "route_key": "/music/artist/songs/:id"
     }
   },
   {
-    "provider_id": "qingting",
-    "provider_name": "蜻蜓 FM",
-    "route_key": "/channel/:id",
+    "provider_id": "163",
+    "provider_name": "网易公开课",
+    "route_key": "/music/user/playlist/:uid",
     "route": {
-      "path": "/channel/:id",
-      "example": "/qingting/channel/293411",
+      "path": "/music/user/playlist/:uid",
+      "example": "/163/music/user/playlist/45441555",
       "parameters": {
-        "id": "专辑id, 可在专辑页 URL 中找到"
+        "uid": "用户 uid, 可在用户主页 URL 中找到"
       },
-      "name": "专辑",
-      "provider_id": "qingting",
-      "provider_name": "蜻蜓 FM",
-      "route_key": "/channel/:id"
+      "name": "用户歌单",
+      "provider_id": "163",
+      "provider_name": "网易公开课",
+      "route_key": "/music/user/playlist/:uid"
+    }
+  },
+  {
+    "provider_id": "6v123",
+    "provider_name": "6v 电影",
+    "route_key": "/latestMovies",
+    "route": {
+      "path": "/latestMovies",
+      "example": "/6v123/latestMovies",
+      "parameters": {},
+      "name": "最新电影",
+      "url": "hao6v.com/",
+      "provider_id": "6v123",
+      "provider_name": "6v 电影",
+      "route_key": "/latestMovies"
+    }
+  },
+  {
+    "provider_id": "6v123",
+    "provider_name": "6v 电影",
+    "route_key": "/latestTVSeries",
+    "route": {
+      "path": "/latestTVSeries",
+      "example": "/6v123/latestTVSeries",
+      "parameters": {},
+      "name": "最新电视剧",
+      "url": "hao6v.com/",
+      "provider_id": "6v123",
+      "provider_name": "6v 电影",
+      "route_key": "/latestTVSeries"
+    }
+  },
+  {
+    "provider_id": "chikubi",
+    "provider_name": "乳首ふぇち",
+    "route_key": "/category/:keyword",
+    "route": {
+      "path": "/category/:keyword",
+      "example": "/chikubi/category/nipple-lesbian",
+      "parameters": {
+        "keyword": "Keyword"
+      },
+      "name": "Category",
+      "provider_id": "chikubi",
+      "provider_name": "乳首ふぇち",
+      "route_key": "/category/:keyword"
+    }
+  },
+  {
+    "provider_id": "coomer",
+    "provider_name": "Coomer",
+    "route_key": "/:source?/:id?",
+    "route": {
+      "path": "/:source?/:id?",
+      "example": "/coomer",
+      "parameters": {
+        "source": "Source, see below, Posts by default",
+        "id": "User id, can be found in URL"
+      },
+      "name": "Posts",
+      "description": "Sources\n\n| Posts | OnlyFans | Fansly | CandFans |\n| ----- | -------- | ------- | -------- |\n| posts | onlyfans | fansly   | candfans |\n\n::: tip\n  When `posts` is selected as the value of the parameter **source**, the parameter **id** does not take effect.\n  There is an optinal parameter **limit** which controls the number of posts to fetch, default value is 25.\n:::",
+      "provider_id": "coomer",
+      "provider_name": "Coomer",
+      "route_key": "/:source?/:id?"
+    }
+  },
+  {
+    "provider_id": "ixigua",
+    "provider_name": "西瓜视频",
+    "route_key": "/user/video/:uid/:disableEmbed?",
+    "route": {
+      "path": "/user/video/:uid/:disableEmbed?",
+      "example": "/ixigua/user/video/4234740937",
+      "parameters": {
+        "uid": "用户 id, 可在用户主页中找到",
+        "disableEmbed": "默认为开启内嵌视频, 任意值为关闭"
+      },
+      "name": "用户视频投稿",
+      "provider_id": "ixigua",
+      "provider_name": "西瓜视频",
+      "route_key": "/user/video/:uid/:disableEmbed?"
+    }
+  },
+  {
+    "provider_id": "mixcloud",
+    "provider_name": "Mixcloud",
+    "route_key": "/:username/:type?",
+    "route": {
+      "path": "/:username/:type?",
+      "example": "/mixcloud/dholbach/uploads",
+      "parameters": {
+        "username": "Username, can be found in URL",
+        "type": "Type, see below, uploads by default"
+      },
+      "name": "User",
+      "description": "| Shows   | Reposts | Favorites | History | Stream |\n| ------- | ------- | --------- | ------- | ------ |\n| uploads | reposts | favorites | listens | stream |",
+      "provider_id": "mixcloud",
+      "provider_name": "Mixcloud",
+      "route_key": "/:username/:type?"
+    }
+  },
+  {
+    "provider_id": "olevod",
+    "provider_name": "欧乐影院",
+    "route_key": "/vod/:id",
+    "route": {
+      "path": "/vod/:id",
+      "example": "/olevod/vod/202449091",
+      "parameters": {
+        "id": "视频id号"
+      },
+      "name": "视频",
+      "provider_id": "olevod",
+      "provider_name": "欧乐影院",
+      "route_key": "/vod/:id"
     }
   }
 ]

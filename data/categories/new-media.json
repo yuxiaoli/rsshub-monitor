@@ -1,98 +1,151 @@
 [
   {
-    "provider_id": "bendibao",
-    "provider_name": "本地宝",
-    "route_key": "/news/:city",
+    "provider_id": "163",
+    "provider_name": "网易公开课",
+    "route_key": "/today/:need_content?",
     "route": {
-      "path": "/news/:city",
-      "example": "/bendibao/news/bj",
+      "path": "/today/:need_content?",
+      "example": "/163/today",
       "parameters": {
-        "city": "城市缩写，可在该城市页面的 URL 中找到"
+        "need_content": "需要获取全文，填写 true/yes 表示需要，默认需要"
       },
-      "name": "焦点资讯",
-      "url": "bendibao.com/",
-      "description": "| 城市名 | 缩写 |\n| ------ | ---- |\n| 北京   | bj   |\n| 上海   | sh   |\n| 广州   | gz   |\n| 深圳   | sz   |\n\n  更多城市请参见 [这里](http://www.bendibao.com/city.htm)\n\n  > **香港特别行政区** 和 **澳门特别行政区** 的本地宝城市页面不更新资讯。",
-      "provider_id": "bendibao",
-      "provider_name": "本地宝",
-      "route_key": "/news/:city"
+      "name": "今日关注",
+      "url": "wp.m.163.com/163/html/newsapp/todayFocus/index.html",
+      "description": "::: tip\n  参数 **需要获取全文** 设置为 `true` `yes` `t` `y` 等值后，RSS 会携带该新闻条目的对应全文。\n:::",
+      "provider_id": "163",
+      "provider_name": "网易公开课",
+      "route_key": "/today/:need_content?"
     }
   },
   {
-    "provider_id": "chaping",
-    "provider_name": "差评",
-    "route_key": "/newsflash",
+    "provider_id": "36kr",
+    "provider_name": "36kr",
+    "route_key": "/hot-list/:category?",
     "route": {
-      "path": "/newsflash",
-      "example": "/chaping/newsflash",
-      "parameters": {},
-      "name": "快讯",
-      "url": "chaping.cn/newsflash",
-      "provider_id": "chaping",
-      "provider_name": "差评",
-      "route_key": "/newsflash"
-    }
-  },
-  {
-    "provider_id": "chinaisa",
-    "provider_name": "中国钢铁工业协会",
-    "route_key": "/:id?",
-    "route": {
-      "path": "/:id?",
-      "example": "/chinaisa",
+      "path": "/hot-list/:category?",
+      "example": "/36kr/hot-list",
       "parameters": {
-        "id": "栏目，见下表，默认为钢协动态"
+        "category": "分类，默认为24小时热榜"
       },
-      "name": "栏目",
-      "description": "| 栏目     | id                                               |\n| -------- | --------------------------------------------------------------- |\n| 钢协动态 | 58af05dfb6b4300151760176d2aad0a04c275aaadbb1315039263f021f920dcd |\n| 钢协要闻 | 67ea4f106bd8f0843c0538d43833c463a0cd411fc35642cbd555a5f39fcf352b |\n| 会议报道 | e5070694f299a43b20d990e53b6a69dc02e755fef644ae667cf75deaff80407a |\n| 领导讲话 | a873c2e67b26b4a2d8313da769f6e106abc9a1ff04b7f1a50674dfa47cf91a7b |\n| 图片新闻 | 806254321b2459bddb3c2cb5590fef6332bd849079d3082daf6153d7f8d62e1e |\n\n<details>\n<summary>更多栏目</summary>\n\n#### 党建工作\n\n| 栏目                                                 | id                                                               |\n| ---------------------------------------------------- | ---------------------------------------------------------------- |\n| 党建工作                                             | 10e8911e0c852d91f08e173c768700da608abfb4e7b0540cb49fa5498f33522b |\n| 学习贯彻习近平新时代中国特色社会主义思想主题教育专栏 | b7a7ad4b5d8ffaca4b29f3538fd289da9d07f827f89e6ea57ef07257498aacf9 |\n| 党史学习教育专栏                                     | 4d8e7dec1b672704916331431156ea7628a598c191d751e4fc28408ccbd4e0c4 |\n| 不忘初心、牢记使命                                   | 427f7c28c90ec9db1aab78db8156a63ff2e23f6a0cea693e3847fe6d595753db |\n| 两学一做                                             | 5b0609fedc9052bb44f1cfe9acf5ec8c9fe960f22a07be69636f2cf1cacaa8f7 |\n| 钢协党代会                                           | beaaa0314f0f532d4b18244cd70df614a4af97465d974401b1f5b3349d78144b |\n| 创先争优                                             | e7ea82c886ba18691210aaf48b3582a92dca9c4f2aab912757cedafb066ff8a6 |\n| 青年工作                                             | 2706ee3a4a4c3c23e90e13c8fdc3002855d1dba394b61626562a97b33af3dbd0 |\n| 日常动态                                             | e21157a082fc0ab0d7062c8755e91472ee0d23de6ccc5c2a44b62e54062cf1e4 |\n\n#### 要闻\n\n| 栏目         | id                                                               |\n| ------------ | ---------------------------------------------------------------- |\n| 要闻         | c42511ce3f868a515b49668dd250290c80d4dc8930c7e455d0e6e14b8033eae2 |\n| 会员动态     | 268f86fdf61ac8614f09db38a2d0295253043b03e092c7ff48ab94290296125c |\n| 疫情应对专栏 | a83c48faeb34065fd9b33d3c84957a152675141458aedc0ec454b760c9fcad65 |\n\n#### 统计发布\n\n| 栏目     | id                                                               |\n| -------- | ---------------------------------------------------------------- |\n| 统计发布 | 2e3c87064bdfc0e43d542d87fce8bcbc8fe0463d5a3da04d7e11b4c7d692194b |\n| 生产经营 | 3238889ba0fa3aabcf28f40e537d440916a361c9170a4054f9fc43517cb58c1e |\n| 进出口   | 95ef75c752af3b6c8be479479d8b931de7418c00150720280d78c8f0da0a438c |\n| 环保统计 | 619ce7b53a4291d47c19d0ee0765098ca435e252576fbe921280a63fba4bc712 |\n\n#### 行业分析\n\n| 栏目     | id                                                               |\n| -------- | ---------------------------------------------------------------- |\n| 行业分析 | 1b4316d9238e09c735365896c8e4f677a3234e8363e5622ae6e79a5900a76f56 |\n| 市场分析 | a44207e193a5caa5e64102604b6933896a0025eb85c57c583b39626f33d4dafd |\n| 板带材   | 05d0e136828584d2cd6e45bdc3270372764781b98546cce122d9974489b1e2f2 |\n| 社会库存 | 197422a82d9a09b9cc86188444574816e93186f2fde87474f8b028fc61472d35 |\n\n#### 钢材价格指数\n\n| 栏目         | id                                                               |\n| ------------ | ---------------------------------------------------------------- |\n| 钢材价格指数 | 17b6a9a214c94ccc28e56d4d1a2dbb5acef3e73da431ddc0a849a4dcfc487d04 |\n| 综合价格指数 | 63913b906a7a663f7f71961952b1ddfa845714b5982655b773a62b85dd3b064e |\n| 地区价格     | fc816c75aed82b9bc25563edc9cf0a0488a2012da38cbef5258da614d6e51ba9 |\n\n#### 宏观经济信息\n\n| 栏目         | id                                                               |\n| ------------ | ---------------------------------------------------------------- |\n| 宏观经济信息 | 5d77b433182404193834120ceed16fe0625860fafd5fd9e71d0800c4df227060 |\n| 相关行业信息 | ae2a3c0fd4936acf75f4aab6fadd08bc6371aa65bdd50419e74b70d6f043c473 |\n| 国际动态     | 1bad7c56af746a666e4a4e56e54a9508d344d7bc1498360580613590c16b6c41 |\n\n#### 专题报道\n\n| 栏目                 | id                                                               |\n| -------------------- | ---------------------------------------------------------------- |\n| 专题报道             | 50e7242bfd78b4395f3338df7699a0ff8847b886c4c3a55bd7c102a2cfe32fe9 |\n| 钢协理事会           | 40c6404418699f0f8cb4e513013bb110ef250c782f0959852601e7c75e1afcd8 |\n| 钢协新闻发布会       | 11ea370f565c6c141b1a4dac60aa00c4331bd442382a5dd476a5e73e001b773c |\n| 劳模表彰             | 907e4ae217bf9c981a132051572103f9c87cccb7f00caf5a1770078829e6bcb3 |\n| 钢铁行业职业技能竞赛 | 563c15270a691e3c7cb9cd9ba457c5af392eb4630fa833fc1a55c8e2afbc28a9 |\n\n#### 成果奖励\n\n| 栏目                   | id                                                               |\n| ---------------------- | ---------------------------------------------------------------- |\n| 成果奖励               | a6c30053b66356b4d77fbf6668bda69f7e782b2ae08a21d5db171d50a504bd40 |\n| 冶金科学技术奖         | 50fe0c63f657ee48e49cb13fe7f7c5502046acdb05e2ee8a317f907af4191683 |\n| 企业管理现代化创新成果 | b5607d3b73c2c3a3b069a97b9dbfd59af64aea27bafd5eb87ba44d1b07a33b66 |\n| 清洁生产环境友好企业   | 4475c8e21374d063a22f95939a2909837e78fab1832dc97bf64f09fa01c0c5f7 |\n| 产品开发市场开拓奖     | 169e34d7b29e3deaf4d4496da594d3bbde2eb0a40f7244b54dbfb9cc89a37296 |\n| 质量金杯奖             | 68029784be6d9a7bf9cb8cace5b8a5ce5d2d871e9a0cbcbf84eeae0ea2746311 |\n\n#### 节能减排\n\n| 栏目                                       | id                                                               |\n| ------------------------------------------ | ---------------------------------------------------------------- |\n| 节能减排                                   | 08895f1681c198fdf297ab38e33e1f428f6ccf2add382f3844a52e410f10e5a0 |\n| 先进节能环保技术                           | 6e639343a517fd08e5860fba581d41940da523753956ada973b6952fc05ef94f |\n| 钢铁企业超低排放改造和评估监测进展情况公示 | 50d99531d5dee68346653ca9548f308764ad38410a091e662834a5ed66770174 |\n\n#### 国际交流\n\n| 栏目     | id                                                               |\n| -------- | ---------------------------------------------------------------- |\n| 国际交流 | 4753eef81b4019369d4751413d852ab9027944b84c612b5a08614e046d169e81 |\n| 外事动态 | aa590ec6f835136a9ce8c9f3d0c3b194beb6b78037466ab40bb4aacc32adfcc9 |\n| 国际会展 | 05ac1f2971bc375d25c9112e399f9c3cbb237809684ebc5b0ca4a68a1fcb971c |\n\n#### 政策法规\n\n| 栏目     | id                                                               |\n| -------- | ---------------------------------------------------------------- |\n| 政策法规 | 63a69eb0087f1984c0b269a1541905f19a56e117d56b3f51dfae0e6c1d436533 |\n| 政策法规 | a214b2e71c3c79fa4a36ff382ee5f822b9603634626f7e320f91ed696b3666f2 |\n| 贸易规则 | 5988b2380d04d3efde8cc247377d19530c17904ec0b5decdd00f9b3e026e3715 |\n\n#### 分会园地\n\n| 栏目         | id                                                               |\n| ------------ | ---------------------------------------------------------------- |\n| 分会园地     | d059d6751dcaae94e31a795072267f7959c35d012eebb9858b3ede2990e82ea9 |\n| 法律分会     | 96000647f18ea78fa134a3932563e7d27c68d0482de498f179b44846234567a9 |\n| 设备分会     | c8e1e3f52406115c2c03928271bbe883c0875b7c9f2f67492395685a62a1a2d8 |\n| 国际产能合作 | 4fb8cc4b0d6f905a969ac3375f6d17b34df4dcae69d798d2a4616daa80af020c |\n| 绿化分会     | ad55a0fbc1a44e94fb60e21b98cf967aca17ecf1450bdfb3699468fe8235103b |\n\n#### 钢铁知识\n\n| 栏目         | id                                                               |\n| ------------ | ---------------------------------------------------------------- |\n| 钢铁知识     | 7f7509ff045023015e0d6c1ba22c32734b673be2ec14eae730a99c08e3badb3f |\n| 钢铁材料使用 | 7e319d71258ed6bb663cf59b4cf67fe97894e60aa5520f3d2cf966f82f9b89ac |\n| 钢铁标准     | fae0c4dd27f8fe4759941e78c9dc1dfe0088ce30d1b684d12be4c8172d2c08e1 |\n\n#### 钢协刊物\n\n| 栏目       | id                                                               |\n| ---------- | ---------------------------------------------------------------- |\n| 钢协刊物   | ed51af486f6d4b313b3aaf8fea0b32a4a2d4a89714c61992caf01942eb61831b |\n| 中国钢铁业 | 6440bdfccadf87908b13d8bbd9a66bb89bbd60cc5e175c018ca1c62c7d55e61f |\n| 钢铁信息   | 2b66af0b2cda9b420739e55e255a6f72f277557670ef861c9956da8fde25da05 |\n</details>",
-      "provider_id": "chinaisa",
-      "provider_name": "中国钢铁工业协会",
-      "route_key": "/:id?"
+      "name": "资讯热榜",
+      "description": "| 24 小时热榜 | 资讯人气榜 | 资讯综合榜 | 资讯收藏榜 |\n| ----------- | ---------- | ---------- | ---------- |\n| 24          | renqi      | zonghe     | shoucang   |",
+      "provider_id": "36kr",
+      "provider_name": "36kr",
+      "route_key": "/hot-list/:category?"
     }
   },
   {
-    "provider_id": "egsea",
-    "provider_name": "e 公司",
-    "route_key": "/flash",
+    "provider_id": "52hrtt",
+    "provider_name": "52hrtt 华人头条",
+    "route_key": "/:area?/:type?",
     "route": {
-      "path": "/flash",
-      "example": "/egsea/flash",
-      "parameters": {},
-      "name": "快讯",
-      "url": "egsea.com/news/flash",
-      "provider_id": "egsea",
-      "provider_name": "e 公司",
-      "route_key": "/flash"
-    }
-  },
-  {
-    "provider_id": "guancha",
-    "provider_name": "观察者网",
-    "route_key": "/headline",
-    "route": {
-      "path": "/headline",
-      "example": "/guancha/headline",
-      "parameters": {},
-      "name": "头条",
-      "url": "guancha.cn/GuanChaZheTouTiao",
-      "provider_id": "guancha",
-      "provider_name": "观察者网",
-      "route_key": "/headline"
-    }
-  },
-  {
-    "provider_id": "guancha",
-    "provider_name": "观察者网",
-    "route_key": "/personalpage/:uid",
-    "route": {
-      "path": "/personalpage/:uid",
-      "example": "/guancha/personalpage/243983",
+      "path": "/:area?/:type?",
+      "example": "/52hrtt/global",
       "parameters": {
-        "uid": "用户id， 可在URL中找到"
+        "area": "地区，默认为全球",
+        "type": "分类，默认为新闻"
       },
-      "name": "个人主页文章",
-      "provider_id": "guancha",
-      "provider_name": "观察者网",
-      "route_key": "/personalpage/:uid"
+      "name": "新闻",
+      "description": "地区和分类皆可在浏览器地址栏中找到，下面是一个例子。\n\n  访问华人头条全球站的国际分类，会跳转到 `https://www.52hrtt.com/global/n/w?infoTypeId=A1459145516533`。其中 `global` 即为 **全球** 对应的地区代码，`A1459145516533` 即为 **国际** 对应的分类代码。",
+      "provider_id": "52hrtt",
+      "provider_name": "52hrtt 华人头条",
+      "route_key": "/:area?/:type?"
+    }
+  },
+  {
+    "provider_id": "agora0",
+    "provider_name": "AG⓪RA",
+    "route_key": "/pen0",
+    "route": {
+      "path": "/pen0",
+      "example": "/agora0/pen0",
+      "parameters": {},
+      "name": "共和報",
+      "url": "agorahub.github.io/pen0",
+      "provider_id": "agora0",
+      "provider_name": "AG⓪RA",
+      "route_key": "/pen0"
+    }
+  },
+  {
+    "provider_id": "dcfever",
+    "provider_name": "DCFever",
+    "route_key": "/reviews/:type?",
+    "route": {
+      "path": "/reviews/:type?",
+      "example": "/dcfever/reviews/cameras",
+      "parameters": {
+        "type": "分類，預設為 `cameras`"
+      },
+      "name": "測試報告",
+      "description": "| 相機及鏡頭 | 手機平板 | 試車報告 |\n| ---------- | -------- | -------- |\n| cameras    | phones   | cars     |",
+      "provider_id": "dcfever",
+      "provider_name": "DCFever",
+      "route_key": "/reviews/:type?"
+    }
+  },
+  {
+    "provider_id": "digitalcameraworld",
+    "provider_name": "Digital Camera World",
+    "route_key": "/news",
+    "route": {
+      "path": "/news",
+      "example": "/digitalcameraworld/news",
+      "parameters": {},
+      "name": "News",
+      "provider_id": "digitalcameraworld",
+      "provider_name": "Digital Camera World",
+      "route_key": "/news"
+    }
+  },
+  {
+    "provider_id": "dongqiudi",
+    "provider_name": "懂球帝",
+    "route_key": "/top_news/:id?",
+    "route": {
+      "path": "/top_news/:id?",
+      "example": "/dongqiudi/top_news/1",
+      "parameters": {
+        "id": "类别 id，不填默认头条新闻"
+      },
+      "name": "新闻",
+      "description": "| 头条 | 深度 | 闲情 | D 站 | 中超 | 国际 | 英超 | 西甲 | 意甲 | 德甲 |\n| ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- |\n| 1    | 55   | 37   | 219  | 56   | 120  | 3    | 5    | 4    | 6    |",
+      "provider_id": "dongqiudi",
+      "provider_name": "懂球帝",
+      "route_key": "/top_news/:id?"
+    }
+  },
+  {
+    "provider_id": "dushu",
+    "provider_name": "樊登读书",
+    "route_key": "/fuzhou",
+    "route": {
+      "path": "/fuzhou",
+      "example": "/dushu/fuzhou",
+      "parameters": {},
+      "name": "樊登福州运营中心",
+      "url": "www.dushu365.com*",
+      "provider_id": "dushu",
+      "provider_name": "樊登读书",
+      "route_key": "/fuzhou"
+    }
+  },
+  {
+    "provider_id": "guokr",
+    "provider_name": "果壳网",
+    "route_key": "/column/:channel",
+    "route": {
+      "path": "/column/:channel",
+      "example": "/guokr/column/calendar",
+      "parameters": {
+        "channel": "专栏类别"
+      },
+      "name": "果壳网专栏",
+      "url": "guokr.com/",
+      "description": "| 物种日历 | 吃货研究所 | 美丽也是技术活 |\n| -------- | ---------- | -------------- |\n| calendar | institute  | beauty         |",
+      "provider_id": "guokr",
+      "provider_name": "果壳网",
+      "route_key": "/column/:channel"
     }
   },
   {
@@ -110,169 +163,150 @@
     }
   },
   {
-    "provider_id": "hellobtc",
-    "provider_name": "白话区块链",
-    "route_key": "/news",
+    "provider_id": "hk01",
+    "provider_name": "香港 01",
+    "route_key": "/hot",
     "route": {
-      "path": "/news",
-      "example": "/hellobtc/news",
+      "path": "/hot",
+      "example": "/hk01/hot",
       "parameters": {},
-      "name": "快讯",
-      "url": "hellobtc.com/news",
-      "provider_id": "hellobtc",
-      "provider_name": "白话区块链",
-      "route_key": "/news"
+      "name": "热门",
+      "url": "hk01.com/hot",
+      "provider_id": "hk01",
+      "provider_name": "香港 01",
+      "route_key": "/hot"
     }
   },
   {
-    "provider_id": "kbs",
-    "provider_name": "KBS",
-    "route_key": "/news/:category?/:language?",
+    "provider_id": "landiannews",
+    "provider_name": "蓝点网",
+    "route_key": "/",
     "route": {
-      "path": "/news/:category?/:language?",
-      "example": "/kbs/news",
+      "path": "/",
+      "name": "首页",
+      "url": "www.landiannews.com",
+      "example": "/landiannews",
+      "view": 0,
+      "provider_id": "landiannews",
+      "provider_name": "蓝点网",
+      "route_key": "/"
+    }
+  },
+  {
+    "provider_id": "nautil",
+    "provider_name": "Nautilus",
+    "route_key": "/topic/:tid",
+    "route": {
+      "path": "/topic/:tid",
+      "example": "/nautil/topic/arts",
       "parameters": {
-        "category": "Category, can be found in Url as `id`, all by default",
-        "language": "Language, see below, e as English by default"
+        "tid": "topic"
       },
-      "name": "News",
-      "url": "world.kbs.co.kr/",
-      "description": "| 한국어 | عربي | 中国语 | English | Français | Deutsch | Bahasa Indonesia | 日本語 | Русский | Español | Tiếng Việt |\n| ------ | ---- | ------ | ------- | -------- | ------- | ---------------- | ------ | ------- | ------- | ---------- |\n| k      | a    | c      | e       | f        | g       | i                | j      | r       | s       | v          |",
-      "provider_id": "kbs",
-      "provider_name": "KBS",
-      "route_key": "/news/:category?/:language?"
+      "name": "Topics",
+      "description": "This route provides a flexible plan with full text content to subscribe specific topic(s) on the Nautilus. Please visit [nautil.us](https://nautil.us) and click `Topics` to acquire whole topic list.",
+      "provider_id": "nautil",
+      "provider_name": "Nautilus",
+      "route_key": "/topic/:tid"
     }
   },
   {
-    "provider_id": "medsci",
-    "provider_name": "梅斯医学 MedSci",
-    "route_key": "/:sid?/:tid?",
+    "provider_id": "odaily",
+    "provider_name": "Odaily 星球日报",
+    "route_key": "/search/news/:keyword",
     "route": {
-      "path": "/:sid?/:tid?",
-      "example": "/medsci",
+      "path": "/search/news/:keyword",
+      "example": "/odaily/search/news/RSS3",
       "parameters": {
-        "sid": "科室，见下表，默认为推荐",
-        "tid": "亚专业，可在对应科室页 URL 中找到，默认为该科室的全部"
+        "keyword": "搜索关键字"
       },
-      "name": "资讯",
-      "description": "::: tip\n  下表为科室对应的 sid，若想获得 tid，可以到对应科室页面 URL 中寻找 `t_id` 字段的值，下面是一个例子：\n\n  如 [肿瘤 - NSCLC](https://www.medsci.cn/department/details?s_id=5&t_id=277) 的 URL 为 `https://www.medsci.cn/department/details?s_id=5&t_id=277`，可以看到此时 `s_id` 对应 `sid` 的值为 5， `t_id` 对应 `tid` 的值为 277，所以可以得到路由 [`/medsci/5/277`](https://rsshub.app/medsci/5/277)\n:::\n\n| 心血管 | 内分泌 | 消化 | 呼吸 | 神经科 |\n| ------ | ------ | ---- | ---- | ------ |\n| 2      | 6      | 4    | 12   | 17     |\n\n| 传染科 | 精神心理 | 肾内科 | 风湿免疫 | 血液科 |\n| ------ | -------- | ------ | -------- | ------ |\n| 9      | 13       | 14     | 15       | 21     |\n\n| 老年医学 | 胃肠外科 | 血管外科 | 肝胆胰外 | 骨科 |\n| -------- | -------- | -------- | -------- | ---- |\n| 19       | 76       | 92       | 91       | 10   |\n\n| 普通外科 | 胸心外科 | 神经外科 | 泌尿外科 | 烧伤科 |\n| -------- | -------- | -------- | -------- | ------ |\n| 23       | 24       | 25       | 26       | 27     |\n\n| 整形科 | 麻醉疼痛 | 罕见病 | 康复医学 | 药械 |\n| ------ | -------- | ------ | -------- | ---- |\n| 28     | 29       | 304    | 95       | 11   |\n\n| 儿科 | 耳鼻咽喉 | 口腔科 | 眼科 | 政策人文 |\n| ---- | -------- | ------ | ---- | -------- |\n| 18   | 30       | 31     | 32   | 33       |\n\n| 营养全科 | 预防公卫 | 妇产科 | 中医科 | 急重症 |\n| -------- | -------- | ------ | ------ | ------ |\n| 34       | 35       | 36     | 37     | 38     |\n\n| 皮肤性病 | 影像放射 | 转化医学 | 检验病理 | 护理 |\n| -------- | -------- | -------- | -------- | ---- |\n| 39       | 40       | 42       | 69       | 79   |\n\n| 糖尿病 | 冠心病 | 肝病 | 乳腺癌 |\n| ------ | ------ | ---- | ------ |\n| 8      | 43     | 22   | 89     |",
-      "provider_id": "medsci",
-      "provider_name": "梅斯医学 MedSci",
-      "route_key": "/:sid?/:tid?"
+      "name": "搜索快讯",
+      "provider_id": "odaily",
+      "provider_name": "Odaily 星球日报",
+      "route_key": "/search/news/:keyword"
     }
   },
   {
-    "provider_id": "mygopen",
-    "provider_name": "MyGoPen",
-    "route_key": "/:label?",
+    "provider_id": "theinitium",
+    "provider_name": "端传媒",
+    "route_key": "/app/:category?",
     "route": {
-      "path": "/:label?",
-      "example": "/mygopen",
+      "path": "/app/:category?",
+      "example": "/theinitium/app",
       "parameters": {
-        "label": "分類，见下表，默认为首页"
+        "category": "Category, see below, latest_sc by default"
+      },
+      "name": "App",
+      "description": "抓取[The Initium App](https://app.theinitium.com/)的文章列表\n\n::: warning\n此路由暂不支持登陆认证\n:::\n\nCategory 栏目：\n\n| ----- | 简体中文     | 繁體中文      |\n| ----- | ----------------- | ---------------- |\n| 最新   | latest_sc | latest_tc |\n| 日报   | daily_brief_sc | daily_brief_tc |\n| 速递   | whats_new_sc | whats_new_tc |\n| 专题   | report_sc | report_tc |\n| 评论   | opinion_sc | opinion_tc |\n| 国际   | international_sc | international_tc |\n| 大陆   | mainland_sc | mainland_tc |\n| 香港   | hongkong_sc | hongkong_tc |\n| 台湾   | taiwan_sc | taiwan_tc |\n| 播客   | article_audio_sc | article_audio_tc |",
+      "provider_id": "theinitium",
+      "provider_name": "端传媒",
+      "route_key": "/app/:category?"
+    }
+  },
+  {
+    "provider_id": "theinitium",
+    "provider_name": "端传媒",
+    "route_key": "/channel/:type?/:language?",
+    "route": {
+      "path": "/channel/:type?/:language?",
+      "name": "专题・栏目",
+      "parameters": {
+        "type": "栏目，缺省为最新",
+        "language": "语言，简体`zh-hans`，繁体`zh-hant`，缺省为简体"
+      },
+      "example": "/theinitium/channel/latest/zh-hans",
+      "description": "Type 栏目：\n\n| 最新   | 深度    | What’s New | 广场              | 科技       | 风物    | 特约     | ... |\n| ------ | ------- | ---------- | ----------------- | ---------- | ------- | -------- | --- |\n| latest | feature | news-brief | notes-and-letters | technology | culture | pick_up | ... |",
+      "provider_id": "theinitium",
+      "provider_name": "端传媒",
+      "route_key": "/channel/:type?/:language?"
+    }
+  },
+  {
+    "provider_id": "thepetcity",
+    "provider_name": "PetCity 毛孩日常",
+    "route_key": "/:term?",
+    "route": {
+      "path": "/:term?",
+      "example": "/thepetcity",
+      "parameters": {
+        "term": "見下表，留空為全部文章"
       },
       "name": "分類",
-      "description": "| 謠言 | 詐騙 | 真實資訊 | 教學 |\n| ---- | ---- | -------- | ---- |",
-      "provider_id": "mygopen",
-      "provider_name": "MyGoPen",
-      "route_key": "/:label?"
+      "url": "thepetcity.co/",
+      "description": "| Column Name       | TermID |\n| -------------------- | ------ |\n| Knowledge飼養大全     | 3      |\n| Funny News毛孩趣聞    | 2      |\n| Raise Pets 養寵物新手  | 5      |\n| Hot Spot 毛孩打卡點    | 4      |\n| Pet Staff 毛孩好物    | 1      |",
+      "provider_id": "thepetcity",
+      "provider_name": "PetCity 毛孩日常",
+      "route_key": "/:term?"
     }
   },
   {
-    "provider_id": "nogizaka46",
-    "provider_name": "Sakamichi Series 坂道系列官网资讯",
-    "route_key": "/news",
+    "provider_id": "twreporter",
+    "provider_name": "報導者",
+    "route_key": "/newest",
     "route": {
-      "path": "/news",
-      "example": "/nogizaka46/news",
+      "path": "/newest",
+      "example": "/twreporter/newest",
       "parameters": {},
-      "name": "Nogizaka46 News 乃木坂 46 新闻",
-      "url": "news.nogizaka46.com/s/n46/news/list",
-      "provider_id": "nogizaka46",
-      "provider_name": "Sakamichi Series 坂道系列官网资讯",
-      "route_key": "/news"
+      "name": "最新",
+      "url": "twreporter.org/",
+      "provider_id": "twreporter",
+      "provider_name": "報導者",
+      "route_key": "/newest"
     }
   },
   {
-    "provider_id": "pingwest",
-    "provider_name": "品玩",
-    "route_key": "/status",
+    "provider_id": "yahoo",
+    "provider_name": "Yahoo",
+    "route_key": "/news/providers/:region/list",
     "route": {
-      "path": "/status",
-      "example": "/pingwest/status",
-      "parameters": {},
-      "name": "实时要闻",
-      "url": "pingwest.com/status",
-      "provider_id": "pingwest",
-      "provider_name": "品玩",
-      "route_key": "/status"
-    }
-  },
-  {
-    "provider_id": "qbitai",
-    "provider_name": "量子位",
-    "route_key": "/tag/:tag",
-    "route": {
-      "path": "/tag/:tag",
-      "example": "/qbitai/tag/大语言模型",
+      "path": "/news/providers/:region/list",
+      "example": "/yahoo/news/providers/tw/list",
       "parameters": {
-        "tag": "标签名"
+        "region": "地区, 同路由\"新闻来源\"中的支持地区, 即 hk 或 tw"
       },
-      "name": "标签",
-      "provider_id": "qbitai",
-      "provider_name": "量子位",
-      "route_key": "/tag/:tag"
-    }
-  },
-  {
-    "provider_id": "sakurazaka46",
-    "provider_name": "Sakamichi Series 坂道系列官网资讯",
-    "route_key": "/blog/:id?/:page?",
-    "route": {
-      "path": "/blog/:id?/:page?",
-      "example": "/sakurazaka46/blog",
-      "parameters": {
-        "id": "Member ID, see below, `all` by default",
-        "page": "Page, `0` by default"
-      },
-      "name": "Sakurazaka46 Blog 櫻坂 46 博客",
-      "description": "Member ID\n\n| Member ID | Name         |\n| --------- | ------------ |\n| 2000      | 三期生リレー |\n| 69        | 山下 瞳月    |\n| 68        | 村山 美羽    |\n| 67        | 村井 優      |\n| 66        | 向井 純葉    |\n| 65        | 的野 美青    |\n| 64        | 中嶋 優月    |\n| 63        | 谷口 愛季    |\n| 62        | 小島 凪紗    |\n| 61        | 小田倉 麗奈  |\n| 60        | 遠藤 理子    |\n| 59        | 石森 璃花    |\n| 58        | 守屋 麗奈    |\n| 57        | 増本 綺良    |\n| 56        | 幸阪 茉里乃  |\n| 55        | 大沼 晶保    |\n| 54        | 大園 玲      |\n| 53        | 遠藤 光莉    |\n| 51        | 山﨑 天      |\n| 50        | 森田 ひかる  |\n| 48        | 松田 里奈    |\n| 47        | 藤吉 夏鈴    |\n| 46        | 田村 保乃    |\n| 45        | 武元 唯衣    |\n| 44        | 関 有美子    |\n| 43        | 井上 梨名    |\n| 15        | 原田 葵      |\n| 14        | 土生 瑞穂    |\n| 11        | 菅井 友香    |\n| 08        | 齋藤 冬優花  |\n| 07        | 小林 由依    |\n| 06        | 小池 美波    |\n| 04        | 尾関 梨香    |\n| 03        | 上村 莉菜    |",
-      "provider_id": "sakurazaka46",
-      "provider_name": "Sakamichi Series 坂道系列官网资讯",
-      "route_key": "/blog/:id?/:page?"
-    }
-  },
-  {
-    "provider_id": "sspai",
-    "provider_name": "少数派 sspai",
-    "route_key": "/column/:id",
-    "route": {
-      "path": "/column/:id",
-      "example": "/sspai/column/262",
-      "parameters": {
-        "id": "专栏 id"
-      },
-      "name": "专栏",
-      "provider_id": "sspai",
-      "provider_name": "少数派 sspai",
-      "route_key": "/column/:id"
-    }
-  },
-  {
-    "provider_id": "timednews",
-    "provider_name": "时刻新闻",
-    "route_key": "/news/:type?",
-    "route": {
-      "path": "/news/:type?",
-      "example": "/timednews/news",
-      "parameters": {
-        "type": "子分类，见下表，默认为全部"
-      },
-      "name": "新闻",
-      "description": "子分类\n\n| 全部 | 时政           | 财经    | 科技       | 社会   | 体娱   | 国际          | 美国 | 中国 | 欧洲   | 评论     |\n| ---- | -------------- | ------- | ---------- | ------ | ------ | ------------- | ---- | ---- | ------ | -------- |\n| all  | currentAffairs | finance | technology | social | sports | international | usa  | cn   | europe | comments |",
-      "provider_id": "timednews",
-      "provider_name": "时刻新闻",
-      "route_key": "/news/:type?"
+      "name": "新聞來源列表",
+      "provider_id": "yahoo",
+      "provider_name": "Yahoo",
+      "route_key": "/news/providers/:region/list"
     }
   }
 ]
