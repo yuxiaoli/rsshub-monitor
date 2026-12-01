@@ -1,133 +1,19 @@
 [
   {
-    "provider_id": "163",
-    "provider_name": "网易公开课",
-    "route_key": "/music/artist/songs/:id",
+    "provider_id": "bt0",
+    "provider_name": "不太灵影视",
+    "route_key": "/mv/:number/:domain?",
     "route": {
-      "path": "/music/artist/songs/:id",
-      "example": "/163/music/artist/songs/2116",
+      "path": "/mv/:number/:domain?",
+      "example": "/bt0/mv/35575567/2",
       "parameters": {
-        "id": "歌手 id, 可在歌手详情页 URL 中找到"
+        "number": "影视详情id, 网页路径为`/mv/{id}.html`其中的id部分, 一般为8位纯数字",
+        "domain": "数字1-9, 比如1表示请求域名为 1bt0.com, 默认为 2"
       },
-      "name": "歌手歌曲",
-      "provider_id": "163",
-      "provider_name": "网易公开课",
-      "route_key": "/music/artist/songs/:id"
-    }
-  },
-  {
-    "provider_id": "163",
-    "provider_name": "网易公开课",
-    "route_key": "/music/user/playlist/:uid",
-    "route": {
-      "path": "/music/user/playlist/:uid",
-      "example": "/163/music/user/playlist/45441555",
-      "parameters": {
-        "uid": "用户 uid, 可在用户主页 URL 中找到"
-      },
-      "name": "用户歌单",
-      "provider_id": "163",
-      "provider_name": "网易公开课",
-      "route_key": "/music/user/playlist/:uid"
-    }
-  },
-  {
-    "provider_id": "6v123",
-    "provider_name": "6v 电影",
-    "route_key": "/latestMovies",
-    "route": {
-      "path": "/latestMovies",
-      "example": "/6v123/latestMovies",
-      "parameters": {},
-      "name": "最新电影",
-      "url": "hao6v.com/",
-      "provider_id": "6v123",
-      "provider_name": "6v 电影",
-      "route_key": "/latestMovies"
-    }
-  },
-  {
-    "provider_id": "6v123",
-    "provider_name": "6v 电影",
-    "route_key": "/latestTVSeries",
-    "route": {
-      "path": "/latestTVSeries",
-      "example": "/6v123/latestTVSeries",
-      "parameters": {},
-      "name": "最新电视剧",
-      "url": "hao6v.com/",
-      "provider_id": "6v123",
-      "provider_name": "6v 电影",
-      "route_key": "/latestTVSeries"
-    }
-  },
-  {
-    "provider_id": "chikubi",
-    "provider_name": "乳首ふぇち",
-    "route_key": "/category/:keyword",
-    "route": {
-      "path": "/category/:keyword",
-      "example": "/chikubi/category/nipple-lesbian",
-      "parameters": {
-        "keyword": "Keyword"
-      },
-      "name": "Category",
-      "provider_id": "chikubi",
-      "provider_name": "乳首ふぇち",
-      "route_key": "/category/:keyword"
-    }
-  },
-  {
-    "provider_id": "coomer",
-    "provider_name": "Coomer",
-    "route_key": "/:source?/:id?",
-    "route": {
-      "path": "/:source?/:id?",
-      "example": "/coomer",
-      "parameters": {
-        "source": "Source, see below, Posts by default",
-        "id": "User id, can be found in URL"
-      },
-      "name": "Posts",
-      "description": "Sources\n\n| Posts | OnlyFans | Fansly | CandFans |\n| ----- | -------- | ------- | -------- |\n| posts | onlyfans | fansly   | candfans |\n\n::: tip\n  When `posts` is selected as the value of the parameter **source**, the parameter **id** does not take effect.\n  There is an optinal parameter **limit** which controls the number of posts to fetch, default value is 25.\n:::",
-      "provider_id": "coomer",
-      "provider_name": "Coomer",
-      "route_key": "/:source?/:id?"
-    }
-  },
-  {
-    "provider_id": "ixigua",
-    "provider_name": "西瓜视频",
-    "route_key": "/user/video/:uid/:disableEmbed?",
-    "route": {
-      "path": "/user/video/:uid/:disableEmbed?",
-      "example": "/ixigua/user/video/4234740937",
-      "parameters": {
-        "uid": "用户 id, 可在用户主页中找到",
-        "disableEmbed": "默认为开启内嵌视频, 任意值为关闭"
-      },
-      "name": "用户视频投稿",
-      "provider_id": "ixigua",
-      "provider_name": "西瓜视频",
-      "route_key": "/user/video/:uid/:disableEmbed?"
-    }
-  },
-  {
-    "provider_id": "mixcloud",
-    "provider_name": "Mixcloud",
-    "route_key": "/:username/:type?",
-    "route": {
-      "path": "/:username/:type?",
-      "example": "/mixcloud/dholbach/uploads",
-      "parameters": {
-        "username": "Username, can be found in URL",
-        "type": "Type, see below, uploads by default"
-      },
-      "name": "User",
-      "description": "| Shows   | Reposts | Favorites | History | Stream |\n| ------- | ------- | --------- | ------- | ------ |\n| uploads | reposts | favorites | listens | stream |",
-      "provider_id": "mixcloud",
-      "provider_name": "Mixcloud",
-      "route_key": "/:username/:type?"
+      "name": "影视资源下载列表",
+      "provider_id": "bt0",
+      "provider_name": "不太灵影视",
+      "route_key": "/mv/:number/:domain?"
     }
   },
   {
@@ -144,6 +30,24 @@
       "provider_id": "olevod",
       "provider_name": "欧乐影院",
       "route_key": "/vod/:id"
+    }
+  },
+  {
+    "provider_id": "themoviedb",
+    "provider_name": "The Movie Database",
+    "route_key": "/tv/:id/seasons/:lang?",
+    "route": {
+      "path": "/tv/:id/seasons/:lang?",
+      "view": 5,
+      "example": "/themoviedb/tv/70593/seasons/en-US",
+      "parameters": {
+        "id": "TV show ID",
+        "lang": "Language"
+      },
+      "name": "TV Show Seasons",
+      "provider_id": "themoviedb",
+      "provider_name": "The Movie Database",
+      "route_key": "/tv/:id/seasons/:lang?"
     }
   }
 ]

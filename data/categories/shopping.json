@@ -2,34 +2,33 @@
   {
     "provider_id": "guangdiu",
     "provider_name": "逛丢",
-    "route_key": "/:query?",
+    "route_key": "/rank",
     "route": {
-      "path": "/:query?",
-      "example": "/guangdiu/k=daily",
-      "parameters": {
-        "query": "链接参数，对应网址问号后的内容"
-      },
-      "name": "国内折扣 / 海外折扣",
-      "description": "::: tip\n  海外折扣: [`/guangdiu/k=daily&c=us`](https://rsshub.app/guangdiu/k=daily&c=us)\n:::",
+      "path": "/rank",
+      "example": "/guangdiu/rank",
+      "parameters": {},
+      "name": "一小时风云榜",
+      "url": "guangdiu.com/rank",
       "provider_id": "guangdiu",
       "provider_name": "逛丢",
-      "route_key": "/:query?"
+      "route_key": "/rank"
     }
   },
   {
-    "provider_id": "guangdiu",
-    "provider_name": "逛丢",
-    "route_key": "/search/:query?",
+    "provider_id": "openrice",
+    "provider_name": "Openrice開飯喇",
+    "route_key": "/:lang/hongkong/offers",
     "route": {
-      "path": "/search/:query?",
-      "example": "/guangdiu/search/q=百度网盘",
+      "path": "/:lang/hongkong/offers",
+      "example": "/openrice/zh/hongkong/offers",
       "parameters": {
-        "query": "链接参数，对应网址问号后的内容"
+        "lang": "语言，缺省为 zh"
       },
-      "name": "关键字搜索",
-      "provider_id": "guangdiu",
-      "provider_name": "逛丢",
-      "route_key": "/search/:query?"
+      "name": "香港餐廳精選優惠券",
+      "description": "\n| 简体 | 繁體 | EN |\n| ----- | ------ | ----- |\n| zh-cn | zh | en |\n  ",
+      "provider_id": "openrice",
+      "provider_name": "Openrice開飯喇",
+      "route_key": "/:lang/hongkong/offers"
     }
   },
   {
@@ -45,6 +44,38 @@
       "provider_id": "shoac",
       "provider_name": "上海东方艺术中心",
       "route_key": "/recent-show"
+    }
+  },
+  {
+    "provider_id": "taobao",
+    "provider_name": "淘宝众筹",
+    "route_key": "/zhongchou/:type?",
+    "route": {
+      "path": "/zhongchou/:type?",
+      "example": "/taobao/zhongchou/all",
+      "parameters": {
+        "type": "类型, 默认为 `all` 全部"
+      },
+      "name": "众筹项目",
+      "description": "| 全部 | 科技 | 食品        | 动漫 | 设计   | 公益 | 娱乐 | 影音  | 书籍 | 游戏 | 其他  |\n| ---- | ---- | ----------- | ---- | ------ | ---- | ---- | ----- | ---- | ---- | ----- |\n| all  | tech | agriculture | acg  | design | love | tele | music | book | game | other |",
+      "provider_id": "taobao",
+      "provider_name": "淘宝众筹",
+      "route_key": "/zhongchou/:type?"
+    }
+  },
+  {
+    "provider_id": "zhuwang",
+    "provider_name": "中国养猪网",
+    "route_key": "/zhujia",
+    "route": {
+      "path": "/zhujia",
+      "example": "/zhuwang/zhujia",
+      "parameters": {},
+      "name": "全国今日生猪价格",
+      "url": "zhujia.zhuwang.cc/",
+      "provider_id": "zhuwang",
+      "provider_name": "中国养猪网",
+      "route_key": "/zhujia"
     }
   }
 ]

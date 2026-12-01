@@ -1,47 +1,116 @@
 [
   {
-    "provider_id": "ceph",
-    "provider_name": "Ceph",
-    "route_key": "/blog/:topic?",
+    "provider_id": "dayanzai",
+    "provider_name": "大眼仔旭",
+    "route_key": "/:category/:fulltext?",
     "route": {
-      "path": "/blog/:topic?",
-      "example": "/ceph/blog/a11y",
+      "path": "/:category/:fulltext?",
+      "example": "/dayanzai/windows",
       "parameters": {
-        "category": "filter blog post by category, return all posts if not specified"
+        "category": "分类",
+        "fulltext": "是否获取全文，需要获取则传入参数`y`"
       },
-      "name": "Blog",
-      "url": "ceph.io",
-      "provider_id": "ceph",
-      "provider_name": "Ceph",
-      "route_key": "/blog/:topic?"
+      "name": "分类",
+      "description": "| 微软应用 | 安卓应用 | 教程资源 | 其他资源 |\n| -------- | -------- | -------- | -------- |\n| windows  | android  | tutorial | other    |",
+      "provider_id": "dayanzai",
+      "provider_name": "大眼仔旭",
+      "route_key": "/:category/:fulltext?"
     }
   },
   {
-    "provider_id": "ippa",
-    "provider_name": "子方有料",
+    "provider_id": "google",
+    "provider_name": "Google",
+    "route_key": "/developers/:locale?",
+    "route": {
+      "path": "/developers/:locale?",
+      "name": "Developers Blog",
+      "url": "developers.googleblog.com",
+      "example": "/google/developers/en",
+      "parameters": {
+        "locale": {
+          "description": "language",
+          "default": "en",
+          "options": [
+            {
+              "value": "en",
+              "label": "English"
+            },
+            {
+              "value": "es",
+              "label": "Español (Latam)"
+            },
+            {
+              "value": "id",
+              "label": "Bahasa Indonesia"
+            },
+            {
+              "value": "ja",
+              "label": "日本語"
+            },
+            {
+              "value": "ko",
+              "label": "한국어"
+            },
+            {
+              "value": "pt-br",
+              "label": "Português (Brasil)"
+            },
+            {
+              "value": "zh-hans",
+              "label": "简体中文"
+            }
+          ]
+        }
+      },
+      "description": "Google Developers Blog",
+      "provider_id": "google",
+      "provider_name": "Google",
+      "route_key": "/developers/:locale?"
+    }
+  },
+  {
+    "provider_id": "luxiangdong",
+    "provider_name": "土猛的员外",
+    "route_key": "/archive",
+    "route": {
+      "path": "/archive",
+      "example": "/luxiangdong/archive",
+      "parameters": {},
+      "name": "文章",
+      "url": "luxiangdong.com/",
+      "provider_id": "luxiangdong",
+      "provider_name": "土猛的员外",
+      "route_key": "/archive"
+    }
+  },
+  {
+    "provider_id": "uber",
+    "provider_name": "Uber",
+    "route_key": "/blog/:maxPage?",
+    "route": {
+      "path": "/blog/:maxPage?",
+      "example": "/uber/blog",
+      "parameters": {
+        "maxPage": "max number of pages to retrieve, default to 1 page at most"
+      },
+      "name": "Engineering",
+      "url": "www.uber.com/blog/pittsburgh/engineering",
+      "provider_id": "uber",
+      "provider_name": "Uber",
+      "route_key": "/blog/:maxPage?"
+    }
+  },
+  {
+    "provider_id": "zrblog",
+    "provider_name": "赵容部落",
     "route_key": "/",
     "route": {
       "path": "/",
-      "example": "/ippa",
+      "example": "/zrblog",
       "name": "最新文章",
-      "url": "ippa.top/",
-      "provider_id": "ippa",
-      "provider_name": "子方有料",
-      "route_key": "/"
-    }
-  },
-  {
-    "provider_id": "luolei",
-    "provider_name": "罗磊的独立博客",
-    "route_key": "/",
-    "route": {
-      "path": "/",
-      "name": "罗磊的独立博客",
-      "url": "luolei.org",
-      "example": "/luolei",
-      "description": "",
-      "provider_id": "luolei",
-      "provider_name": "罗磊的独立博客",
+      "url": "zrblog.net/",
+      "provider_id": "zrblog",
+      "provider_name": "赵容部落",
       "route_key": "/"
     }
   }

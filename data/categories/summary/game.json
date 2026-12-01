@@ -1,59 +1,73 @@
 [
   {
-    "provider_id": "3dmgame",
-    "provider_name": "3DMGame",
-    "route_key": "/news/:category?",
+    "provider_id": "2023game",
+    "provider_name": "游戏星辰",
+    "route_key": "/:category?/:tab?",
     "route": {
-      "name": "新闻中心",
-      "path": "/news/:category?",
-      "example": "/3dmgame/news",
+      "name": "游戏星辰",
+      "path": "/:category?/:tab?",
+      "example": "/2023game/sgame/topicList",
       "parameters": {
-        "category": "分类名或 ID，见下表，默认为新闻推荐，ID 可从分类 URL 中找到，如 Steam 为 `22221`"
+        "category": "分类，见下表",
+        "tab": "标签, 所有:all;最新:topicList;热门:jhcpb"
       },
-      "description": "| 新闻推荐 | 游戏新闻 | 动漫影视 | 智能数码 | 时事焦点    |\n| -------- | -------- | -------- | -------- | ----------- |\n|          | game     | acg      | next     | news_36_1 |"
+      "description": "分类\n\n| PS4游戏 | switch游戏 | 3DS游戏 | PSV游戏 | Xbox360 | PS3游戏 | 世嘉MD/SS | PSP游戏 | PC周边 | 怀旧掌机 | 怀旧主机 | PS4教程 | PS4金手指 | switch金手指 | switch教程 | switch补丁 | switch主题 | switch存档 |\n| -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- | -------- |\n| ps4 | sgame | 3ds | psv | jiaocheng | ps3yx | zhuji.md | zhangji.psp | pcgame | zhangji | zhuji | ps4.psjc | ps41.ps4pkg | nsaita.cundang | nsaita.pojie | nsaita.buding | nsaita.zhutie | nsaita.zhuti |"
     }
   },
   {
-    "provider_id": "ps",
-    "provider_name": "PlayStation Store",
-    "route_key": "/monthly-games",
+    "provider_id": "bluearchive",
+    "provider_name": "Blue Archive",
+    "route_key": "/news/:server/:type?",
     "route": {
-      "name": "PlayStation Monthly Games",
-      "path": "/monthly-games",
-      "example": "/ps/monthly-games",
+      "name": "News",
+      "path": "/news/:server/:type?",
+      "example": "/bluearchive/news/jp",
+      "parameters": {
+        "server": "game server (ISO 3166 two-letter country code, case-insensitive), only `JP` is supported for now",
+        "type": "news type, checkout the table below for details"
+      },
+      "description": "| 全て | イベント | お知らせ | メンテナンス |\n| :--: | :--: | :--: | :--: |\n| 0 | 1 | 2 | 3 |"
+    }
+  },
+  {
+    "provider_id": "gamebase",
+    "provider_name": "遊戲基地 Gamebase",
+    "route_key": "/news/:type?/:category?",
+    "route": {
+      "name": "新聞",
+      "path": "/news/:type?/:category?",
+      "example": "/gamebase/news",
+      "parameters": {
+        "type": "類型，見下表，預設為 newslist",
+        "category": "分類，預設為 `all`，即全部，可在對應分類頁 URL 中找到"
+      },
+      "description": ":::tip\n若訂閱 [手機遊戲新聞](https://news.gamebase.com.tw/news/newslist?type=mobile)，網址為 `https://news.gamebase.com.tw/news/newslist?type=mobile`，請截取 `https://news.gamebase.com.tw/news/` 到末尾的部分 `newslist` 作為 `type` 參數填入，`mobile` 作為 `category` 參數填入，此時目標路由為 [`/gamebase/news/newslist/mobile`](https://rsshub.app/gamebase/news/newslist/mobile)。\n:::\n\n| newslist | r18list |\n| -------- | ------- |\n"
+    }
+  },
+  {
+    "provider_id": "mihoyo",
+    "provider_name": "米哈游",
+    "route_key": "/bbs/follow-list/:uid",
+    "route": {
+      "name": "米游社 - 用户关注",
+      "path": "/bbs/follow-list/:uid",
+      "example": "/mihoyo/bbs/follow-list/77005350",
+      "parameters": {
+        "uid": "用户uid"
+      },
+      "description": ""
+    }
+  },
+  {
+    "provider_id": "nintendo",
+    "provider_name": "Nintendo",
+    "route_key": "/direct",
+    "route": {
+      "name": "Nintendo Direct",
+      "path": "/direct",
+      "example": "/nintendo/direct",
       "parameters": {},
       "description": ""
-    }
-  },
-  {
-    "provider_id": "taptap",
-    "provider_name": "TapTap",
-    "route_key": "/changelog/:id/:lang?",
-    "route": {
-      "name": "游戏更新",
-      "path": "/changelog/:id/:lang?",
-      "example": "/taptap/changelog/60809/en_US",
-      "parameters": {
-        "id": "游戏 ID，游戏主页 URL 中获取",
-        "lang": "语言，默认使用 `zh_CN`，亦可使用 `en_US`"
-      },
-      "description": ""
-    }
-  },
-  {
-    "provider_id": "taptap",
-    "provider_name": "TapTap",
-    "route_key": "/intl/review/:id/:order?/:lang?",
-    "route": {
-      "name": "Ratings & Reviews",
-      "path": "/intl/review/:id/:order?/:lang?",
-      "example": "/taptap/intl/review/82354/recent",
-      "parameters": {
-        "id": "Game's App ID, you may find it from the URL of the Game",
-        "order": "Sort Method, default is `helpful`, checkout the table below for possible values",
-        "lang": "Language, checkout the table below for possible values, default is `en_US`"
-      },
-      "description": "Sort Method\n\n| Most Helpful | Most Recent |\n| ------------ | ----------- |\n| helpful      | recent      |\n\nLanguage Code\n\n| English (US) | 繁體中文 | 한국어 | 日本語 |\n| ------------ | -------- | ------ | ------ |\n| en_US       | zh_TW   | ko_KR | ja_JP |"
     }
   }
 ]

@@ -1,12 +1,80 @@
-<?xml version="1.0" encoding="UTF-8"?><rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title>SDK Platform Tools release notes | Android Studio | Android Developers</title><link>https://developer.android.com/studio/releases/platform-tools</link><atom:link href="http://holoxx.f5.si/android/platform-tools-releases" rel="self" type="application/rss+xml"></atom:link><description>SDK Platform Tools release notes | Android Studio | Android Developers - Powered by RSSHub</description><generator>RSSHub</generator><webMaster>contact@rsshub.app (RSSHub)</webMaster><language>en</language><lastBuildDate>Mon, 01 Sep 2025 00:18:31 GMT</lastBuildDate><ttl>5</ttl><item><title>36.0.0 (Apr 2025)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
+<?xml version="1.0" encoding="UTF-8"?><rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0"><channel><title>SDK Platform Tools release notes | Android Studio | Android Developers</title><link>https://developer.android.com/studio/releases/platform-tools</link><atom:link href="http://rsshub.isrss.com/android/platform-tools-releases" rel="self" type="application/rss+xml"></atom:link><description>SDK Platform Tools release notes | Android Studio | Android Developers - Powered by RSSHub</description><generator>RSSHub</generator><webMaster>contact@rsshub.app (RSSHub)</webMaster><language>en</language><lastBuildDate>Tue, 01 Dec 2026 13:33:09 GMT</lastBuildDate><ttl>60</ttl><item><title>37.0.3 (November 2026)</title><description>&lt;strong&gt;adb&lt;/strong&gt;
+&lt;li&gt;Reduce debug log spam. Demote high-frequency data-plane logs (such as reads
+and writes) to verbose level (for example: &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;usb:v, transport:v&lt;/code&gt;) to prevent
+large log files.&lt;/li&gt;
+&lt;li&gt;Add support for syncing the &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;system_dlkm&lt;/code&gt;, &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;vendor_dlkm&lt;/code&gt;, and &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;odm_dlkm&lt;/code&gt;
+partitions in the &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;adb sync&lt;/code&gt; command.&lt;/li&gt;
+&lt;li&gt;Deprecate the &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;adb install --fastdeploy&lt;/code&gt; option in favor of the
+&lt;a href=&quot;https://developer.android.com/tools/agents/android-cli/commands/install&quot;&gt;&lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;android install&lt;/code&gt;&lt;/a&gt; command. Fast
+Deploy remains temporarily available using the &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;--deprecated-fastdeploy&lt;/code&gt; flag
+and will be removed in later releases.&lt;/li&gt;
+&lt;li&gt;Add support for wireless pairing using a QR code in the terminal (the
+&lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;adb pair --qr&lt;/code&gt; command).&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;&lt;strong&gt;Linux:&lt;/strong&gt;&lt;/p&gt;
+
+&lt;ul&gt;
+&lt;li&gt;Introduce the &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;libadbusb&lt;/code&gt; library to replace the legacy USB backend
+(&lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;ADB_USB_LEGACY=1&lt;/code&gt;). The &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;libadbusb&lt;/code&gt; library uses periodic USB bus polling
+(&lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;1000ms&lt;/code&gt; default, configurable using the &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;ADB_USB_LINUX_POLL_INTERVAL_MS&lt;/code&gt;
+environment variable) instead of netlink hotplug to avoid missing devices
+after in-place USB resets or concurrent &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;start-server&lt;/code&gt; command races.&lt;/li&gt;
+&lt;li&gt;Improve the legacy USB backend (&lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;ADB_USB_LEGACY=1&lt;/code&gt;). Add a reconnection
+retry loop to recover devices in case of missing netlink events.&lt;/li&gt;
+&lt;/ul&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;&lt;strong&gt;MacOS:&lt;/strong&gt;&lt;/p&gt;
+
+&lt;ul&gt;
+&lt;li&gt;Introduce the &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;libadbusb&lt;/code&gt; library to replace the legacy USB backend. The
+&lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;libadbusb&lt;/code&gt; library can be disabled by setting the &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;ADB_USB_LEGACY&lt;/code&gt;
+environment variable to &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;1&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Fix an &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;adb&lt;/code&gt; server crash (abort in &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;_Unwind_Backtrace&lt;/code&gt;) on Apple Silicon
+M6 (macOS 27) caused by capturing backtraces on ignored non-ADB mDNS
+records.&lt;/li&gt;
+&lt;li&gt;Fix an &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;adb&lt;/code&gt; server crash (&lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;KERN_INVALID_NAME&lt;/code&gt; Mach port exception) on USB
+device attach when AMFI is disabled.&lt;/li&gt;
+&lt;/ul&gt;&lt;/li&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#3703_november_2026</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3703_november_2026</guid><pubDate>Sun, 01 Nov 2026 00:00:00 GMT</pubDate></item><item><title>37.0.1 (July 2026)</title><description>&lt;strong&gt;adb&lt;/strong&gt;
+&lt;li&gt;Delete &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;openscreen&lt;/code&gt; backend. The environment variable &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;ADB_MDNS_OPENSCREEN&lt;/code&gt; no longer has any effect. The only mDNS backend is &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;libadbmdns&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Add trace level. &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;ADB_TRACE&lt;/code&gt; format now accepts a log level (for example: &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;usb:v, services:w&lt;/code&gt;).&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;&lt;strong&gt;Linux:&lt;/strong&gt;&lt;/p&gt;
+
+&lt;ul&gt;
+&lt;li&gt;Improve USB hotplug system. Rely on udev netlink events instead of kernel to avoid race conditions with udev.&lt;/li&gt;
+&lt;li&gt;Add blame for the &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;kill-server&lt;/code&gt; command. The adb server will print out the process command line chain which requested its termination.&lt;/li&gt;
+&lt;/ul&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;&lt;strong&gt;Windows:&lt;/strong&gt;&lt;/p&gt;
+
+&lt;ul&gt;
+&lt;li&gt;Improve mDNS backend. Load &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;wlanapi.dll&lt;/code&gt; lazily to allow adb to run on Windows Server that doesn&#39;t include &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;wlanapi.dll&lt;/code&gt;.&lt;/li&gt;
+&lt;li&gt;Introduce &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;libadbusb&lt;/code&gt; to replace &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;libusb&lt;/code&gt;. &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;libadbusb&lt;/code&gt; can be disabled by setting the &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;ADB_USB_LEGACY&lt;/code&gt; environment variable to &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;1&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;&lt;/li&gt;
+&lt;li&gt;&lt;p&gt;&lt;strong&gt;MacOS:&lt;/strong&gt;&lt;/p&gt;
+
+&lt;ul&gt;
+&lt;li&gt;Disable &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;libusb&lt;/code&gt;. Use legacy USB backend instead. &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;libusb&lt;/code&gt; can be enabled by setting the &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;ADB_LIBUSB&lt;/code&gt; environment variable to &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;1&lt;/code&gt;.&lt;/li&gt;
+&lt;/ul&gt;&lt;/li&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#3701_july_2026</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3701_july_2026</guid><pubDate>Wed, 01 Jul 2026 00:00:00 GMT</pubDate></item><item><title>37.0.0 (Feb 2026)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;The default mDNS backend is now &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;libadbmdns&lt;/code&gt;. Library &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;openscreen&lt;/code&gt; is still included as a failover but is deprecated.&lt;/li&gt;
+&lt;li&gt;Libadbmdns now also return .local hostname as part of services metadata.&lt;/li&gt;
+&lt;li&gt;Linux USB backend now uses netlink instead of an active loop to detect devices addition/deletion.&lt;/li&gt;
+&lt;/ul&gt;&lt;/li&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#3700_feb_2026</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3700_feb_2026</guid><pubDate>Sun, 01 Feb 2026 00:00:00 GMT</pubDate></item><item><title>36.0.2 (Sep 2025)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
+&lt;ul&gt;
+&lt;li&gt;Make legacy USB backend the default on Linux (instead of libusb) due to instability reports (device disconnection, interface read failure, and delayed netlink events preventing device detection).&lt;/li&gt;
+&lt;li&gt;Fix bug where Samsung devices were not properly detected &lt;a href=&quot;https://issuetracker.google.com/404741058&quot;&gt;issue #404741058&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Fix bug where old Android devices using USB class &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;Miscellaneous&lt;/code&gt; (0xEF) were not properly detected &lt;a href=&quot;https://issuetracker.google.com/365009755&quot;&gt;issue #365009755&lt;/a&gt;.&lt;/li&gt;
+&lt;li&gt;Fix bug where last character of a file was truncated when pulled or pushed [Windows only] &lt;a href=&quot;https://issuetracker.google.com/439152273&quot;&gt;issue #439152273&lt;/a&gt;.&lt;/li&gt;
+&lt;/ul&gt;&lt;/li&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#3602_sep_2025</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3602_sep_2025</guid><pubDate>Mon, 01 Sep 2025 00:00:00 GMT</pubDate></item><item><title>36.0.0 (Apr 2025)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
 &lt;ul&gt;
 &lt;li&gt;Re-written libusb USB backend (uses sync API instead of async API). Improves reliability and fixes memory exhaustion on Linux.&lt;/li&gt;
 &lt;li&gt;Libusb USB backend hot-plug now supports for Windows (enables USB speed detection).&lt;/li&gt;
 &lt;li&gt;Improved &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;server-status&lt;/code&gt; now displays if mdns is enabled.&lt;/li&gt;
-&lt;li&gt;Fixed macOS bug where Zero Length Packets were not sent, resulting in stalled connection (b/208675141).&lt;/li&gt;
+&lt;li&gt;Fixed macOS bug where zero-length packets were not sent, resulting in stalled connection &lt;a href=&quot;https://issuetracker.google.com/208675141&quot;&gt;issue #208675141&lt;/a&gt;.&lt;/li&gt;
 &lt;li&gt;Fixed use-after-free in libusb backend.&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#3600_apr_2025</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3600_apr_2025</guid><pubDate>Invalid Date</pubDate></item><item><title>35.0.2 (July 2024)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#3600_apr_2025</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3600_apr_2025</guid><pubDate>Tue, 01 Apr 2025 00:00:00 GMT</pubDate></item><item><title>35.0.2 (July 2024)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
 &lt;ul&gt;
 &lt;li&gt;Fix openscreen mDNS backend bug bringing down server on truncated query &lt;a href=&quot;https://issuetracker.google.com/issues/294120933&quot;&gt;issue #294120933&lt;/a&gt;.&lt;/li&gt;
 &lt;li&gt;Make openscreen mDNS backend work on macOS.&lt;/li&gt;
@@ -14,11 +82,11 @@
 &lt;li&gt;Support to detect USB SuperSpeed+ (current and negotiated speeds) for diagnostic purposes.&lt;/li&gt;
 &lt;li&gt;Graceful shutdown: Release all USB interfaces on shutdown (all OSes).&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#3502_july_2024</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3502_july_2024</guid><pubDate>Sun, 30 Jun 2024 16:00:00 GMT</pubDate></item><item><title>35.0.1 (March 2024)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#3502_july_2024</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3502_july_2024</guid><pubDate>Mon, 01 Jul 2024 00:00:00 GMT</pubDate></item><item><title>35.0.1 (March 2024)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
 &lt;ul&gt;
 &lt;li&gt;Switch to libusb 1.0.27&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#3501_march_2024</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3501_march_2024</guid><pubDate>Thu, 29 Feb 2024 16:00:00 GMT</pubDate></item><item><title>35.0.0 (February 2024)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#3501_march_2024</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3501_march_2024</guid><pubDate>Fri, 01 Mar 2024 00:00:00 GMT</pubDate></item><item><title>35.0.0 (February 2024)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
 &lt;ul&gt;
 &lt;li&gt;Switch to libusb as the default on Linux &lt;a href=&quot;https://issuetracker.google.com/issues/270205252&quot;&gt;issue #270205252&lt;/a&gt;.&lt;/li&gt;
 &lt;li&gt;Fix adb startup on hosts without USB.&lt;/li&gt;
@@ -30,7 +98,7 @@
 &lt;li&gt;Limit the maximum size of the incoming packet queue.&lt;/li&gt;
 &lt;li&gt;Remove bottlenecks that previously limited download speeds to around 120MB/s. Now fastboot can saturate a SuperSpeed+ bus and achieve speeds up to 980MB/s, depending on the device.&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#3500_february_2024</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3500_february_2024</guid><pubDate>Wed, 31 Jan 2024 16:00:00 GMT</pubDate></item><item><title>34.0.5 (October 2023)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#3500_february_2024</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3500_february_2024</guid><pubDate>Thu, 01 Feb 2024 00:00:00 GMT</pubDate></item><item><title>34.0.5 (October 2023)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
 &lt;ul&gt;
 &lt;li&gt;adb now defaults to libusb on macOS to address &lt;a href=&quot;https://issuetracker.google.com/issues/270205252&quot;&gt;issue #270205252&lt;/a&gt;.&lt;/li&gt;
 &lt;li&gt;Previously, adb responded with a successful code when wireless pairing fails. Resolved this by returning a failure code (1) and user-facing error (&lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;error: protocol fault (couldn&#39;t read status message...)&lt;/code&gt;). &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;echo $?&lt;/code&gt; now reports &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;1&lt;/code&gt;.&lt;/li&gt;
@@ -42,7 +110,7 @@ debugging).&lt;/li&gt;
 &lt;ul&gt;
 &lt;li&gt;Fixed flashall on Pixel 3 devices.&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#3405_october_2023</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3405_october_2023</guid><pubDate>Sat, 30 Sep 2023 16:00:00 GMT</pubDate></item><item><title>34.0.4 (July 2023)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#3405_october_2023</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3405_october_2023</guid><pubDate>Sun, 01 Oct 2023 00:00:00 GMT</pubDate></item><item><title>34.0.4 (July 2023)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
 &lt;ul&gt;
 &lt;li&gt;Propagate &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;-a (gListenAll)&lt;/code&gt; when adb forks an adb host server
 (previously, the flag only worked for &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;adb -a server nodaemon&lt;/code&gt;)&lt;/li&gt;
@@ -58,7 +126,7 @@ with LIBUSB_TRANSFER_CANCELLED)&lt;/li&gt;
 &lt;li&gt;Windows: fix &quot;Sparse file is too large or invalid&quot; when using &quot;flashall&quot;&lt;/li&gt;
 &lt;li&gt;All platforms: fix &quot;ANDROID_PRODUCT_OUT not set&quot; when using &quot;update&quot;&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#3404_july_2023</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3404_july_2023</guid><pubDate>Fri, 30 Jun 2023 16:00:00 GMT</pubDate></item><item><title>34.0.1 (March 2023)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#3404_july_2023</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3404_july_2023</guid><pubDate>Sat, 01 Jul 2023 00:00:00 GMT</pubDate></item><item><title>34.0.1 (March 2023)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
 &lt;ul&gt;
 &lt;li&gt;macOS: Reverted &quot;unstable connectivity (MacBook high speed cable)&quot; resolution due to adb install hang
 (&lt;a href=&quot;https://issuetracker.google.com/issues/270205252&quot;&gt;issue #270205252&lt;/a&gt;).&lt;/li&gt;
@@ -68,9 +136,9 @@ with LIBUSB_TRANSFER_CANCELLED)&lt;/li&gt;
 &lt;li&gt;Windows: Fixed &quot;mke2fs: Illegal or malformed device name while trying to determine filesystem size&quot; error introduced in Platform tools 34.0.0
 (&lt;a href=&quot;https://issuetracker.google.com/issues/271039230&quot;&gt;issue #271039230&lt;/a&gt;).&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#3401_march_2023</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3401_march_2023</guid><pubDate>Tue, 28 Feb 2023 16:00:00 GMT</pubDate></item><item><title>34.0.0 RC2 (March 2023)</title><description>&lt;li&gt;Updated with the release of Android 14 Developer Preview 2 (no updates to
+</description><link>https://developer.android.com/studio/releases/platform-tools#3401_march_2023</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3401_march_2023</guid><pubDate>Wed, 01 Mar 2023 00:00:00 GMT</pubDate></item><item><title>34.0.0 RC2 (March 2023)</title><description>&lt;li&gt;Updated with the release of Android 14 Developer Preview 2 (no updates to
 adb and fastboot).&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#3400_rc2_march_2023</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3400_rc2_march_2023</guid><pubDate>Tue, 28 Feb 2023 16:00:00 GMT</pubDate></item><item><title>34.0.0 (February 2023)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#3400_rc2_march_2023</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3400_rc2_march_2023</guid><pubDate>Wed, 01 Mar 2023 00:00:00 GMT</pubDate></item><item><title>34.0.0 (February 2023)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
 &lt;ul&gt;
 &lt;li&gt;Fixed zero length packet sends for macOS &lt;a href=&quot;https://issuetracker.google.com/issues/208675141&quot;&gt;(issuetracker: 208675141)&lt;/a&gt;.&lt;/li&gt;
 &lt;li&gt;Addressed unstable connectivity (MacBook high speed cable): frequent adb disconnects.&lt;/li&gt;
@@ -82,7 +150,7 @@ adb and fastboot).&lt;/li&gt;
 &lt;li&gt;Fixed zero length packet sends for macOS &lt;a href=&quot;https://issuetracker.google.com/issues/208675141&quot;&gt;(issuetracker: 208675141)&lt;/a&gt;.&lt;/li&gt;
 &lt;li&gt;Fixed flashing recovery.img resulting in wrong AVB footer.&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#3400_february_2023</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3400_february_2023</guid><pubDate>Tue, 31 Jan 2023 16:00:00 GMT</pubDate></item><item><title>33.0.3 (Aug 2022)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#3400_february_2023</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3400_february_2023</guid><pubDate>Wed, 01 Feb 2023 00:00:00 GMT</pubDate></item><item><title>33.0.3 (Aug 2022)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
 &lt;ul&gt;
 &lt;li&gt;Don&#39;t retry &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;adb root&lt;/code&gt; if first attempt failed.&lt;/li&gt;
 &lt;li&gt;Fix track-devices duplicate entry.&lt;/li&gt;
@@ -96,11 +164,11 @@ adb and fastboot).&lt;/li&gt;
 &lt;li&gt;Remove e2fsdroid as part of SDK platform-tools.&lt;/li&gt;
 &lt;li&gt;Print OemCmdHandler return message on success.&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#3303_aug_2022</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3303_aug_2022</guid><pubDate>Invalid Date</pubDate></item><item><title>33.0.2 (May 2022)</title><description>&lt;li&gt;&lt;strong&gt;fastboot&lt;/strong&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#3303_aug_2022</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3303_aug_2022</guid><pubDate>Mon, 01 Aug 2022 00:00:00 GMT</pubDate></item><item><title>33.0.2 (May 2022)</title><description>&lt;li&gt;&lt;strong&gt;fastboot&lt;/strong&gt;
 &lt;ul&gt;
 &lt;li&gt;Support for the &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;vendor_kernel_boot&lt;/code&gt; partition.&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#3302_may_2022</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3302_may_2022</guid><pubDate>Sat, 30 Apr 2022 16:00:00 GMT</pubDate></item><item><title>33.0.1 (March 2022)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#3302_may_2022</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3302_may_2022</guid><pubDate>Sun, 01 May 2022 00:00:00 GMT</pubDate></item><item><title>33.0.1 (March 2022)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
 &lt;ul&gt;
 &lt;li&gt;Fixes Windows mdns crashes. &lt;/li&gt;
 &lt;li&gt;Fixes enable-verity/disable-verity on old devices. &lt;/li&gt;
@@ -111,21 +179,21 @@ adb and fastboot).&lt;/li&gt;
 &lt;ul&gt;
 &lt;li&gt;Removed. Use Studio Profiler/gpuinspector.dev/Perfetto instead. &lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#3301_march_2022</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3301_march_2022</guid><pubDate>Mon, 28 Feb 2022 16:00:00 GMT</pubDate></item><item><title>33.0.0 (February 2022)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#3301_march_2022</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3301_march_2022</guid><pubDate>Tue, 01 Mar 2022 00:00:00 GMT</pubDate></item><item><title>33.0.0 (February 2022)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
 &lt;ul&gt;
 &lt;li&gt;Fixes the issue introduced in 32.0.0 of crashes when run without any
 arguments.&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#3300_february_2022</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3300_february_2022</guid><pubDate>Mon, 31 Jan 2022 16:00:00 GMT</pubDate></item><item><title>32.0.0 (January 2022)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#3300_february_2022</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3300_february_2022</guid><pubDate>Tue, 01 Feb 2022 00:00:00 GMT</pubDate></item><item><title>32.0.0 (January 2022)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
 &lt;ul&gt;
 &lt;li&gt;Universal binary for Apple M1 devices.&lt;/li&gt;
 &lt;li&gt;Known issue: this version crashes when run without any arguments.&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#3200_january_2022</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3200_january_2022</guid><pubDate>Fri, 31 Dec 2021 16:00:00 GMT</pubDate></item><item><title>31.0.3 (August 2021)</title><description>&lt;li&gt;&lt;strong&gt;fastboot&lt;/strong&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#3200_january_2022</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3200_january_2022</guid><pubDate>Sat, 01 Jan 2022 00:00:00 GMT</pubDate></item><item><title>31.0.3 (August 2021)</title><description>&lt;li&gt;&lt;strong&gt;fastboot&lt;/strong&gt;
 &lt;ul&gt;
 &lt;li&gt;Support flashing vbmeta_vendor.img for fastboot flashall / update.&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#3103_august_2021</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3103_august_2021</guid><pubDate>Sat, 31 Jul 2021 16:00:00 GMT</pubDate></item><item><title>31.0.2 (April 2021)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#3103_august_2021</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3103_august_2021</guid><pubDate>Sun, 01 Aug 2021 00:00:00 GMT</pubDate></item><item><title>31.0.2 (April 2021)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
 &lt;ul&gt;
 &lt;li&gt;Support forwarding to vsock on linux.&lt;/li&gt;
 &lt;li&gt;Fix bug in &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;adb track-devices&lt;/code&gt; where devices over wireless debugging wouldn&#39;t
@@ -141,7 +209,7 @@ starting the adb server.&lt;/li&gt;
 &lt;li&gt;Derive device locked state from property instead of parsing the kernel
 command line.&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#3102_april_2021</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3102_april_2021</guid><pubDate>Wed, 31 Mar 2021 16:00:00 GMT</pubDate></item><item><title>31.0.1 (March 2021)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#3102_april_2021</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3102_april_2021</guid><pubDate>Thu, 01 Apr 2021 00:00:00 GMT</pubDate></item><item><title>31.0.1 (March 2021)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
 &lt;ul&gt;
 &lt;li&gt;Reduce TCP keepalive interval.&lt;/li&gt;
 &lt;li&gt;Improve incremental installation performance.&lt;/li&gt;
@@ -151,11 +219,11 @@ command line.&lt;/li&gt;
 &lt;li&gt;Add support for compressed snapshot merges.&lt;/li&gt;
 &lt;li&gt;Restore legacy A/B support.&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#3101_march_2021</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3101_march_2021</guid><pubDate>Sun, 28 Feb 2021 16:00:00 GMT</pubDate></item><item><title>31.0.0 (February 2021)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#3101_march_2021</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3101_march_2021</guid><pubDate>Mon, 01 Mar 2021 00:00:00 GMT</pubDate></item><item><title>31.0.0 (February 2021)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
 &lt;ul&gt;
 &lt;li&gt;Disable compression on pull by default.&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#3100_february_2021</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3100_february_2021</guid><pubDate>Sun, 31 Jan 2021 16:00:00 GMT</pubDate></item><item><title>30.0.5 (November 2020)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#3100_february_2021</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3100_february_2021</guid><pubDate>Mon, 01 Feb 2021 00:00:00 GMT</pubDate></item><item><title>30.0.5 (November 2020)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
 &lt;ul&gt;
 &lt;li&gt;Improve performance of &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;adb push&lt;/code&gt; when pushing many files over a high-latency connection.&lt;/li&gt;
 &lt;li&gt;Improve &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;adb push/pull&lt;/code&gt; performance on Windows.&lt;/li&gt;
@@ -163,7 +231,7 @@ command line.&lt;/li&gt;
 &lt;li&gt;Improve performance of incremental apk installation.&lt;/li&gt;
 &lt;li&gt;Improve error handling for incremental apk installation.&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#3005_november_2020</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3005_november_2020</guid><pubDate>Sat, 31 Oct 2020 16:00:00 GMT</pubDate></item><item><title>30.0.4 (July 2020)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#3005_november_2020</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3005_november_2020</guid><pubDate>Sun, 01 Nov 2020 00:00:00 GMT</pubDate></item><item><title>30.0.4 (July 2020)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
 &lt;ul&gt;
 &lt;li&gt;Fix fallback to non-incremental apk installation on pre-Android&amp;nbsp;11 devices.&lt;/li&gt;
 &lt;li&gt;Fix &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;adb install-multi-package&lt;/code&gt;.&lt;/li&gt;
@@ -175,19 +243,19 @@ command line.&lt;/li&gt;
 &lt;li&gt;Improve console output on &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;fastboot oem&lt;/code&gt; commands.&lt;/li&gt;
 &lt;li&gt;Fix &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;fastboot flashall&lt;/code&gt; on older devices such as Nexus 7.&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#3004_july_2020</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3004_july_2020</guid><pubDate>Tue, 30 Jun 2020 16:00:00 GMT</pubDate></item><item><title>30.0.3 (June 2020)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#3004_july_2020</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3004_july_2020</guid><pubDate>Wed, 01 Jul 2020 00:00:00 GMT</pubDate></item><item><title>30.0.3 (June 2020)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
 &lt;ul&gt;
 &lt;li&gt;Fix installation of APKs signed with v4 signature scheme on pre-Android&amp;nbsp;11 devices.&lt;/li&gt;
 &lt;li&gt;Fix crash when authenticating without &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;ADB_VENDOR_KEYS&lt;/code&gt;.&lt;/li&gt;
 &lt;li&gt;Fix crash when using &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;adb -H&lt;/code&gt;.&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#3003_june_2020</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3003_june_2020</guid><pubDate>Sun, 31 May 2020 16:00:00 GMT</pubDate></item><item><title>30.0.2 (June 2020)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#3003_june_2020</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3003_june_2020</guid><pubDate>Mon, 01 Jun 2020 00:00:00 GMT</pubDate></item><item><title>30.0.2 (June 2020)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
 &lt;ul&gt;
 &lt;li&gt;Improve adb wireless pairing.&lt;/li&gt;
 &lt;li&gt;Fix hang in &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;adb logcat&lt;/code&gt; when run before a device is connected.&lt;/li&gt;
 &lt;li&gt;Add &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;adb transport-id&lt;/code&gt; to allow scripts to safely wait for a device to go away after root/unroot/reboot.&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#3002_june_2020</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3002_june_2020</guid><pubDate>Sun, 31 May 2020 16:00:00 GMT</pubDate></item><item><title>30.0.1 (May 2020)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#3002_june_2020</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3002_june_2020</guid><pubDate>Mon, 01 Jun 2020 00:00:00 GMT</pubDate></item><item><title>30.0.1 (May 2020)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
 &lt;ul&gt;
 &lt;li&gt;Disable adb mdns auto-connection by default. This can be reenabled with the &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;ADB_MDNS_AUTO_CONNECT&lt;/code&gt;
 environment variable.&lt;/li&gt;
@@ -195,7 +263,7 @@ environment variable.&lt;/li&gt;
 &lt;li&gt;Fix timeout when using &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;adb root/unroot&lt;/code&gt; on a device connected over TCP.&lt;/li&gt;
 &lt;li&gt;Update support for wireless pairing.&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#3001_may_2020</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3001_may_2020</guid><pubDate>Thu, 30 Apr 2020 16:00:00 GMT</pubDate></item><item><title>30.0.0 (April 2020)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#3001_may_2020</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3001_may_2020</guid><pubDate>Fri, 01 May 2020 00:00:00 GMT</pubDate></item><item><title>30.0.0 (April 2020)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
 &lt;ul&gt;
 &lt;li&gt;Add initial support for &lt;a href=&quot;https://developer.android.com/about/versions/11/features#wireless-adb&quot;&gt;wireless pairing&lt;/a&gt;.&lt;/li&gt;
 &lt;li&gt;Add support for &lt;a href=&quot;https://developer.android.com/about/versions/11/features#incremental&quot;&gt;incremental APK installation&lt;/a&gt;.&lt;/li&gt;
@@ -204,7 +272,7 @@ when used with an Android&amp;nbsp;11 device.&lt;/li&gt;
 &lt;li&gt;Improve performance of &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;adb push&lt;/code&gt; on high-latency connections.&lt;/li&gt;
 &lt;li&gt;Improve push/pull performance on Windows.&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#3000_april_2020</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3000_april_2020</guid><pubDate>Tue, 31 Mar 2020 16:00:00 GMT</pubDate></item><item><title>29.0.6 (February 2020)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#3000_april_2020</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3000_april_2020</guid><pubDate>Wed, 01 Apr 2020 00:00:00 GMT</pubDate></item><item><title>29.0.6 (February 2020)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
 &lt;ul&gt;
 &lt;li&gt;64-bit size/time support for &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;adb ls&lt;/code&gt; when used with an
 Android&amp;nbsp;11 device.&lt;/li&gt;
@@ -214,28 +282,28 @@ Android&amp;nbsp;11 device.&lt;/li&gt;
 driver to be installed.&lt;/li&gt;
 &lt;li&gt;Fix hang when using &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;adb install&lt;/code&gt; on something that isn&#39;t actually a file.&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#2906_february_2020</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2906_february_2020</guid><pubDate>Fri, 31 Jan 2020 16:00:00 GMT</pubDate></item><item><title>29.0.5 (October 2019)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#2906_february_2020</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2906_february_2020</guid><pubDate>Sat, 01 Feb 2020 00:00:00 GMT</pubDate></item><item><title>29.0.5 (October 2019)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
 &lt;ul&gt;
 &lt;li&gt;Slight performance improvement on Linux when using many simultaneous
 connections.&lt;/li&gt;
 &lt;li&gt;Add &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;--fastdeploy&lt;/code&gt; option to &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;adb install&lt;/code&gt;, for incremental updates to APKs
 while developing.&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#2905_october_2019</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2905_october_2019</guid><pubDate>Mon, 30 Sep 2019 16:00:00 GMT</pubDate></item><item><title>29.0.4 (September 2019)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#2905_october_2019</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2905_october_2019</guid><pubDate>Tue, 01 Oct 2019 00:00:00 GMT</pubDate></item><item><title>29.0.4 (September 2019)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
 &lt;ul&gt;
 &lt;li&gt;Hotfix for native debugging timeout with LLDB
 (see &lt;a href=&quot;https://issuetracker.google.com/134613180&quot;&gt;issue #134613180&lt;/a&gt;). This also
 fixes a related bug in the Android Studio Profilers that causes an
 &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;AdbCommandRejectedException&lt;/code&gt;, which you can see in the &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;idea.log&lt;/code&gt; file.&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#2904_september_2019</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2904_september_2019</guid><pubDate>Sat, 31 Aug 2019 16:00:00 GMT</pubDate></item><item><title>29.0.3 (September 2019)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#2904_september_2019</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2904_september_2019</guid><pubDate>Sun, 01 Sep 2019 00:00:00 GMT</pubDate></item><item><title>29.0.3 (September 2019)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;adb forward --list&lt;/code&gt; works with multiple devices connected.&lt;/li&gt;
 &lt;li&gt;Fix devices going offline on Windows.&lt;/li&gt;
 &lt;li&gt;Improve &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;adb install&lt;/code&gt; output and help text.&lt;/li&gt;
 &lt;li&gt;Restore previous behavior of &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;adb connect &amp;lt;host&amp;gt;&lt;/code&gt; without specifying port.&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#2903_september_2019</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2903_september_2019</guid><pubDate>Sat, 31 Aug 2019 16:00:00 GMT</pubDate></item><item><title>29.0.2 (July 2019)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#2903_september_2019</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2903_september_2019</guid><pubDate>Sun, 01 Sep 2019 00:00:00 GMT</pubDate></item><item><title>29.0.2 (July 2019)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
 &lt;ul&gt;
 &lt;li&gt;Fixes a Windows heap integrity crash.&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
@@ -243,11 +311,11 @@ fixes a related bug in the Android Studio Profilers that causes an
 &lt;ul&gt;
 &lt;li&gt;Adds support for partition layout of upcoming devices.&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#2902_july_2019</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2902_july_2019</guid><pubDate>Sun, 30 Jun 2019 16:00:00 GMT</pubDate></item><item><title>29.0.1 (June 2019)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#2902_july_2019</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2902_july_2019</guid><pubDate>Mon, 01 Jul 2019 00:00:00 GMT</pubDate></item><item><title>29.0.1 (June 2019)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
 &lt;ul&gt;
 &lt;li&gt;Hotfix for Windows crashes (https://issuetracker.google.com/134613180)&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#2901_june_2019</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2901_june_2019</guid><pubDate>Fri, 31 May 2019 16:00:00 GMT</pubDate></item><item><title>29.0.0 (June 2019)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#2901_june_2019</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2901_june_2019</guid><pubDate>Sat, 01 Jun 2019 00:00:00 GMT</pubDate></item><item><title>29.0.0 (June 2019)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
 &lt;ul&gt;
 &lt;li&gt;&lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;adb reconnect&lt;/code&gt; performs a USB reset on Linux.&lt;/li&gt;
 &lt;li&gt;On Linux, when connecting to a newer adb server, instead of killing the
@@ -263,7 +331,7 @@ device had disconnected.&lt;/li&gt;
 &lt;li&gt;Disables an error message that occurred when fastboot attempted to
 open the touch bar or keyboard on macOS.&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#2900_june_2019</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2900_june_2019</guid><pubDate>Fri, 31 May 2019 16:00:00 GMT</pubDate></item><item><title>28.0.2 (March 2019)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#2900_june_2019</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2900_june_2019</guid><pubDate>Sat, 01 Jun 2019 00:00:00 GMT</pubDate></item><item><title>28.0.2 (March 2019)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
 &lt;ul&gt;
 &lt;li&gt;Fixes flakiness of &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;adb shell&lt;/code&gt; port forwarding that leads to &quot;Connection
 reset by peer&quot; error message.&lt;/li&gt;
@@ -283,7 +351,7 @@ usually installed by default via Windows Update. If you see errors mentioning
 missing DLLs, you may need to manually fetch and install the &lt;a href=&quot;https://support.microsoft.com/en-ca/help/2999226/update-for-universal-c-runtime-in-windows&quot;&gt;runtime
 package&lt;/a&gt;.&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#2802_march_2019</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2802_march_2019</guid><pubDate>Thu, 28 Feb 2019 16:00:00 GMT</pubDate></item><item><title>28.0.1 (September 2018)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#2802_march_2019</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2802_march_2019</guid><pubDate>Fri, 01 Mar 2019 00:00:00 GMT</pubDate></item><item><title>28.0.1 (September 2018)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;
 &lt;ul&gt;
 &lt;li&gt;Add support for reconnection of TCP connections. Upon disconnection, adb
 will attempt to reconnect for up to 60 seconds before abandoning a connection.&lt;/li&gt;
@@ -298,7 +366,7 @@ being closed when an &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;ad
 &lt;li&gt;Increase command timeout to 30 seconds, to better support some slow
 bootloader commands.&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#2801_september_2018</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2801_september_2018</guid><pubDate>Fri, 31 Aug 2018 16:00:00 GMT</pubDate></item><item><title>28.0.0 (June 2018)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;:
+</description><link>https://developer.android.com/studio/releases/platform-tools#2801_september_2018</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2801_september_2018</guid><pubDate>Sat, 01 Sep 2018 00:00:00 GMT</pubDate></item><item><title>28.0.0 (June 2018)</title><description>&lt;li&gt;&lt;strong&gt;adb&lt;/strong&gt;:
 &lt;ul&gt;
 &lt;li&gt;Add support for checksum-less operation with devices running Android P,
 which improves throughput by up to 40%.&lt;/li&gt;
@@ -316,17 +384,17 @@ commands.&lt;/li&gt;
 &lt;li&gt;Avoid bricking new devices when using a too-old version of fastboot by
 allowing factory image packages to require support for specific partitions.&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#2800_june_2018</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2800_june_2018</guid><pubDate>Thu, 31 May 2018 16:00:00 GMT</pubDate></item><item><title>27.0.1 (December 2017)</title><description>&lt;li&gt;&lt;strong&gt;adb:&lt;/strong&gt; fixes an assertion failure on MacOS that
+</description><link>https://developer.android.com/studio/releases/platform-tools#2800_june_2018</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2800_june_2018</guid><pubDate>Fri, 01 Jun 2018 00:00:00 GMT</pubDate></item><item><title>27.0.1 (December 2017)</title><description>&lt;li&gt;&lt;strong&gt;adb:&lt;/strong&gt; fixes an assertion failure on MacOS that
 occurred when connecting devices using USB 3.0.&lt;/li&gt;
 &lt;li&gt;&lt;strong&gt;Fastboot:&lt;/strong&gt; On Windows, adds support for wiping devices that use F2FS
 (Flash-Friendly File System).&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#2701_december_2017</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2701_december_2017</guid><pubDate>Thu, 30 Nov 2017 16:00:00 GMT</pubDate></item><item><title>27.0.0 (December 2017)</title><description>&lt;li&gt;Re-fixes the macOS 10.13 fastboot bug first fixed in 26.0.1, but
+</description><link>https://developer.android.com/studio/releases/platform-tools#2701_december_2017</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2701_december_2017</guid><pubDate>Fri, 01 Dec 2017 00:00:00 GMT</pubDate></item><item><title>27.0.0 (December 2017)</title><description>&lt;li&gt;Re-fixes the macOS 10.13 fastboot bug first fixed in 26.0.1, but
 re-introduced in 26.0.2.&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#2700_december_2017</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2700_december_2017</guid><pubDate>Thu, 30 Nov 2017 16:00:00 GMT</pubDate></item><item><title>26.0.2 (October 2017)</title><description>&lt;li&gt;Add fastboot support for Pixel 2 devices.&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#2602_october_2017</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2602_october_2017</guid><pubDate>Sat, 30 Sep 2017 16:00:00 GMT</pubDate></item><item><title>26.0.1 (September 2017)</title><description>&lt;li&gt;Fixed fastboot problems on macOS 10.13 High Sierra
+</description><link>https://developer.android.com/studio/releases/platform-tools#2700_december_2017</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2700_december_2017</guid><pubDate>Fri, 01 Dec 2017 00:00:00 GMT</pubDate></item><item><title>26.0.2 (October 2017)</title><description>&lt;li&gt;Add fastboot support for Pixel 2 devices.&lt;/li&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#2602_october_2017</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2602_october_2017</guid><pubDate>Sun, 01 Oct 2017 00:00:00 GMT</pubDate></item><item><title>26.0.1 (September 2017)</title><description>&lt;li&gt;Fixed fastboot problems on macOS 10.13 High Sierra
 (&lt;a href=&quot;https://issuetracker.google.com/64292422&quot;&gt;bug 64292422&lt;/a&gt;).&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#2601_september_2017</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2601_september_2017</guid><pubDate>Thu, 31 Aug 2017 16:00:00 GMT</pubDate></item><item><title>26.0.0 (June 2017)</title><description>&lt;li&gt;Updated with the release of Android O final SDK (API level 26).&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#2600_june_2017</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2600_june_2017</guid><pubDate>Wed, 31 May 2017 16:00:00 GMT</pubDate></item><item><title>25.0.5 (April 24, 2017)</title><description>&lt;li&gt;&lt;p&gt;Fixed adb sideload of large updates on Windows, manifesting as
+</description><link>https://developer.android.com/studio/releases/platform-tools#2601_september_2017</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2601_september_2017</guid><pubDate>Fri, 01 Sep 2017 00:00:00 GMT</pubDate></item><item><title>26.0.0 (June 2017)</title><description>&lt;li&gt;Updated with the release of Android O final SDK (API level 26).&lt;/li&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#2600_june_2017</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2600_june_2017</guid><pubDate>Thu, 01 Jun 2017 00:00:00 GMT</pubDate></item><item><title>25.0.5 (April 24, 2017)</title><description>&lt;li&gt;&lt;p&gt;Fixed adb sideload of large updates on Windows, manifesting as
 &quot;std::bad_alloc&quot; (&lt;a href=&quot;https://issuetracker.google.com/37139736&quot;&gt;bug
 37139736&lt;/a&gt;).&lt;/p&gt;&lt;/li&gt;
 &lt;li&gt;&lt;p&gt;Fixed adb problems with some Windows firewalls, manifesting as &quot;cannot open
@@ -336,7 +404,7 @@ transport registration socketpair&quot;
 &lt;li&gt;&lt;p&gt;Changed adb to not resolve &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;localhost&lt;/code&gt; to work around misconfigured VPN.&lt;/p&gt;&lt;/li&gt;
 &lt;li&gt;&lt;p&gt;Changed adb to no longer reset USB devices on Linux, which could affect
 other attached USB devices.&lt;/p&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#2505_april_24_2017</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2505_april_24_2017</guid><pubDate>Fri, 31 Mar 2017 16:00:00 GMT</pubDate></item><item><title>25.0.4 (March 16, 2017)</title><description>&lt;li&gt;Added experimental libusb support to Linux and Mac adb&lt;/li&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#2505_april_24_2017</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2505_april_24_2017</guid><pubDate>Mon, 24 Apr 2017 00:00:00 GMT</pubDate></item><item><title>25.0.4 (March 16, 2017)</title><description>&lt;li&gt;Added experimental libusb support to Linux and Mac adb&lt;/li&gt;
 To use the libusb backend, set the environment variable ADB_LIBUSB=true before
 launching a new adb server. The new &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;adb host-features&lt;/code&gt; command will tell you
 whether or not you&#39;re using libusb.To restart adb with libusb and check that it worked, use &lt;code translate=&quot;no&quot; dir=&quot;ltr&quot;&gt;adb kill-server;
@@ -346,9 +414,10 @@ ADB_LIBUSB=1 adb start-server; adb host-features&lt;/code&gt;. The output should
 (&lt;a href=&quot;https://code.google.com/p/android/issues/detail?id=231129&quot;&gt;bug
 231129&lt;/a&gt;)&lt;/p&gt;&lt;/li&gt;
 &lt;li&gt;&lt;p&gt;Fixed Systrace command line capture on Mac&lt;/p&gt;&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#2504_march_16_2017</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2504_march_16_2017</guid><pubDate>Tue, 28 Feb 2017 16:00:00 GMT</pubDate></item><item><title>25.0.3 (December 16, 2016)</title><description>&lt;li&gt;Fixed fastboot bug causing Android Things devices to fail to flash&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#2503_december_16_2016</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2503_december_16_2016</guid><pubDate>Wed, 30 Nov 2016 16:00:00 GMT</pubDate></item><item><title>25.0.2 (December 12, 2016)</title><description>&lt;li&gt;Updated with the Android N MR1 Stable release (API 25)&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#2502_december_12_2016</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2502_december_12_2016</guid><pubDate>Wed, 30 Nov 2016 16:00:00 GMT</pubDate></item><item><title>25.0.1 (November 22, 2016)</title><description>&lt;li&gt;Updated with the release of Android N MR1 Developer Preview 2 release (API 25)&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#2501_november_22_2016</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2501_november_22_2016</guid><pubDate>Mon, 31 Oct 2016 16:00:00 GMT</pubDate></item><item><title>25.0.0 (October 19, 2016)</title><description>&lt;li&gt;Updated with the release of Android N MR1 Developer Preview 1 release (API 25)&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#2500_october_19_2016</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2500_october_19_2016</guid><pubDate>Fri, 30 Sep 2016 16:00:00 GMT</pubDate></item><item><title>24.0.4 (October 14, 2016)</title><description>&lt;li&gt;Updated to address issues in ADB and Mac OS Sierra&lt;/li&gt;
-</description><link>https://developer.android.com/studio/releases/platform-tools#2404_october_14_2016</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2404_october_14_2016</guid><pubDate>Fri, 30 Sep 2016 16:00:00 GMT</pubDate></item></channel></rss>
+</description><link>https://developer.android.com/studio/releases/platform-tools#2504_march_16_2017</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2504_march_16_2017</guid><pubDate>Thu, 16 Mar 2017 00:00:00 GMT</pubDate></item><item><title>25.0.3 (December 16, 2016)</title><description>&lt;li&gt;Fixed fastboot bug causing Android Things devices to fail to flash&lt;/li&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#2503_december_16_2016</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2503_december_16_2016</guid><pubDate>Fri, 16 Dec 2016 00:00:00 GMT</pubDate></item><item><title>25.0.2 (December 12, 2016)</title><description>&lt;li&gt;Updated with the Android N MR1 Stable release (API 25)&lt;/li&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#2502_december_12_2016</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2502_december_12_2016</guid><pubDate>Mon, 12 Dec 2016 00:00:00 GMT</pubDate></item><item><title>25.0.1 (November 22, 2016)</title><description>&lt;li&gt;Updated with the release of Android N MR1 Developer Preview 2 release (API 25)&lt;/li&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#2501_november_22_2016</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2501_november_22_2016</guid><pubDate>Tue, 22 Nov 2016 00:00:00 GMT</pubDate></item><item><title>25.0.0 (October 19, 2016)</title><description>&lt;li&gt;Updated with the release of Android N MR1 Developer Preview 1 release (API 25)&lt;/li&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#2500_october_19_2016</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2500_october_19_2016</guid><pubDate>Wed, 19 Oct 2016 00:00:00 GMT</pubDate></item><item><title>24.0.4 (October 14, 2016)</title><description>&lt;li&gt;Updated to address issues in ADB and Mac OS Sierra&lt;/li&gt;
+</description><link>https://developer.android.com/studio/releases/platform-tools#2404_october_14_2016</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#2404_october_14_2016</guid><pubDate>Fri, 14 Oct 2016 00:00:00 GMT</pubDate></item><item><title>37.0.2</title><description>Never released past Canary due to
+&lt;a href=&quot;https://issuetracker.google.com/582407438&quot;&gt;issue #582407438&lt;/a&gt;.</description><link>https://developer.android.com/studio/releases/platform-tools#3702</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3702</guid></item><item><title>36.0.1</title><description>Never released past Canary due to &lt;a href=&quot;https://issuetracker.google.com/439152273&quot;&gt;issue #439152273&lt;/a&gt;.</description><link>https://developer.android.com/studio/releases/platform-tools#3601</link><guid isPermaLink="false">https://developer.android.com/studio/releases/platform-tools#3601</guid></item></channel></rss>

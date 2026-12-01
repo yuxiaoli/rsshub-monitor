@@ -1,113 +1,17 @@
 [
   {
-    "provider_id": "163",
-    "provider_name": "网易公开课",
-    "route_key": "/music/artist/songs/:id",
+    "provider_id": "bt0",
+    "provider_name": "不太灵影视",
+    "route_key": "/mv/:number/:domain?",
     "route": {
-      "name": "歌手歌曲",
-      "path": "/music/artist/songs/:id",
-      "example": "/163/music/artist/songs/2116",
+      "name": "影视资源下载列表",
+      "path": "/mv/:number/:domain?",
+      "example": "/bt0/mv/35575567/2",
       "parameters": {
-        "id": "歌手 id, 可在歌手详情页 URL 中找到"
+        "number": "影视详情id, 网页路径为`/mv/{id}.html`其中的id部分, 一般为8位纯数字",
+        "domain": "数字1-9, 比如1表示请求域名为 1bt0.com, 默认为 2"
       },
       "description": ""
-    }
-  },
-  {
-    "provider_id": "163",
-    "provider_name": "网易公开课",
-    "route_key": "/music/user/playlist/:uid",
-    "route": {
-      "name": "用户歌单",
-      "path": "/music/user/playlist/:uid",
-      "example": "/163/music/user/playlist/45441555",
-      "parameters": {
-        "uid": "用户 uid, 可在用户主页 URL 中找到"
-      },
-      "description": ""
-    }
-  },
-  {
-    "provider_id": "6v123",
-    "provider_name": "6v 电影",
-    "route_key": "/latestMovies",
-    "route": {
-      "name": "最新电影",
-      "path": "/latestMovies",
-      "example": "/6v123/latestMovies",
-      "parameters": {},
-      "description": ""
-    }
-  },
-  {
-    "provider_id": "6v123",
-    "provider_name": "6v 电影",
-    "route_key": "/latestTVSeries",
-    "route": {
-      "name": "最新电视剧",
-      "path": "/latestTVSeries",
-      "example": "/6v123/latestTVSeries",
-      "parameters": {},
-      "description": ""
-    }
-  },
-  {
-    "provider_id": "chikubi",
-    "provider_name": "乳首ふぇち",
-    "route_key": "/category/:keyword",
-    "route": {
-      "name": "Category",
-      "path": "/category/:keyword",
-      "example": "/chikubi/category/nipple-lesbian",
-      "parameters": {
-        "keyword": "Keyword"
-      },
-      "description": ""
-    }
-  },
-  {
-    "provider_id": "coomer",
-    "provider_name": "Coomer",
-    "route_key": "/:source?/:id?",
-    "route": {
-      "name": "Posts",
-      "path": "/:source?/:id?",
-      "example": "/coomer",
-      "parameters": {
-        "source": "Source, see below, Posts by default",
-        "id": "User id, can be found in URL"
-      },
-      "description": "Sources\n\n| Posts | OnlyFans | Fansly | CandFans |\n| ----- | -------- | ------- | -------- |\n| posts | onlyfans | fansly   | candfans |\n\n::: tip\n  When `posts` is selected as the value of the parameter **source**, the parameter **id** does not take effect.\n  There is an optinal parameter **limit** which controls the number of posts to fetch, default value is 25.\n:::"
-    }
-  },
-  {
-    "provider_id": "ixigua",
-    "provider_name": "西瓜视频",
-    "route_key": "/user/video/:uid/:disableEmbed?",
-    "route": {
-      "name": "用户视频投稿",
-      "path": "/user/video/:uid/:disableEmbed?",
-      "example": "/ixigua/user/video/4234740937",
-      "parameters": {
-        "uid": "用户 id, 可在用户主页中找到",
-        "disableEmbed": "默认为开启内嵌视频, 任意值为关闭"
-      },
-      "description": ""
-    }
-  },
-  {
-    "provider_id": "mixcloud",
-    "provider_name": "Mixcloud",
-    "route_key": "/:username/:type?",
-    "route": {
-      "name": "User",
-      "path": "/:username/:type?",
-      "example": "/mixcloud/dholbach/uploads",
-      "parameters": {
-        "username": "Username, can be found in URL",
-        "type": "Type, see below, uploads by default"
-      },
-      "description": "| Shows   | Reposts | Favorites | History | Stream |\n| ------- | ------- | --------- | ------- | ------ |\n| uploads | reposts | favorites | listens | stream |"
     }
   },
   {
@@ -120,6 +24,21 @@
       "example": "/olevod/vod/202449091",
       "parameters": {
         "id": "视频id号"
+      },
+      "description": ""
+    }
+  },
+  {
+    "provider_id": "themoviedb",
+    "provider_name": "The Movie Database",
+    "route_key": "/tv/:id/seasons/:lang?",
+    "route": {
+      "name": "TV Show Seasons",
+      "path": "/tv/:id/seasons/:lang?",
+      "example": "/themoviedb/tv/70593/seasons/en-US",
+      "parameters": {
+        "id": "TV show ID",
+        "lang": "Language"
       },
       "description": ""
     }

@@ -1,33 +1,5 @@
 [
   {
-    "provider_id": "bjsk",
-    "provider_name": "北京社科网",
-    "route_key": "/:path?",
-    "route": {
-      "name": "通用",
-      "path": "/:path?",
-      "example": "/bjsk/newslist-1394-1474-0",
-      "parameters": {
-        "path": "路径，默认为 `newslist-1486-0-0`"
-      },
-      "description": "::: tip\n  路径处填写对应页面 URL 中 `https://www.bjsk.org.cn/` 和 `.html` 之间的字段。下面是一个例子。\n\n  若订阅 [社科资讯 > 社科要闻](https://www.bjsk.org.cn/newslist-1394-1474-0.html) 则将对应页面 URL `https://www.bjsk.org.cn/newslist-1394-1474-0.html` 中 `https://www.bjsk.org.cn/` 和 `.html` 之间的字段 `newslist-1394-1474-0` 作为路径填入。此时路由为 [`/bjsk/newslist-1394-1474-0`](https://rsshub.app/bjsk/newslist-1394-1474-0)\n:::"
-    }
-  },
-  {
-    "provider_id": "bjsk",
-    "provider_name": "北京社科网",
-    "route_key": "/keti/:id?",
-    "route": {
-      "name": "基金项目管理平台",
-      "path": "/keti/:id?",
-      "example": "/bjsk/keti",
-      "parameters": {
-        "id": "分类 id，见下表，默认为通知公告"
-      },
-      "description": "| 通知公告                         | 资料下载                         |\n| -------------------------------- | -------------------------------- |\n| 402881027cbb8c6f017cbb8e17710002 | 2c908aee818e04f401818e08645c0002 |"
-    }
-  },
-  {
     "provider_id": "casssp",
     "provider_name": "中国科学学与科技政策研究会",
     "route_key": "/news/:category?",
@@ -42,13 +14,44 @@
     }
   },
   {
+    "provider_id": "cast",
+    "provider_name": "中国科学技术协会",
+    "route_key": "/:column/:subColumn/:category?",
+    "route": {
+      "name": "通用",
+      "path": "/:column/:subColumn/:category?",
+      "example": "/cast/xw/tzgg/ZH",
+      "parameters": {
+        "column": "栏目编号，见下表",
+        "subColumn": "二级栏目编号",
+        "category": "分类"
+      },
+      "description": "::: tip\n  在路由末尾处加上 `?limit=限制获取数目` 来限制获取条目数量，默认值为`10`\n:::\n\n| 分类     | 编码 |\n| -------- | ---- |\n| 全景科协 | qjkx |\n| 智库     | zk   |\n| 学术     | xs   |\n| 科普     | kp   |\n| 党建     | dj   |\n| 数据     | sj   |\n| 新闻     | xw   |"
+    }
+  },
+  {
+    "provider_id": "cde",
+    "provider_name": "国家药品审评网站",
+    "route_key": "/:channel/:category",
+    "route": {
+      "name": "首页",
+      "path": "/:channel/:category",
+      "example": "/cde/news/gzdt",
+      "parameters": {
+        "channel": "频道",
+        "category": "类别"
+      },
+      "description": "-   频道\n\n| 新闻中心 | 政策法规 |\n| :------: | :------: |\n|   news   |  policy  |\n\n  -   类别\n\n| 新闻中心 | 政务新闻 | 要闻导读 | 图片新闻 | 工作动态 |\n| :------: | :------: | :------: | :------: | :------: |\n|          |   zwxw   |   ywdd   |   tpxw   |   gzdt   |\n\n| 政策法规 | 法律法规 | 中心规章 |\n| :------: | :------: | :------: |\n|          |   flfg   |   zxgz   |"
+    }
+  },
+  {
     "provider_id": "gov",
     "provider_name": "上海市人民政府",
-    "route_key": "/miit/wjgs",
+    "route_key": "/miit/zcjd",
     "route": {
-      "name": "文件公示",
-      "path": "/miit/wjgs",
-      "example": "/gov/miit/wjgs",
+      "name": "政策解读",
+      "path": "/miit/zcjd",
+      "example": "/gov/miit/zcjd",
       "parameters": {},
       "description": ""
     }
@@ -56,30 +59,29 @@
   {
     "provider_id": "gov",
     "provider_name": "上海市人民政府",
-    "route_key": "/shenzhen/zzb/:caty/:page?",
+    "route_key": "/ndrc/fggz/:category{.+}?",
     "route": {
-      "name": "深圳市委组织部",
-      "path": "/shenzhen/zzb/:caty/:page?",
-      "example": "/gov/shenzhen/zzb/tzgg",
+      "name": "发展改革工作",
+      "path": "/ndrc/fggz/:category{.+}?",
+      "example": "/gov/ndrc/fggz",
       "parameters": {
-        "caty": "信息类别",
-        "page": "页码"
+        "category": "分类，见下表，默认为全部"
       },
-      "description": "| 通知公告 | 任前公示 | 政策法规 | 工作动态 | 部门预算决算公开 | 业务表格下载 |\n| :------: | :------: | :------: | :------: | :--------------: | :----------: |\n|   tzgg   |   rqgs   |   zcfg   |   gzdt   |       xcbd       |     bgxz     |"
+      "description": "::: details 全部分类\n\n#### 机关办公\n\n| 业务工作  | 学思践悟  |\n| --------- | --------- |\n| jgbg/ywgz | jgbg/xsjw |\n\n#### 发改政研\n\n| 经济数据概览 | 社会关切回应 | 新媒体解读 |\n| ------------ | ------------ | ---------- |\n| fgzy/jjsjgl  | fgzy/shgqhy  | fgzy/xmtjd |\n\n#### 发展战略和规划\n\n| 国家发展战略和规划 | 国家级专项规划 | 地方发展规划  | 发展规划工作  |\n| ------------------ | -------------- | ------------- | ------------- |\n| fzzlgh/gjfzgh      | fzzlgh/gjjzxgh | fzzlgh/dffzgh | fzzlgh/fzgggz |\n\n#### 发改综合\n\n| 国内经济监测 | 工业经济         | 投资运行         | 市场消费         |\n| ------------ | ---------------- | ---------------- | ---------------- |\n| fgzh/gnjjjc  | fgzh/gnjjjc/gyjj | fgzh/gnjjjc/tzyx | fgzh/gnjjjc/scxf |\n\n| 价格情况         | 财政收支         | 货币金融         | 就业情况         |\n| ---------------- | ---------------- | ---------------- | ---------------- |\n| fgzh/gnjjjc/jgqk | fgzh/gnjjjc/czsz | fgzh/gnjjjc/hbjr | fgzh/gnjjjc/jyqk |\n\n| 地区经济         | 国际经济监测 | 先行指数         | 大宗商品市场情况     |\n| ---------------- | ------------ | ---------------- | -------------------- |\n| fgzh/gnjjjc/dqjj | fgzh/gjjjjc  | fgzh/gjjjjc/xxzs | fgzh/gjjjjc/dzspscqk |\n\n| 国别分析         | 国际组织预测和研究动态 | 国际组织预测            | 国际组织研究动态          |\n| ---------------- | ---------------------- | ----------------------- | ------------------------- |\n| fgzh/gjjjjc/gbfx | fgzh/gjzzychyjdt       | fgzh/gjzzychyjdt/gjzzyc | fgzh/gjzzychyjdt/gjzzyjdt |\n\n#### 经济运行与调节\n\n| 宏观经济运行  | 地方经济运行  | 煤电油气运   | 现代物流    |\n| ------------- | ------------- | ------------ | ----------- |\n| jjyxtj/hgjjyx | jjyxtj/dfjjyx | jjyxtj/mdyqy | jjyxtj/xdwl |\n\n#### 体制改革\n\n| 改革快讯  | 半月改革动态 | 地方改革经验 |\n| --------- | ------------ | ------------ |\n| tzgg/ggkx | tzgg/byggdt  | tzgg/dfggjx  |\n\n#### 固定资产投资\n\n| 投资法规与政策动态 |\n| ------------------ |\n| gdzctz/tzfg        |\n\n#### 利用外资和境外投资\n\n| 境外投资    | 外商投资    | 外债管理    | 政策法规    |\n| ----------- | ----------- | ----------- | ----------- |\n| lywzjw/jwtz | lywzjw/wstz | lywzjw/wzgl | lywzjw/zcfg |\n\n#### 地区经济\n\n| 重大战略  | 四大板块  | 国土海洋流域新区 |\n| --------- | --------- | ---------------- |\n| dqjj/zdzl | dqjj/sdbk | dqjj/qt          |\n\n#### 地区振兴\n\n| 巩固拓展脱贫攻坚成果和欠发达地区振兴发展 | 对口支援与合作 | 革命老区振兴发展 | 生态退化地区治理 |\n| ---------------------------------------- | -------------- | ---------------- | ---------------- |\n| dqzx/tpgjypkfq                           | dqzx/dkzyyhz   | dqzx/gglqzxfz    | dqzx/stthdqzl    |\n\n#### 区域开放\n\n| 信息集萃  |\n| --------- |\n| qykf/xxjc |\n\n#### 农业农村经济\n\n| 重点建设    | 投资指南    | 乡村振兴    | 农经信息    |\n| ----------- | ----------- | ----------- | ----------- |\n| nyncjj/zdjs | nyncjj/tzzn | nyncjj/xczx | nyncjj/njxx |\n\n#### 基础设施发展\n\n| 政策规划    | 城轨监管    | 重大工程    | 问题研究    |\n| ----------- | ----------- | ----------- | ----------- |\n| zcssfz/zcgh | zcssfz/cgjg | zcssfz/zdgc | zcssfz/wtyj |\n\n#### 产业发展\n\n| 制造业发展 | 服务业发展 |\n| ---------- | ---------- |\n| cyfz/zcyfz | cyfz/fwyfz |\n\n#### 创新和高技术发展\n\n| 地方进展      |\n| ------------- |\n| cxhgjsfz/dfjz |\n\n#### 环境与资源\n\n| 碳达峰碳中和 | 生态文明建设 | 节能和能效  | 资源利用和循环经济 |\n| ------------ | ------------ | ----------- | ------------------ |\n| hjyzy/tdftzh | hjyzy/stwmjs | hjyzy/jnhnx | hjyzy/zyzhlyhxhjj  |\n\n#### 就业与收入\n\n| 就业收入社保消费 | 地方经验   |\n| ---------------- | ---------- |\n| jyysr/jysrsbxf   | jyysr/dfjx |\n\n#### 经济贸易\n\n| 重要商品情况 | 对外经贸及政策分析 | 流通业发展 |\n| ------------ | ------------------ | ---------- |\n| jjmy/zyspqk  | jjmy/dwjmjzcfx     | jjmy/ltyfz |\n\n#### 财金信用\n\n| 工作动态    |\n| ----------- |\n| cjxy/gzdt03 |\n\n#### 价格管理\n\n| 地方工作  |\n| --------- |\n| jggl/dfgz |\n\n#### 发改法规\n\n| 地方信息  |\n| --------- |\n| fgfg/dfxx |\n\n#### 国际合作\n\n| 世经动态  |\n| --------- |\n| gjhz/zywj |\n\n#### 干部之家\n\n| 系统风采  | 人才招聘  | 委属工作  | 学习园地  |\n| --------- | --------- | --------- | --------- |\n| gbzj/xtfc | gbzj/rczp | gbzj/wsgz | gbzj/xxyd |\n\n#### 评估督导\n\n| 评督动态  | 评督经验  |\n| --------- | --------- |\n| pgdd/pddt | pgdd/pdjy |\n\n#### 发改党建\n\n| 中央精神  | 机关党建  | 委属党建  | 系统党建  |\n| --------- | --------- | --------- | --------- |\n| fgdj/zydj | fgdj/jgdj | fgdj/wsdj | fgdj/xtdj |\n\n#### 发改金辉\n\n| 党建之窗  | 系统交流  | 学习园地  | 金色夕阳  |\n| --------- | --------- | --------- | --------- |\n| fgjh/djzc | fgjh/zthd | fgjh/yxyd | fgjh/jsxy |\n\n:::"
     }
   },
   {
     "provider_id": "gov",
     "provider_name": "上海市人民政府",
-    "route_key": "/suzhou/news/:uid",
+    "route_key": "/safe/business/:site?",
     "route": {
-      "name": "政府新闻",
-      "path": "/suzhou/news/:uid",
-      "example": "/gov/suzhou/news/news",
+      "name": "业务咨询",
+      "path": "/safe/business/:site?",
+      "example": "/gov/safe/business/beijing",
       "parameters": {
-        "uid": "栏目名"
+        "site": "站点，见上表，默认为 beijing"
       },
-      "description": "| 新闻栏目名 |       :uid       |\n| :--------: | :--------------: |\n|  苏州要闻  |   news 或 szyw   |\n|  区县快讯  | district 或 qxkx |\n|  部门动态  |       bmdt       |\n|  新闻视频  |       xwsp       |\n|  政务公告  |       zwgg       |\n|  便民公告  |       mszx       |\n|  民生资讯  |       bmzx       |\n\n| 热点专题栏目名 |  :uid  |\n| :------------: | :----: |\n|    热点专题    |  rdzt  |\n|   市本级专题   |  sbjzt |\n|  最新热点专题  | zxrdzt |\n|    往期专题    |  wqzt  |\n|    区县专题    |  qxzt  |\n\n::: tip\n  **热点专题**栏目包含**市本级专题**和**区县专题**\n\n  **市本级专题**栏目包含**最新热点专题**和**往期专题**\n\n  如需订阅完整的热点专题，仅需订阅 **热点专题**`rdzt` 一项即可。\n:::"
+      "description": ""
     }
   }
 ]

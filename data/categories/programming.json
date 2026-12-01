@@ -1,117 +1,5 @@
 [
   {
-    "provider_id": "alistapart",
-    "provider_name": "A List Apart",
-    "route_key": "/",
-    "route": {
-      "path": "/",
-      "name": "Home Feed",
-      "url": "alistapart.com/articles/",
-      "example": "/alistapart",
-      "provider_id": "alistapart",
-      "provider_name": "A List Apart",
-      "route_key": "/"
-    }
-  },
-  {
-    "provider_id": "aliyun",
-    "provider_name": "阿里云",
-    "route_key": "/developer/group/:type",
-    "route": {
-      "path": "/developer/group/:type",
-      "example": "/aliyun/developer/group/alitech",
-      "parameters": {
-        "type": "对应技术领域分类"
-      },
-      "name": "开发者社区 - 主题",
-      "provider_id": "aliyun",
-      "provider_name": "阿里云",
-      "route_key": "/developer/group/:type"
-    }
-  },
-  {
-    "provider_id": "cybersecurityventures",
-    "provider_name": "Cybercrime Magazine",
-    "route_key": "/news/:category?",
-    "route": {
-      "name": "News",
-      "path": "/news/:category?",
-      "example": "/cybersecurityventures/news",
-      "parameters": {
-        "category": {
-          "description": "news category",
-          "default": "today",
-          "options": [
-            {
-              "value": "today",
-              "label": "Today's News"
-            },
-            {
-              "value": "intrusion-daily-cyber-threat-alert",
-              "label": "Cyberattacks"
-            },
-            {
-              "value": "ransomware-minute",
-              "label": "Ransomware"
-            },
-            {
-              "value": "cryptocrime",
-              "label": "Cryptocrime"
-            },
-            {
-              "value": "hack-blotter",
-              "label": "Hack Blotter"
-            },
-            {
-              "value": "cybersecurity-venture-capital-vc-deals",
-              "label": "VC Deal Flow"
-            },
-            {
-              "value": "mergers-and-acquisitions-report",
-              "label": "M&A Tracker"
-            }
-          ]
-        }
-      },
-      "view": 0,
-      "provider_id": "cybersecurityventures",
-      "provider_name": "Cybercrime Magazine",
-      "route_key": "/news/:category?"
-    }
-  },
-  {
-    "provider_id": "github",
-    "provider_name": "GitHub",
-    "route_key": "/user/followers/:user",
-    "route": {
-      "path": "/user/followers/:user",
-      "example": "/github/user/followers/HenryQW",
-      "parameters": {
-        "user": "GitHub username"
-      },
-      "name": "User Followers",
-      "provider_id": "github",
-      "provider_name": "GitHub",
-      "route_key": "/user/followers/:user"
-    }
-  },
-  {
-    "provider_id": "github",
-    "provider_name": "GitHub",
-    "route_key": "/gist/:gistId",
-    "route": {
-      "path": "/gist/:gistId",
-      "example": "/github/gist/d2c152bb7179d07015f336b1a0582679",
-      "parameters": {
-        "gistId": "Gist ID"
-      },
-      "name": "Gist Commits",
-      "provider_id": "github",
-      "provider_name": "GitHub",
-      "route_key": "/gist/:gistId"
-    }
-  },
-  {
     "provider_id": "github",
     "provider_name": "GitHub",
     "route_key": "/issue/:user/:repo/:state?/:labels?",
@@ -149,86 +37,33 @@
     }
   },
   {
-    "provider_id": "github",
-    "provider_name": "GitHub",
-    "route_key": "/pull/:user/:repo/:state?/:labels?",
+    "provider_id": "issuehunt",
+    "provider_name": "Issue Hunt",
+    "route_key": "/funded/:username/:repo",
     "route": {
-      "path": "/pull/:user/:repo/:state?/:labels?",
-      "example": "/github/pull/DIYgod/RSSHub",
+      "path": "/funded/:username/:repo",
+      "example": "/issuehunt/funded/DIYgod/RSSHub",
       "parameters": {
-        "user": "User name",
-        "repo": "Repo name",
-        "state": "the state of pull requests. Can be either `open`, `closed`, or `all`. Default: `open`.",
-        "labels": "a list of comma separated label names"
+        "username": "Github user/org",
+        "repo": "Repository name"
       },
-      "name": "Repo Pull Requests",
-      "provider_id": "github",
-      "provider_name": "GitHub",
-      "route_key": "/pull/:user/:repo/:state?/:labels?"
+      "name": "Project Funded",
+      "provider_id": "issuehunt",
+      "provider_name": "Issue Hunt",
+      "route_key": "/funded/:username/:repo"
     }
   },
   {
-    "provider_id": "hellogithub",
-    "provider_name": "HelloGitHub",
-    "route_key": "/article/:sort?",
+    "provider_id": "thoughtworks",
+    "provider_name": "ThoughtWorks",
+    "route_key": "/blog",
     "route": {
-      "path": "/article/:sort?",
-      "example": "/hellogithub/article",
-      "parameters": {
-        "sort": "排序方式，见下表，默认为 `last`，即最近"
-      },
-      "name": "文章",
-      "description": "| 热门 | 最近 |\n| ---- | ---- |\n| hot  | last |",
-      "provider_id": "hellogithub",
-      "provider_name": "HelloGitHub",
-      "route_key": "/article/:sort?"
-    }
-  },
-  {
-    "provider_id": "huggingface",
-    "provider_name": "Huggingface",
-    "route_key": "/daily-papers",
-    "route": {
-      "path": "/daily-papers",
-      "example": "/huggingface/daily-papers",
-      "parameters": {},
-      "name": "Daily Papers",
-      "url": "huggingface.co/papers",
-      "provider_id": "huggingface",
-      "provider_name": "Huggingface",
-      "route_key": "/daily-papers"
-    }
-  },
-  {
-    "provider_id": "juejin",
-    "provider_name": "掘金",
-    "route_key": "/collection/:collectionId",
-    "route": {
-      "path": "/collection/:collectionId",
-      "example": "/juejin/collection/6845243180586123271",
-      "parameters": {
-        "collectionId": "收藏夹唯一标志符, 在浏览器地址栏URL中能够找到"
-      },
-      "name": "单个收藏夹",
-      "provider_id": "juejin",
-      "provider_name": "掘金",
-      "route_key": "/collection/:collectionId"
-    }
-  },
-  {
-    "provider_id": "oschina",
-    "provider_name": "开源中国",
-    "route_key": "/topic/:topic",
-    "route": {
-      "path": "/topic/:topic",
-      "example": "/oschina/topic/weekly-news",
-      "parameters": {
-        "topic": "主题名，可从 [全部主题](https://www.oschina.net/question/topics) 进入主题页，在 URL 中找到"
-      },
-      "name": "问答主题",
-      "provider_id": "oschina",
-      "provider_name": "开源中国",
-      "route_key": "/topic/:topic"
+      "path": "/blog",
+      "example": "/thoughtworks/blog",
+      "name": "Inside Blog",
+      "provider_id": "thoughtworks",
+      "provider_name": "ThoughtWorks",
+      "route_key": "/blog"
     }
   }
 ]

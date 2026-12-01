@@ -1,19 +1,18 @@
 [
   {
-    "provider_id": "4khd",
-    "provider_name": "4KHD",
-    "route_key": "/category/:category",
+    "provider_id": "bjp",
+    "provider_name": "北京天文馆",
+    "route_key": "/apod",
     "route": {
-      "path": "/category/:category",
-      "example": "/4khd/category/cosplay",
-      "parameters": {
-        "category": "Category"
-      },
-      "name": "Category",
-      "url": "www.4khd.com/",
-      "provider_id": "4khd",
-      "provider_name": "4KHD",
-      "route_key": "/category/:category"
+      "path": "/apod",
+      "view": 2,
+      "example": "/bjp/apod",
+      "parameters": {},
+      "name": "每日一图",
+      "url": "bjp.org.cn/APOD/today.shtml",
+      "provider_id": "bjp",
+      "provider_name": "北京天文馆",
+      "route_key": "/apod"
     }
   },
   {
@@ -34,6 +33,45 @@
     }
   },
   {
+    "provider_id": "konachan",
+    "provider_name": "Konachan.com Anime Wallpapers",
+    "route_key": "/post/popular_recent/:period?",
+    "route": {
+      "path": "/post/popular_recent/:period?",
+      "view": 2,
+      "example": "/konachan/post/popular_recent/1d",
+      "parameters": {
+        "period": {
+          "description": "展示时间",
+          "options": [
+            {
+              "value": "1d",
+              "label": "最近 24 小时"
+            },
+            {
+              "value": "1w",
+              "label": "最近一周"
+            },
+            {
+              "value": "1m",
+              "label": "最近一月"
+            },
+            {
+              "value": "1y",
+              "label": "最近一年"
+            }
+          ],
+          "default": "1d"
+        }
+      },
+      "name": "Popular Recent Posts",
+      "description": "| 最近 24 小时    | 最近一周     | 最近一月    | 最近一年     |\n| ------- | -------- | ------- | -------- |\n| 1d | 1w | 1m | 1y |",
+      "provider_id": "konachan",
+      "provider_name": "Konachan.com Anime Wallpapers",
+      "route_key": "/post/popular_recent/:period?"
+    }
+  },
+  {
     "provider_id": "natgeo",
     "provider_name": "National Geographic",
     "route_key": "/dailyphoto",
@@ -47,6 +85,78 @@
       "provider_id": "natgeo",
       "provider_name": "National Geographic",
       "route_key": "/dailyphoto"
+    }
+  },
+  {
+    "provider_id": "natgeo",
+    "provider_name": "National Geographic",
+    "route_key": "/dailyselection",
+    "route": {
+      "path": "/dailyselection",
+      "name": "Daily Selection",
+      "view": 2,
+      "example": "/natgeo/dailyselection",
+      "parameters": {},
+      "provider_id": "natgeo",
+      "provider_name": "National Geographic",
+      "route_key": "/dailyselection"
+    }
+  },
+  {
+    "provider_id": "voronoiapp",
+    "provider_name": "Voronoi",
+    "route_key": "/author/:username",
+    "route": {
+      "url": "voronoiapp.com",
+      "view": 2,
+      "name": "Author Posts",
+      "path": "/author/:username",
+      "example": "/voronoiapp/author/visualcapitalist",
+      "parameters": {
+        "username": "The username of the author"
+      },
+      "provider_id": "voronoiapp",
+      "provider_name": "Voronoi",
+      "route_key": "/author/:username"
+    }
+  },
+  {
+    "provider_id": "yande",
+    "provider_name": "yande.re",
+    "route_key": "/post/popular_recent/:period?",
+    "route": {
+      "path": "/post/popular_recent/:period?",
+      "view": 2,
+      "example": "/yande/post/popular_recent/1d",
+      "parameters": {
+        "period": {
+          "description": "展示时间",
+          "options": [
+            {
+              "value": "1d",
+              "label": "最近 24 小时"
+            },
+            {
+              "value": "1w",
+              "label": "最近一周"
+            },
+            {
+              "value": "1m",
+              "label": "最近一月"
+            },
+            {
+              "value": "1y",
+              "label": "最近一年"
+            }
+          ],
+          "default": "1d"
+        }
+      },
+      "name": "Popular Recent Posts",
+      "description": "| 最近 24 小时    | 最近一周     | 最近一月    | 最近一年     |\n| ------- | -------- | ------- | -------- |\n| 1d | 1w | 1m | 1y |",
+      "provider_id": "yande",
+      "provider_name": "yande.re",
+      "route_key": "/post/popular_recent/:period?"
     }
   }
 ]

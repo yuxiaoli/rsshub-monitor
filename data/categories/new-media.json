@@ -1,165 +1,54 @@
 [
   {
-    "provider_id": "163",
-    "provider_name": "网易公开课",
-    "route_key": "/today/:need_content?",
+    "provider_id": "dahecube",
+    "provider_name": "大河财立方",
+    "route_key": "/:type?",
     "route": {
-      "path": "/today/:need_content?",
-      "example": "/163/today",
+      "path": "/:type?",
+      "example": "/dahecube",
       "parameters": {
-        "need_content": "需要获取全文，填写 true/yes 表示需要，默认需要"
-      },
-      "name": "今日关注",
-      "url": "wp.m.163.com/163/html/newsapp/todayFocus/index.html",
-      "description": "::: tip\n  参数 **需要获取全文** 设置为 `true` `yes` `t` `y` 等值后，RSS 会携带该新闻条目的对应全文。\n:::",
-      "provider_id": "163",
-      "provider_name": "网易公开课",
-      "route_key": "/today/:need_content?"
-    }
-  },
-  {
-    "provider_id": "36kr",
-    "provider_name": "36kr",
-    "route_key": "/hot-list/:category?",
-    "route": {
-      "path": "/hot-list/:category?",
-      "example": "/36kr/hot-list",
-      "parameters": {
-        "category": "分类，默认为24小时热榜"
-      },
-      "name": "资讯热榜",
-      "description": "| 24 小时热榜 | 资讯人气榜 | 资讯综合榜 | 资讯收藏榜 |\n| ----------- | ---------- | ---------- | ---------- |\n| 24          | renqi      | zonghe     | shoucang   |",
-      "provider_id": "36kr",
-      "provider_name": "36kr",
-      "route_key": "/hot-list/:category?"
-    }
-  },
-  {
-    "provider_id": "52hrtt",
-    "provider_name": "52hrtt 华人头条",
-    "route_key": "/:area?/:type?",
-    "route": {
-      "path": "/:area?/:type?",
-      "example": "/52hrtt/global",
-      "parameters": {
-        "area": "地区，默认为全球",
-        "type": "分类，默认为新闻"
+        "type": "板块，见下表，默认为推荐"
       },
       "name": "新闻",
-      "description": "地区和分类皆可在浏览器地址栏中找到，下面是一个例子。\n\n  访问华人头条全球站的国际分类，会跳转到 `https://www.52hrtt.com/global/n/w?infoTypeId=A1459145516533`。其中 `global` 即为 **全球** 对应的地区代码，`A1459145516533` 即为 **国际** 对应的分类代码。",
-      "provider_id": "52hrtt",
-      "provider_name": "52hrtt 华人头条",
-      "route_key": "/:area?/:type?"
+      "description": "| 推荐      | 党史    | 豫股  | 财经     | 投教      | 金融    | 科创    | 投融   | 专栏   |\n| --------- | ------- | ----- | -------- | --------- | ------- | ------- | ------ | ------ |\n| recommend | history | stock | business | education | finance | science | invest | column |",
+      "provider_id": "dahecube",
+      "provider_name": "大河财立方",
+      "route_key": "/:type?"
     }
   },
   {
-    "provider_id": "agora0",
-    "provider_name": "AG⓪RA",
-    "route_key": "/pen0",
+    "provider_id": "eprice",
+    "provider_name": "ePrice",
+    "route_key": "/:region?",
     "route": {
-      "path": "/pen0",
-      "example": "/agora0/pen0",
-      "parameters": {},
-      "name": "共和報",
-      "url": "agorahub.github.io/pen0",
-      "provider_id": "agora0",
-      "provider_name": "AG⓪RA",
-      "route_key": "/pen0"
-    }
-  },
-  {
-    "provider_id": "dcfever",
-    "provider_name": "DCFever",
-    "route_key": "/reviews/:type?",
-    "route": {
-      "path": "/reviews/:type?",
-      "example": "/dcfever/reviews/cameras",
+      "path": "/:region?",
+      "example": "/eprice/tw",
       "parameters": {
-        "type": "分類，預設為 `cameras`"
+        "region": "地区，预设为 tw"
       },
-      "name": "測試報告",
-      "description": "| 相機及鏡頭 | 手機平板 | 試車報告 |\n| ---------- | -------- | -------- |\n| cameras    | phones   | cars     |",
-      "provider_id": "dcfever",
-      "provider_name": "DCFever",
-      "route_key": "/reviews/:type?"
+      "name": "最新消息",
+      "description": "地区：\n\n| hk   | tw   |\n| ---- | ---- |\n| 香港 | 台湾 |",
+      "provider_id": "eprice",
+      "provider_name": "ePrice",
+      "route_key": "/:region?"
     }
   },
   {
-    "provider_id": "digitalcameraworld",
-    "provider_name": "Digital Camera World",
-    "route_key": "/news",
+    "provider_id": "hinatazaka46",
+    "provider_name": "Sakamichi Series 坂道系列官网资讯",
+    "route_key": "/blog/:id?/:page?",
     "route": {
-      "path": "/news",
-      "example": "/digitalcameraworld/news",
-      "parameters": {},
-      "name": "News",
-      "provider_id": "digitalcameraworld",
-      "provider_name": "Digital Camera World",
-      "route_key": "/news"
-    }
-  },
-  {
-    "provider_id": "dongqiudi",
-    "provider_name": "懂球帝",
-    "route_key": "/top_news/:id?",
-    "route": {
-      "path": "/top_news/:id?",
-      "example": "/dongqiudi/top_news/1",
+      "path": "/blog/:id?/:page?",
+      "example": "/hinatazaka46/blog",
       "parameters": {
-        "id": "类别 id，不填默认头条新闻"
+        "id": "Member ID, see below, `all` by default",
+        "page": "Page, `0` by default"
       },
-      "name": "新闻",
-      "description": "| 头条 | 深度 | 闲情 | D 站 | 中超 | 国际 | 英超 | 西甲 | 意甲 | 德甲 |\n| ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- | ---- |\n| 1    | 55   | 37   | 219  | 56   | 120  | 3    | 5    | 4    | 6    |",
-      "provider_id": "dongqiudi",
-      "provider_name": "懂球帝",
-      "route_key": "/top_news/:id?"
-    }
-  },
-  {
-    "provider_id": "dushu",
-    "provider_name": "樊登读书",
-    "route_key": "/fuzhou",
-    "route": {
-      "path": "/fuzhou",
-      "example": "/dushu/fuzhou",
-      "parameters": {},
-      "name": "樊登福州运营中心",
-      "url": "www.dushu365.com*",
-      "provider_id": "dushu",
-      "provider_name": "樊登读书",
-      "route_key": "/fuzhou"
-    }
-  },
-  {
-    "provider_id": "guokr",
-    "provider_name": "果壳网",
-    "route_key": "/column/:channel",
-    "route": {
-      "path": "/column/:channel",
-      "example": "/guokr/column/calendar",
-      "parameters": {
-        "channel": "专栏类别"
-      },
-      "name": "果壳网专栏",
-      "url": "guokr.com/",
-      "description": "| 物种日历 | 吃货研究所 | 美丽也是技术活 |\n| -------- | ---------- | -------------- |\n| calendar | institute  | beauty         |",
-      "provider_id": "guokr",
-      "provider_name": "果壳网",
-      "route_key": "/column/:channel"
-    }
-  },
-  {
-    "provider_id": "guokr",
-    "provider_name": "果壳网",
-    "route_key": "/scientific",
-    "route": {
-      "path": "/scientific",
-      "example": "/guokr/scientific",
-      "name": "科学人",
-      "url": "guokr.com/scientific",
-      "provider_id": "guokr",
-      "provider_name": "果壳网",
-      "route_key": "/scientific"
+      "name": "Hinatazaka46 Blog 日向坂 46 博客",
+      "description": "Member ID\n\n| Member ID | Name         |\n| --------- | ------------ |\n| 2000      | 四期生リレー |\n| 36        | 渡辺 莉奈    |\n| 35        | 山下 葉留花  |\n| 34        | 宮地 すみれ  |\n| 33        | 藤嶌 果歩    |\n| 32        | 平岡 海月    |\n| 31        | 平尾 帆夏    |\n| 30        | 竹内 希来里  |\n| 29        | 正源司 陽子  |\n| 28        | 清水 理央    |\n| 27        | 小西 夏菜実  |\n| 26        | 岸 帆夏      |\n| 25        | 石塚 瑶季    |\n| 24        | 山口 陽世    |\n| 23        | 森本 茉莉    |\n| 22        | 髙橋 未来虹  |\n| 21        | 上村 ひなの  |\n| 18        | 松田 好花    |\n| 17        | 濱岸 ひより  |\n| 16        | 丹生 明里    |\n| 15        | 富田 鈴花    |\n| 14        | 小坂 菜緒    |\n| 13        | 河田 陽菜    |\n| 12        | 金村 美玖    |\n| 11        | 東村 芽依    |\n| 10        | 高本 彩花    |\n| 9         | 高瀬 愛奈    |\n| 8         | 佐々木 美玲  |\n| 7         | 佐々木 久美  |\n| 6         | 齊藤 京子    |\n| 5         | 加藤 史帆    |\n| 4         | 影山 優佳    |\n| 2         | 潮 紗理菜    |",
+      "provider_id": "hinatazaka46",
+      "provider_name": "Sakamichi Series 坂道系列官网资讯",
+      "route_key": "/blog/:id?/:page?"
     }
   },
   {
@@ -178,6 +67,59 @@
     }
   },
   {
+    "provider_id": "joneslanglasalle",
+    "provider_name": "Jones Lang LaSalle",
+    "route_key": "/:language?/:category{.+}?",
+    "route": {
+      "path": "/:language?/:category{.+}?",
+      "name": "Trends & Insights",
+      "url": "joneslanglasalle.com.cn",
+      "example": "/joneslanglasalle/en/trends-and-insights",
+      "parameters": {
+        "language": "Language, `zh` by default",
+        "category": "Category, `trends-and-insights` by default"
+      },
+      "description": "::: tip\nIf you subscribe to [Trends & Insights](https://www.joneslanglasalle.com.cn/en/trends-and-insights)，where the URL is `https://www.joneslanglasalle.com.cn/en/trends-and-insights`, extract the part `https://joneslanglasalle.com.cn/` to the end. Use `zh` and `trends-and-insights` as the parameters to fill in. Therefore, the route will be [`/joneslanglasalle/en/trends-and-insights`](https://rsshub.app/joneslanglasalle/en/trends-and-insights).\n:::\n\n| Category  | ID                            |\n| --------- | ----------------------------- |\n| Latest    | trends-and-insights           |\n| Workplace | trends-and-insights/workplace |\n| Investor  | trends-and-insights/investor  |\n| Cities    | trends-and-insights/cities    |\n| Research  | trends-and-insights/research  |\n",
+      "view": 0,
+      "zh": {
+        "path": "/:language?/:category{.+}?",
+        "name": "房地产趋势与洞察",
+        "url": "joneslanglasalle.com.cn",
+        "maintainers": [
+          "nczitzk"
+        ],
+        "example": "/joneslanglasalle/zh/trends-and-insights",
+        "parameters": {
+          "language": "语言，默认为 `zh`，可在对应分类页 URL 中找到",
+          "category": "分类，默认为 `trends-and-insights`，可在对应分类页 URL 中找到"
+        },
+        "description": "::: tip\n若订阅 [房地产趋势与洞察](https://www.joneslanglasalle.com.cn/zh/trends-and-insights)，网址为 `https://www.joneslanglasalle.com.cn/zh/trends-and-insights`，请截取 `https://joneslanglasalle.com.cn/` 到末尾的部分 `zh` 和 `trends-and-insights` 作为 `language` 和 `category` 参数填入，此时目标路由为 [`/joneslanglasalle/zh/trends-and-insights`](https://rsshub.app/joneslanglasalle/zh/trends-and-insights)。\n:::\n\n| 分类名称   | 分类 ID                       |\n| ---------- | ----------------------------- |\n| 趋势及洞察 | trends-and-insights           |\n| 办公空间   | trends-and-insights/workplace |\n| 投资者     | trends-and-insights/investor  |\n| 城市       | trends-and-insights/cities    |\n| 研究报告   | trends-and-insights/research  |\n"
+      },
+      "provider_id": "joneslanglasalle",
+      "provider_name": "Jones Lang LaSalle",
+      "route_key": "/:language?/:category{.+}?"
+    }
+  },
+  {
+    "provider_id": "kbs",
+    "provider_name": "KBS",
+    "route_key": "/news/:category?/:language?",
+    "route": {
+      "path": "/news/:category?/:language?",
+      "example": "/kbs/news",
+      "parameters": {
+        "category": "Category, can be found in Url as `id`, all by default",
+        "language": "Language, see below, e as English by default"
+      },
+      "name": "News",
+      "url": "world.kbs.co.kr/",
+      "description": "| 한국어 | عربي | 中国语 | English | Français | Deutsch | Bahasa Indonesia | 日本語 | Русский | Español | Tiếng Việt |\n| ------ | ---- | ------ | ------- | -------- | ------- | ---------------- | ------ | ------- | ------- | ---------- |\n| k      | a    | c      | e       | f        | g       | i                | j      | r       | s       | v          |",
+      "provider_id": "kbs",
+      "provider_name": "KBS",
+      "route_key": "/news/:category?/:language?"
+    }
+  },
+  {
     "provider_id": "landiannews",
     "provider_name": "蓝点网",
     "route_key": "/",
@@ -193,120 +135,135 @@
     }
   },
   {
-    "provider_id": "nautil",
-    "provider_name": "Nautilus",
-    "route_key": "/topic/:tid",
+    "provider_id": "leiphone",
+    "provider_name": "雷峰网",
+    "route_key": "/newsflash",
     "route": {
-      "path": "/topic/:tid",
-      "example": "/nautil/topic/arts",
-      "parameters": {
-        "tid": "topic"
-      },
-      "name": "Topics",
-      "description": "This route provides a flexible plan with full text content to subscribe specific topic(s) on the Nautilus. Please visit [nautil.us](https://nautil.us) and click `Topics` to acquire whole topic list.",
-      "provider_id": "nautil",
-      "provider_name": "Nautilus",
-      "route_key": "/topic/:tid"
-    }
-  },
-  {
-    "provider_id": "odaily",
-    "provider_name": "Odaily 星球日报",
-    "route_key": "/search/news/:keyword",
-    "route": {
-      "path": "/search/news/:keyword",
-      "example": "/odaily/search/news/RSS3",
-      "parameters": {
-        "keyword": "搜索关键字"
-      },
-      "name": "搜索快讯",
-      "provider_id": "odaily",
-      "provider_name": "Odaily 星球日报",
-      "route_key": "/search/news/:keyword"
-    }
-  },
-  {
-    "provider_id": "theinitium",
-    "provider_name": "端传媒",
-    "route_key": "/app/:category?",
-    "route": {
-      "path": "/app/:category?",
-      "example": "/theinitium/app",
-      "parameters": {
-        "category": "Category, see below, latest_sc by default"
-      },
-      "name": "App",
-      "description": "抓取[The Initium App](https://app.theinitium.com/)的文章列表\n\n::: warning\n此路由暂不支持登陆认证\n:::\n\nCategory 栏目：\n\n| ----- | 简体中文     | 繁體中文      |\n| ----- | ----------------- | ---------------- |\n| 最新   | latest_sc | latest_tc |\n| 日报   | daily_brief_sc | daily_brief_tc |\n| 速递   | whats_new_sc | whats_new_tc |\n| 专题   | report_sc | report_tc |\n| 评论   | opinion_sc | opinion_tc |\n| 国际   | international_sc | international_tc |\n| 大陆   | mainland_sc | mainland_tc |\n| 香港   | hongkong_sc | hongkong_tc |\n| 台湾   | taiwan_sc | taiwan_tc |\n| 播客   | article_audio_sc | article_audio_tc |",
-      "provider_id": "theinitium",
-      "provider_name": "端传媒",
-      "route_key": "/app/:category?"
-    }
-  },
-  {
-    "provider_id": "theinitium",
-    "provider_name": "端传媒",
-    "route_key": "/channel/:type?/:language?",
-    "route": {
-      "path": "/channel/:type?/:language?",
-      "name": "专题・栏目",
-      "parameters": {
-        "type": "栏目，缺省为最新",
-        "language": "语言，简体`zh-hans`，繁体`zh-hant`，缺省为简体"
-      },
-      "example": "/theinitium/channel/latest/zh-hans",
-      "description": "Type 栏目：\n\n| 最新   | 深度    | What’s New | 广场              | 科技       | 风物    | 特约     | ... |\n| ------ | ------- | ---------- | ----------------- | ---------- | ------- | -------- | --- |\n| latest | feature | news-brief | notes-and-letters | technology | culture | pick_up | ... |",
-      "provider_id": "theinitium",
-      "provider_name": "端传媒",
-      "route_key": "/channel/:type?/:language?"
-    }
-  },
-  {
-    "provider_id": "thepetcity",
-    "provider_name": "PetCity 毛孩日常",
-    "route_key": "/:term?",
-    "route": {
-      "path": "/:term?",
-      "example": "/thepetcity",
-      "parameters": {
-        "term": "見下表，留空為全部文章"
-      },
-      "name": "分類",
-      "url": "thepetcity.co/",
-      "description": "| Column Name       | TermID |\n| -------------------- | ------ |\n| Knowledge飼養大全     | 3      |\n| Funny News毛孩趣聞    | 2      |\n| Raise Pets 養寵物新手  | 5      |\n| Hot Spot 毛孩打卡點    | 4      |\n| Pet Staff 毛孩好物    | 1      |",
-      "provider_id": "thepetcity",
-      "provider_name": "PetCity 毛孩日常",
-      "route_key": "/:term?"
-    }
-  },
-  {
-    "provider_id": "twreporter",
-    "provider_name": "報導者",
-    "route_key": "/newest",
-    "route": {
-      "path": "/newest",
-      "example": "/twreporter/newest",
+      "path": "/newsflash",
+      "example": "/leiphone/newsflash",
       "parameters": {},
-      "name": "最新",
-      "url": "twreporter.org/",
-      "provider_id": "twreporter",
-      "provider_name": "報導者",
-      "route_key": "/newest"
+      "name": "业界资讯",
+      "url": "leiphone.com/",
+      "provider_id": "leiphone",
+      "provider_name": "雷峰网",
+      "route_key": "/newsflash"
     }
   },
   {
-    "provider_id": "yahoo",
-    "provider_name": "Yahoo",
-    "route_key": "/news/providers/:region/list",
+    "provider_id": "panewslab",
+    "provider_name": "PANews",
+    "route_key": "/news",
     "route": {
-      "path": "/news/providers/:region/list",
-      "example": "/yahoo/news/providers/tw/list",
+      "path": "/news",
+      "example": "/panewslab/news",
+      "name": "快讯",
+      "url": "panewslab.com/",
+      "provider_id": "panewslab",
+      "provider_name": "PANews",
+      "route_key": "/news"
+    }
+  },
+  {
+    "provider_id": "sina",
+    "provider_name": "新浪",
+    "route_key": "/finance/china/:lid?",
+    "route": {
+      "path": "/finance/china/:lid?",
+      "example": "/sina/finance/china",
       "parameters": {
-        "region": "地区, 同路由\"新闻来源\"中的支持地区, 即 hk 或 tw"
+        "lid": "分区 id，见下表，默认为 `1686`"
       },
-      "name": "新聞來源列表",
-      "provider_id": "yahoo",
-      "provider_name": "Yahoo",
-      "route_key": "/news/providers/:region/list"
+      "name": "财经－国內",
+      "url": "finance.sina.com.cn/china",
+      "description": "| 国内滚动 | 宏观经济 | 金融新闻 | 地方经济 | 部委动态 | 今日财经 TOP10 |\n| -------- | -------- | -------- | -------- | -------- | -------------- |\n| 1686     | 1687     | 1690     | 1688     | 1689     | 3231           |",
+      "provider_id": "sina",
+      "provider_name": "新浪",
+      "route_key": "/finance/china/:lid?"
+    }
+  },
+  {
+    "provider_id": "sspai",
+    "provider_name": "少数派 sspai",
+    "route_key": "/index",
+    "route": {
+      "path": "/index",
+      "view": 0,
+      "example": "/sspai/index",
+      "parameters": {},
+      "name": "首页",
+      "url": "sspai.com/index",
+      "provider_id": "sspai",
+      "provider_name": "少数派 sspai",
+      "route_key": "/index"
+    }
+  },
+  {
+    "provider_id": "sspai",
+    "provider_name": "少数派 sspai",
+    "route_key": "/topics",
+    "route": {
+      "path": "/topics",
+      "example": "/sspai/topics",
+      "parameters": {},
+      "name": "专题",
+      "url": "sspai.com/topics",
+      "description": "此为专题广场更新提示 => 集合型而非单篇文章。与下方 \"专题内文章更新\" 存在明显区别！",
+      "provider_id": "sspai",
+      "provider_name": "少数派 sspai",
+      "route_key": "/topics"
+    }
+  },
+  {
+    "provider_id": "tophub",
+    "provider_name": "今日热榜",
+    "route_key": "/:id",
+    "route": {
+      "path": "/:id",
+      "example": "/tophub/Om4ejxvxEN",
+      "parameters": {
+        "id": "榜单id，可在 URL 中找到"
+      },
+      "name": "榜单",
+      "provider_id": "tophub",
+      "provider_name": "今日热榜",
+      "route_key": "/:id"
+    }
+  },
+  {
+    "provider_id": "utgd",
+    "provider_name": "UNTAG",
+    "route_key": "/topic/:topic?",
+    "route": {
+      "path": "/topic/:topic?",
+      "example": "/utgd/topic/在线阅读专栏",
+      "parameters": {
+        "topic": "专题，默认为在线阅读专栏"
+      },
+      "name": "专题",
+      "url": "utgd.net/topic",
+      "description": "| 在线阅读专栏 | 卡片笔记专题 |\n| ------------ | ------------ |\n\n  更多专栏请见 [专题广场](https://utgd.net/topic)",
+      "provider_id": "utgd",
+      "provider_name": "UNTAG",
+      "route_key": "/topic/:topic?"
+    }
+  },
+  {
+    "provider_id": "wechat",
+    "provider_name": "微信小程序",
+    "route_key": "/tgchannel/:id/:mpName?/:searchQueryType?",
+    "route": {
+      "path": "/tgchannel/:id/:mpName?/:searchQueryType?",
+      "example": "/wechat/tgchannel/lifeweek",
+      "parameters": {
+        "id": "公众号绑定频道 id",
+        "mpName": "欲筛选的公众号全名（URL-encoded，精确匹配），在频道订阅了多个公众号时可选用",
+        "searchQueryType": "搜索查询类型，见下表"
+      },
+      "name": "公众号（Telegram 频道来源）",
+      "description": "| 搜索查询类型 | 将使用的搜索关键字 |            适用于           |\n| :----------: | :----------------: | :-------------------------: |\n|      `0`     |     (禁用搜索)     |       所有情况 (默认)       |\n|      `1`     |     公众号全名     | 未启用 efb-patch-middleware |\n|      `2`     |     #公众号全名    | 已启用 efb-patch-middleware |\n\n::: tip\n  启用搜索有助于在订阅了过多公众号的频道里有效筛选，不易因为大量公众号同时推送导致一些公众号消息被遗漏，但必须正确选择搜索查询类型，否则会搜索失败。\n:::\n\n::: warning\n  该方法需要通过 efb 进行频道绑定，具体操作见 [https://github.com/DIYgod/RSSHub/issues/2172](https://github.com/DIYgod/RSSHub/issues/2172)\n:::",
+      "provider_id": "wechat",
+      "provider_name": "微信小程序",
+      "route_key": "/tgchannel/:id/:mpName?/:searchQueryType?"
     }
   }
 ]

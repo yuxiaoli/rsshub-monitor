@@ -2,29 +2,27 @@
   {
     "provider_id": "guangdiu",
     "provider_name": "逛丢",
-    "route_key": "/:query?",
+    "route_key": "/rank",
     "route": {
-      "name": "国内折扣 / 海外折扣",
-      "path": "/:query?",
-      "example": "/guangdiu/k=daily",
-      "parameters": {
-        "query": "链接参数，对应网址问号后的内容"
-      },
-      "description": "::: tip\n  海外折扣: [`/guangdiu/k=daily&c=us`](https://rsshub.app/guangdiu/k=daily&c=us)\n:::"
+      "name": "一小时风云榜",
+      "path": "/rank",
+      "example": "/guangdiu/rank",
+      "parameters": {},
+      "description": ""
     }
   },
   {
-    "provider_id": "guangdiu",
-    "provider_name": "逛丢",
-    "route_key": "/search/:query?",
+    "provider_id": "openrice",
+    "provider_name": "Openrice開飯喇",
+    "route_key": "/:lang/hongkong/offers",
     "route": {
-      "name": "关键字搜索",
-      "path": "/search/:query?",
-      "example": "/guangdiu/search/q=百度网盘",
+      "name": "香港餐廳精選優惠券",
+      "path": "/:lang/hongkong/offers",
+      "example": "/openrice/zh/hongkong/offers",
       "parameters": {
-        "query": "链接参数，对应网址问号后的内容"
+        "lang": "语言，缺省为 zh"
       },
-      "description": ""
+      "description": "\n| 简体 | 繁體 | EN |\n| ----- | ------ | ----- |\n| zh-cn | zh | en |\n  "
     }
   },
   {
@@ -35,6 +33,32 @@
       "name": "演出月历",
       "path": "/recent-show",
       "example": "/shoac/recent-show",
+      "parameters": {},
+      "description": ""
+    }
+  },
+  {
+    "provider_id": "taobao",
+    "provider_name": "淘宝众筹",
+    "route_key": "/zhongchou/:type?",
+    "route": {
+      "name": "众筹项目",
+      "path": "/zhongchou/:type?",
+      "example": "/taobao/zhongchou/all",
+      "parameters": {
+        "type": "类型, 默认为 `all` 全部"
+      },
+      "description": "| 全部 | 科技 | 食品        | 动漫 | 设计   | 公益 | 娱乐 | 影音  | 书籍 | 游戏 | 其他  |\n| ---- | ---- | ----------- | ---- | ------ | ---- | ---- | ----- | ---- | ---- | ----- |\n| all  | tech | agriculture | acg  | design | love | tele | music | book | game | other |"
+    }
+  },
+  {
+    "provider_id": "zhuwang",
+    "provider_name": "中国养猪网",
+    "route_key": "/zhujia",
+    "route": {
+      "name": "全国今日生猪价格",
+      "path": "/zhujia",
+      "example": "/zhuwang/zhujia",
       "parameters": {},
       "description": ""
     }

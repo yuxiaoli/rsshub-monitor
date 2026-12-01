@@ -1,17 +1,37 @@
 [
   {
-    "provider_id": "bmkg",
-    "provider_name": "BADAN METEOROLOGI, KLIMATOLOGI, DAN GEOFISIKA(Indonesian)",
-    "route_key": "/news",
+    "provider_id": "cneb",
+    "provider_name": "中国国家应急广播",
+    "route_key": "/yjxw/:category?",
     "route": {
-      "path": "/news",
-      "example": "/bmkg/news",
-      "parameters": {},
-      "name": "News",
-      "url": "bmkg.go.id/",
-      "provider_id": "bmkg",
-      "provider_name": "BADAN METEOROLOGI, KLIMATOLOGI, DAN GEOFISIKA(Indonesian)",
-      "route_key": "/news"
+      "path": "/yjxw/:category?",
+      "example": "/cneb/yjxw",
+      "parameters": {
+        "category": "分类，见下表，默认为全部"
+      },
+      "name": "应急新闻",
+      "description": "| 全部 | 国内新闻 | 国际新闻 |\n| ---- | -------- | -------- |\n|      | gnxw     | gjxw     |",
+      "provider_id": "cneb",
+      "provider_name": "中国国家应急广播",
+      "route_key": "/yjxw/:category?"
+    }
+  },
+  {
+    "provider_id": "uptimerobot",
+    "provider_name": "Uptime Robot",
+    "route_key": "/rss/:id/:routeParams?",
+    "route": {
+      "path": "/rss/:id/:routeParams?",
+      "example": "/uptimerobot/rss/u358785-e4323652448755805d668f1a66506f2f",
+      "parameters": {
+        "id": "the last part of your RSS URL (e.g. `u358785-e4323652448755805d668f1a66506f2f` for `https://rss.uptimerobot.com/u358785-e4323652448755805d668f1a66506f2f`)",
+        "routeParams": "extra parameters, see the table below"
+      },
+      "name": "RSS",
+      "description": "| Key    | Description                                                              | Accepts        | Defaults to |\n| ------ | ------------------------------------------------------------------------ | -------------- | ----------- |\n| showID | Show monitor ID (disabling it will also disable link for each RSS entry) | 0/1/true/false | true        |",
+      "provider_id": "uptimerobot",
+      "provider_name": "Uptime Robot",
+      "route_key": "/rss/:id/:routeParams?"
     }
   }
 ]
